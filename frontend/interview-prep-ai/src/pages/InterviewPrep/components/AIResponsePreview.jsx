@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { memo, useState } from "react";
 
 // Icons
 import { LuCopy, LuCheck, LuCode } from "react-icons/lu";
@@ -148,6 +148,10 @@ const AIResponsePreview = ({ content }) => {
                 <img
                   src={src}
                   alt={alt}
+                  width={1200}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
                   className="max-w-full h-auto rounded-lg my-4"
                 />
               );
@@ -215,4 +219,4 @@ function CodeBlock({ code, language }) {
   );
 }
 
-export default AIResponsePreview;
+export default memo(AIResponsePreview);

@@ -24,7 +24,6 @@ const UserProvider = ({ children }) => {
         );
         setUser(response.data);
       } catch (error) {
-        console.error("User is not authenticated", error);
         clearUser();
       } finally {
         setLoading(false);

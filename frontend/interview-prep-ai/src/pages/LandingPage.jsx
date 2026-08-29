@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { LuArrowRight, LuBadgeCheck, LuSparkles, LuShieldCheck, LuZap } from "react-icons/lu";
 
-import HERO_IMG from "../assets/HERO_IMG.jpg";
+import HERO_IMG from "../assets/HERO_IMG.webp";
 import { APP_FEATURES } from "../utils/data";
 import Login from "./Auth/Login";
 import SignUp from "./Auth/SignUp";
@@ -185,6 +185,11 @@ const LandingPage = () => {
                       <img
                         src={HERO_IMG}
                         alt="Interview Prep AI dashboard preview"
+                        width="1200"
+                        height="860"
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
                         className="h-[320px] w-full object-cover opacity-90 sm:h-[420px] lg:h-[520px]"
                       />
 

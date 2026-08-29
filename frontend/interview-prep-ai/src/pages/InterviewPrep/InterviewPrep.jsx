@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import moment from "moment";
 import { AnimatePresence, motion } from "framer-motion";
 import { LuCircleAlert, LuListCollapse } from "react-icons/lu";
 import { toast } from "react-hot-toast";
@@ -11,7 +10,8 @@ import QuestionCard from "../../components/Cards/QuestionCard";
 import Drawer from "../../components/Drawer";
 import SpinnerLoader from "../../components/Loader/SpinnerLoader";
 import LoadingMessage from "../../components/Loader/LoadingMessage";
-import AIResponsePreview from "./components/AIResponsePreview";
+
+const AIResponsePreview = lazy(() => import("./components/AIResponsePreview"));
 
 import axiosInstance from "../../utils/axiosInstance";
 import { API_PATHS } from "../../utils/apiPaths";
@@ -154,7 +154,11 @@ const InterviewPrep = () => {
         description={sessionData?.description || ""}
         lastUpdated={
           sessionData?.updatedAt
-            ? moment(sessionData.updatedAt).format("Do MMM YYYY")
+            ? new Date(sessionData.updatedAt).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })
             : ""
         }
       />
@@ -234,9 +238,9 @@ const InterviewPrep = () => {
         )}
 
         {!isLoading && explanation && (
-          <AIResponsePreview
-            content={explanation.explanation}
-          />
+          <Suspense fallback={<div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">Loading explanation…</div>}>
+            <AIResponsePreview content={explanation.explanation} />
+          </Suspense>
         )}
       </Drawer>
     </DashboardLayout>

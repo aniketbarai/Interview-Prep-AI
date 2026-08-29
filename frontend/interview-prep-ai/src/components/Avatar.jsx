@@ -58,6 +58,10 @@ const Avatar = ({ name = '', image = '', size = 'md', className = '' }) => {
     <img
       src={image}
       alt={name || 'Avatar'}
+      width={64}
+      height={64}
+      loading="lazy"
+      decoding="async"
       className={`rounded-full object-cover ${config.image} ${className} transition-transform duration-200 ease-in-out hover:scale-105 shadow-sm`}
     />
   ) : (

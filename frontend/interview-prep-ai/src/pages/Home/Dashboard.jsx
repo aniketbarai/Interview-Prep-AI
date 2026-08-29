@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { LuArrowRight, LuLayoutGrid, LuPlus } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
-import moment from "moment";
 import { toast } from "react-hot-toast";
 
 import DashboardLayout from "../../components/layouts/DashboardLayout";
@@ -187,7 +186,11 @@ const Dashboard = () => {
                     description={data?.description}
                     lastUpdated={
                       data?.updatedAt
-                        ? moment(data.updatedAt).format("Do MMM YYYY")
+                        ? new Date(data.updatedAt).toLocaleDateString("en-GB", {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric",
+                          })
                         : ""
                     }
                     onSelect={() => navigate(`/interview-prep/${data?._id}`)}

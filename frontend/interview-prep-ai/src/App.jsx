@@ -1,22 +1,24 @@
-import React, { useContext, useEffect } from "react";
+import React, { Suspense, lazy, useContext, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Toaster } from "react-hot-toast";
-import { SpeedInsights } from '@vercel/speed-insights/react';
 
-import LandingPage from "./pages/LandingPage";
-import Dashboard from "./pages/Home/Dashboard";
-import InterviewPrep from "./pages/InterviewPrep/InterviewPrep";
-import CareerAssistantHub from "./pages/CareerAssistant/CareerAssistantHub";
-import InterviewCoachPage from "./pages/CareerAssistant/pages/InterviewCoachPage";
-import ResumeReviewerPage from "./pages/CareerAssistant/pages/ResumeReviewerPage";
-import ProjectReviewerPage from "./pages/CareerAssistant/pages/ProjectReviewerPage";
-import CareerAdvisorPage from "./pages/CareerAssistant/pages/CareerAdvisorPage";
-import HRInterviewerPage from "./pages/CareerAssistant/pages/HRInterviewerPage";
 import UserProvider, { UserContext } from "./context/userContext";
-
-
 import SpinnerLoader from "./components/Loader/SpinnerLoader";
+
+const SpeedInsights = lazy(() =>
+  import("@vercel/speed-insights/react").then((module) => ({ default: module.SpeedInsights }))
+);
+
+const LandingPage = lazy(() => import("./pages/LandingPage"));
+const Dashboard = lazy(() => import("./pages/Home/Dashboard"));
+const InterviewPrep = lazy(() => import("./pages/InterviewPrep/InterviewPrep"));
+const CareerAssistantHub = lazy(() => import("./pages/CareerAssistant/CareerAssistantHub"));
+const InterviewCoachPage = lazy(() => import("./pages/CareerAssistant/pages/InterviewCoachPage"));
+const ResumeReviewerPage = lazy(() => import("./pages/CareerAssistant/pages/ResumeReviewerPage"));
+const ProjectReviewerPage = lazy(() => import("./pages/CareerAssistant/pages/ProjectReviewerPage"));
+const CareerAdvisorPage = lazy(() => import("./pages/CareerAssistant/pages/CareerAdvisorPage"));
+const HRInterviewerPage = lazy(() => import("./pages/CareerAssistant/pages/HRInterviewerPage"));
 
 const pageVariants = {
   initial: { opacity: 0, y: 14, filter: "blur(6px)" },
@@ -44,6 +46,12 @@ const ScrollToTop = () => {
   return null;
 };
 
+const routeFallback = (
+  <div className="flex min-h-screen items-center justify-center bg-slate-50">
+    <SpinnerLoader fullscreen text="Loading experience..." />
+  </div>
+);
+
 const AnimatedRoutes = () => {
   const location = useLocation();
 
@@ -54,7 +62,9 @@ const AnimatedRoutes = () => {
           path="/"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <LandingPage />
+              <Suspense fallback={routeFallback}>
+                <LandingPage />
+              </Suspense>
             </motion.div>
           }
         />
@@ -62,7 +72,9 @@ const AnimatedRoutes = () => {
           path="/dashboard"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <Dashboard />
+              <Suspense fallback={routeFallback}>
+                <Dashboard />
+              </Suspense>
             </motion.div>
           }
         />
@@ -70,7 +82,9 @@ const AnimatedRoutes = () => {
           path="/interview-prep/:sessionId"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <InterviewPrep />
+              <Suspense fallback={routeFallback}>
+                <InterviewPrep />
+              </Suspense>
             </motion.div>
           }
         />
@@ -78,7 +92,9 @@ const AnimatedRoutes = () => {
           path="/career-assistant"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <CareerAssistantHub />
+              <Suspense fallback={routeFallback}>
+                <CareerAssistantHub />
+              </Suspense>
             </motion.div>
           }
         />
@@ -86,7 +102,9 @@ const AnimatedRoutes = () => {
           path="/career-assistant/interview"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <InterviewCoachPage />
+              <Suspense fallback={routeFallback}>
+                <InterviewCoachPage />
+              </Suspense>
             </motion.div>
           }
         />
@@ -94,7 +112,9 @@ const AnimatedRoutes = () => {
           path="/career-assistant/resume"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <ResumeReviewerPage />
+              <Suspense fallback={routeFallback}>
+                <ResumeReviewerPage />
+              </Suspense>
             </motion.div>
           }
         />
@@ -102,7 +122,9 @@ const AnimatedRoutes = () => {
           path="/career-assistant/project"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <ProjectReviewerPage />
+              <Suspense fallback={routeFallback}>
+                <ProjectReviewerPage />
+              </Suspense>
             </motion.div>
           }
         />
@@ -110,7 +132,9 @@ const AnimatedRoutes = () => {
           path="/career-assistant/roadmap"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <CareerAdvisorPage />
+              <Suspense fallback={routeFallback}>
+                <CareerAdvisorPage />
+              </Suspense>
             </motion.div>
           }
         />
@@ -118,13 +142,13 @@ const AnimatedRoutes = () => {
           path="/career-assistant/hr"
           element={
             <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <HRInterviewerPage />
+              <Suspense fallback={routeFallback}>
+                <HRInterviewerPage />
+              </Suspense>
             </motion.div>
           }
         />
         <Route path="*" element={<Navigate to="/" replace />} />
-
-
       </Routes>
     </AnimatePresence>
   );
@@ -163,7 +187,9 @@ const App = () => {
           },
         }}
       />
-      <SpeedInsights />
+      <Suspense fallback={null}>
+        <SpeedInsights />
+      </Suspense>
     </UserProvider>
   );
 };
