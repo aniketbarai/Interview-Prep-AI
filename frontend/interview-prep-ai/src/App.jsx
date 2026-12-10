@@ -20,6 +20,15 @@ const ProjectReviewerPage = lazy(() => import("./pages/CareerAssistant/pages/Pro
 const CareerAdvisorPage = lazy(() => import("./pages/CareerAssistant/pages/CareerAdvisorPage"));
 const HRInterviewerPage = lazy(() => import("./pages/CareerAssistant/pages/HRInterviewerPage"));
 
+// Career Intelligence Suite
+const CareerIntelligenceLayout = lazy(() => import("./pages/CareerIntelligence/CareerIntelligenceLayout"));
+const CareerOverviewPage = lazy(() => import("./pages/CareerIntelligence/OverviewPage"));
+const JDDecoderPage = lazy(() => import("./pages/CareerIntelligence/JDDecoderPage"));
+const SkillGapRadarPage = lazy(() => import("./pages/CareerIntelligence/SkillGapRadarPage"));
+const CompanyIntelligencePage = lazy(() => import("./pages/CareerIntelligence/CompanyIntelligencePage"));
+const RoadmapPage = lazy(() => import("./pages/CareerIntelligence/RoadmapPage"));
+const SavedReportsPage = lazy(() => import("./pages/CareerIntelligence/SavedReportsPage"));
+
 const pageVariants = {
   initial: { opacity: 0, y: 14, filter: "blur(6px)" },
   animate: {
@@ -87,6 +96,15 @@ const AnimatedRoutes = () => {
         <Route path="/career-assistant/project" element={protectedPage(ProjectReviewerPage)} />
         <Route path="/career-assistant/roadmap" element={protectedPage(CareerAdvisorPage)} />
         <Route path="/career-assistant/hr" element={protectedPage(HRInterviewerPage)} />
+        {/* Career Intelligence Suite — shared layout with its own sub-navigation */}
+        <Route path="/career-intelligence" element={protectedPage(CareerIntelligenceLayout)}>
+          <Route index element={page(CareerOverviewPage)} />
+          <Route path="jd-decoder" element={page(JDDecoderPage)} />
+          <Route path="skill-gap" element={page(SkillGapRadarPage)} />
+          <Route path="company" element={page(CompanyIntelligencePage)} />
+          <Route path="roadmap" element={page(RoadmapPage)} />
+          <Route path="reports" element={page(SavedReportsPage)} />
+        </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AnimatePresence>
