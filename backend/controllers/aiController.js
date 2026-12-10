@@ -21,7 +21,7 @@ const getClient = () => {
 
     defaultHeaders: {
       "HTTP-Referer": "http://localhost:5173",
-      "X-Title": "AI Interview Prep"
+      "X-Title": "Interview Prep AI"
     }
   });
 
@@ -111,8 +111,37 @@ const generateInterviewQuestions = async (req, res) => {
       });
     }
 
-    // Success response
-    res.status(200).json(data);
+    // Success response — normalize to a clean array of {question, answer}
+    const items = Array.isArray(data)
+      ? data
+      : Array.isArray(data?.questions)
+        ? data.questions
+        : null;
+
+    if (!items) {
+      return res.status(500).json({
+        message: "Unexpected AI response shape (expected a JSON array)",
+        rawText,
+      });
+    }
+
+    const normalized = items
+      .map((q) => ({
+        question:
+          typeof q?.question === "string" ? q.question : q?.questionText || "",
+        answer:
+          typeof q?.answer === "string" ? q.answer : q?.answerText || "",
+      }))
+      .filter((q) => q.question && q.answer);
+
+    if (normalized.length === 0) {
+      return res.status(500).json({
+        message: "AI returned no usable questions",
+        rawText,
+      });
+    }
+
+    res.status(200).json(normalized);
 
   } catch (error) {
 

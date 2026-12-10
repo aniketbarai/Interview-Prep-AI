@@ -1,4 +1,4 @@
-﻿const admin = require("firebase-admin");
+const admin = require("firebase-admin");
 
 // NOTE:
 // This file is required by authController.
@@ -34,15 +34,24 @@ if (isConfigured) {
     );
   }
 
-  adminApp = admin.apps.length
-    ? admin.app()
-    : admin.initializeApp({
-        credential: admin.credential.cert({
-          projectId,
-          clientEmail,
-          privateKey,
-        }),
-      });
+  try {
+    adminApp = admin.apps.length
+      ? admin.app()
+      : admin.initializeApp({
+          credential: admin.credential.cert({
+            projectId,
+            clientEmail,
+            privateKey,
+          }),
+        });
+  } catch (err) {
+    // A malformed FIREBASE_PRIVATE_KEY must not crash the whole backend.
+    console.error(
+      "Firebase Admin initialization failed (invalid credentials):",
+      err?.message || err
+    );
+    adminApp = null;
+  }
 } else {
   // Keep backend running even if Firebase isn't configured.
   // Any endpoint that depends on Firebase should handle the missing config.

@@ -1,4 +1,4 @@
-# 🚀 AI Interview Preparation Platform
+# 🚀 Interview Prep AI
 
 An AI-driven technical interview preparation web application designed to simulate structured interviews, generate role-specific challenges, and facilitate deep concept retention through AI-powered explanations. 
 
@@ -28,7 +28,7 @@ The system is built for **serious interview preparation**, moving away from pass
 ## 🛠 Core Capabilities
 
 * **Secure Identity:** JWT-based authentication for session isolation and private data access.
-* **Adaptive Generation:** Utilizes Gemini API to eliminate generic questions, focusing on role-specific technical depth.
+* **Adaptive Generation:** Utilizes the OpenRouter API (OpenAI-compatible) to eliminate generic questions, focusing on role-specific technical depth.
 * **On-Demand Explanations:** Deep-dive into complex concepts to prevent shallow memorization.
 * **Structured UI:** Accordion-based interface separating questions, answers, explanations, and personal notes.
 * **Revision System:** A "Pin" mechanism for bookmarking high-value questions for fast access.
@@ -48,31 +48,33 @@ The system is built for **serious interview preparation**, moving away from pass
 
 ## 🏗 Project Architecture
 
-### **Frontend (`/client`)**
+### **Frontend (`frontend/interview-prep-ai`)**
 ```
 src/
 ├── components/
 │   ├── Cards/            # Interview & question cards
-│   ├── Inputs/           # Reusable inputs
-│   ├── Layouts/          # Page wrappers
+│   ├── Input/            # Reusable inputs
+│   ├── layouts/          # Page wrappers
 │   ├── Loader/           # Loading states
 │   └── Modal.jsx         # Global modal system
 ├── context/              # State management (Auth/Session)
-│ ├── pages/
-│ │ ├── Auth/             # Login & Register
-│ │ ├── Home/             # Dashboard
-│ │ ├── InterviewPrep/    # Interview flow
-│ │ └── LandingPage.jsx   # Auth, Dashboard, Prep Flow
+├── pages/
+│   ├── Auth/             # Login & Register
+│   ├── Home/             # Dashboard
+│   ├── InterviewPrep/    # Interview flow
+│   ├── CareerAssistant/  # AI Career Assistant hub
+│   └── LandingPage.jsx   # Auth, Dashboard, Prep Flow
 └── utils/                # API helpers & interceptors
 ```
 
-### **Backend (`/server`)**
+### **Backend (`backend`)**
 ```
-server/
+backend/
 ├── controllers/          # Business logic & AI orchestration
 ├── middlewares/          # Auth guards & validation
 ├── models/               # Mongoose schemas
 ├── routes/               # API endpoints
+├── services/             # Email & AI assistant services
 └── utils/                # Prompt engineering & AI helpers
 ```
 
@@ -120,36 +122,50 @@ The application uses **Centralized Prompt Management** to ensure consistent, hig
 ### 1. Clone the Repository
 ```bash
 git clone <repository_url>
-cd interview-prep-ai
+cd Interview-Prep-AI
 ```
 ### 2. Backend Setup
 
-Create a .env file inside the /server directory:
+Create a `.env` file inside the `backend` directory:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection
 JWT_SECRET=your_jwt_secret
-GEMINI_API_KEY=your_gemini_api_key
+OPENROUTER_API_KEY=your_openrouter_api_key
+FIREBASE_PROJECT_ID=your_firebase_project_id
+FIREBASE_CLIENT_EMAIL=your_firebase_client_email
+FIREBASE_PRIVATE_KEY=your_firebase_private_key
+ADMIN_EMAIL=admin@example.com
+# Optional — welcome/admin emails (Brevo):
+BREVO_API_KEY=your_brevo_api_key
+FRONTEND_URL=http://localhost:5173
 ```
 
 Run the backend:
-```
-cd server
+```bash
+cd backend
 npm install
-npm run server
+npm run dev    # or: npm start
 ```
 ### 3. Frontend Setup
 
-Create a .env file inside /client/interview-prep-ai:
+Create a `.env` file inside `frontend/interview-prep-ai`:
 
 ```env
+# Optional — point the frontend at a local backend (defaults to the deployed API):
 VITE_API_BASE_URL=http://localhost:5000
+
+# Firebase (Google login):
+VITE_FIREBASE_API_KEY=your_firebase_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_APP_ID=your_firebase_app_id
 ```
 
 Run the frontend:
 ```bash
-cd client/interview-prep-ai
+cd frontend/interview-prep-ai
 npm install
 npm run dev
 ```
