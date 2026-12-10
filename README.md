@@ -153,7 +153,9 @@ npm run dev    # or: npm start
 Create a `.env` file inside `frontend/interview-prep-ai`:
 
 ```env
-# Optional — point the frontend at a local backend (defaults to the deployed API):
+# Optional — overrides the API base URL. Defaults:
+#   local dev (localhost/127.0.0.1) -> http://localhost:5000
+#   production                     -> https://intervyoprep.onrender.com
 VITE_API_BASE_URL=http://localhost:5000
 
 # Firebase (Google login):

@@ -4,6 +4,7 @@ import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { UserContext } from "../../context/userContext";
 import { signInWithGoogle } from "../../services/authServices";
+import { describeNetworkError } from "../../utils/networkDiagnostics";
 
 // Turn raw Firebase / Axios errors into an actionable message so failures are
 // diagnosable instead of a generic "Google login failed."
@@ -41,11 +42,6 @@ const describeAuthError = (error) => {
   const serverMessage = error?.response?.data?.message;
   if (serverMessage) return serverMessage;
 
-  // Axios network error — request never got a response (backend down or CORS blocked)
-  if (error?.request && !error?.response) {
-    return "Could not reach the server. Check that the backend is running and that CORS allows this site's origin.";
-  }
-
   return error?.message || "Google login failed.";
 };
 
@@ -71,6 +67,9 @@ const GoogleButton = () => {
       console.error("Google login failed:", error);
       if (error?.code === "auth/cancelled-popup-request") {
         toast("Sign-in cancelled.", { icon: "ℹ️" });
+      } else if (error?.request && !error?.response) {
+        // Network-level failure: probe the backend and explain exactly what's wrong
+        toast.error(await describeNetworkError(error));
       } else {
         toast.error(describeAuthError(error));
       }

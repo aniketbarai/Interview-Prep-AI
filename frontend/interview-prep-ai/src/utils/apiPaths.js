@@ -1,6 +1,15 @@
+// Prefer an explicit override. In local dev, default to the local backend;
+// otherwise use the deployed API. (Logged to the console at startup — see
+// utils/networkDiagnostics.js.)
+const isLocalHost =
+  typeof window !== "undefined" &&
+  ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
 export const BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
-  "https://interview-prep-ai-1-8pyn.onrender.com";
+  (isLocalHost
+    ? "http://localhost:5000"
+    : "https://intervyoprep.onrender.com");
 
 export const API_PATHS = {
   AUTH: {
