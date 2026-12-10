@@ -21,7 +21,7 @@ const getClient = () => {
 
     defaultHeaders: {
       "HTTP-Referer": "http://localhost:5173",
-      "X-Title": "Interview Prep AI"
+      "X-Title": "IntervyoPrep"
     }
   });
 

@@ -39,20 +39,44 @@ if (!process.env.BREVO_API_KEY) {
   console.warn("BREVO_API_KEY is not set — welcome/admin emails will be skipped.");
 }
 
-const allowedOrigins = [
-  process.env.FRONTEND_URL || "https://interview-prep-ai-rho.vercel.app",
+// Allowed frontend origins: defaults + any extra origins from FRONTEND_URL (comma-separated).
+const defaultOrigins = [
   "http://localhost:5173",
-].filter(Boolean);
+  "http://127.0.0.1:5173",
+  "https://interview-prep-ai-rho.vercel.app",
+  "https://interviewprepai.com",
+  "https://www.interviewprepai.com",
+];
+
+const allowedOrigins = new Set(
+  [
+    ...(process.env.FRONTEND_URL || "").split(",").map((s) => s.trim()).filter(Boolean),
+    ...defaultOrigins,
+  ]
+);
+
+// Allow Vercel deploy-preview URLs (https://*.vercel.app) alongside the list.
+const isVercelPreview = (hostname) =>
+  hostname === "vercel.app" || hostname.endsWith(".vercel.app");
 
 // Middleware to handle CORS
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error(`CORS origin denied: ${origin}`));
+      // No Origin header: same-origin, curl, or server-to-server — allow.
+      if (!origin || allowedOrigins.has(origin)) {
+        return callback(null, true);
       }
+      try {
+        const { protocol, hostname } = new URL(origin);
+        if (protocol === "https:" && isVercelPreview(hostname)) {
+          return callback(null, true);
+        }
+      } catch {
+        // invalid origin string — deny below
+      }
+      console.warn(`CORS origin denied: ${origin}`);
+      callback(null, false);
     },
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],

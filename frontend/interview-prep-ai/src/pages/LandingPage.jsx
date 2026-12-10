@@ -74,7 +74,7 @@ const LandingPage = () => {
               </div>
               <div>
                 <h1 className="text-base font-semibold text-slate-900 sm:text-lg">
-                  Interview Prep AI
+                  IntervyoPrep
                 </h1>
                 <p className="hidden text-xs text-slate-500 sm:block">
                   Interview practice platform
@@ -184,7 +184,7 @@ const LandingPage = () => {
                     <div className="relative overflow-hidden rounded-[24px] bg-slate-950">
                       <img
                         src={HERO_IMG}
-                        alt="Interview Prep AI dashboard preview"
+                        alt="IntervyoPrep dashboard preview"
                         width="1200"
                         height="860"
                         loading="eager"

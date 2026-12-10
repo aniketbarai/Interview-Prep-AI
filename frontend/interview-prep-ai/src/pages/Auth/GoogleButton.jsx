@@ -5,6 +5,50 @@ import { useNavigate } from "react-router-dom";
 import { UserContext } from "../../context/userContext";
 import { signInWithGoogle } from "../../services/authServices";
 
+// Turn raw Firebase / Axios errors into an actionable message so failures are
+// diagnosable instead of a generic "Google login failed."
+const describeAuthError = (error) => {
+  const code = error?.code || "";
+
+  const firebaseHints = {
+    "auth/operation-not-allowed":
+      "Google sign-in is not enabled. In Firebase Console → Authentication → Sign-in method, enable the Google provider.",
+    "auth/unauthorized-domain":
+      "This domain is not authorized. In Firebase Console → Authentication → Settings → Authorized domains, add this site's domain.",
+    "auth/popup-blocked":
+      "The sign-in popup was blocked by the browser. Allow popups for this site and try again.",
+    "auth/popup-closed-by-user":
+      "The sign-in popup was closed before finishing. Please try again.",
+    "auth/cancelled-popup-request":
+      "Sign-in was cancelled.",
+    "auth/invalid-api-key":
+      "Firebase API key is invalid. Check VITE_FIREBASE_API_KEY in frontend/interview-prep-ai/.env",
+    "auth/configuration-not-found":
+      "Firebase config is missing or wrong. Check the VITE_FIREBASE_* values in frontend/interview-prep-ai/.env",
+    "auth/invalid-credential":
+      "Firebase rejected the credential. Check the VITE_FIREBASE_* values and the Google OAuth client setup.",
+    "auth/network-request-failed":
+      "Network error while contacting Firebase. Check your internet connection / ad-blockers.",
+    "auth/user-disabled":
+      "This Google account has been disabled.",
+    "auth/account-exists-with-different-credential":
+      "An account with this email already exists using a different sign-in method. Log in with email and password instead.",
+  };
+
+  if (firebaseHints[code]) return `${code}: ${firebaseHints[code]}`;
+
+  // Axios error with a server response (backend exchange failed)
+  const serverMessage = error?.response?.data?.message;
+  if (serverMessage) return serverMessage;
+
+  // Axios network error — request never got a response (backend down or CORS blocked)
+  if (error?.request && !error?.response) {
+    return "Could not reach the server. Check that the backend is running and that CORS allows this site's origin.";
+  }
+
+  return error?.message || "Google login failed.";
+};
+
 const GoogleButton = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { updateUser } = useContext(UserContext);
@@ -24,7 +68,12 @@ const GoogleButton = () => {
         toast.error("Google login succeeded but no token was returned.");
       }
     } catch (error) {
-      toast.error(error?.response?.data?.message || "Google login failed.");
+      console.error("Google login failed:", error);
+      if (error?.code === "auth/cancelled-popup-request") {
+        toast("Sign-in cancelled.", { icon: "ℹ️" });
+      } else {
+        toast.error(describeAuthError(error));
+      }
     } finally {
       setIsLoading(false);
     }

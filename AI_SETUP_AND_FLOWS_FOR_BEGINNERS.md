@@ -1,4 +1,4 @@
-# Interview Prep AI — Setup Steps + End-to-End Flows (Beginner Doc)
+# IntervyoPrep — Setup Steps + End-to-End Flows (Beginner Doc)
 
 > This document teaches a beginner **how to set up the app** and **how the AI-driven features flow** from UI → backend → AI provider → database → UI.
 
