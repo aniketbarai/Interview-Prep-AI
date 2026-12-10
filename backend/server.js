@@ -24,11 +24,7 @@ const requiredEnv = [
   "FIREBASE_CLIENT_EMAIL",
   "FIREBASE_PRIVATE_KEY",
   "OPENROUTER_API_KEY",
-  "SMTP_HOST",
-"SMTP_PORT",
-"SMTP_USER",
-"SMTP_PASS",
-"ADMIN_EMAIL",
+  "ADMIN_EMAIL",
 ];
 
 
@@ -36,6 +32,11 @@ const missingEnv = requiredEnv.filter((name) => !process.env[name]);
 if (missingEnv.length) {
   console.error("Missing required environment variables:", missingEnv.join(", "));
   process.exit(1);
+}
+
+// Emails (Brevo) are fire-and-forget: warn instead of crashing when unconfigured.
+if (!process.env.BREVO_API_KEY) {
+  console.warn("BREVO_API_KEY is not set — welcome/admin emails will be skipped.");
 }
 
 const allowedOrigins = [

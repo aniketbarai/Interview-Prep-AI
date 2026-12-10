@@ -29,7 +29,7 @@ const getClient = () => {
     apiKey: process.env.OPENROUTER_API_KEY,
     defaultHeaders: {
       "HTTP-Referer": "http://localhost:5173",
-      "X-Title": "AI Interview Prep",
+      "X-Title": "Interview Prep AI",
     },
   });
 

@@ -107,7 +107,13 @@ const InterviewPrep = () => {
         }
       );
 
-      const questions = aiResponse.data
+      const rawQuestions = Array.isArray(aiResponse.data)
+        ? aiResponse.data
+        : Array.isArray(aiResponse.data?.questions)
+          ? aiResponse.data.questions
+          : [];
+
+      const questions = rawQuestions
         .map((q) => ({
           question:
             typeof q.question === "string"

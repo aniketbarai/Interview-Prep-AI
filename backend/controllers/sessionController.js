@@ -22,7 +22,7 @@ const createSession = async (req, res) => {
       experience,
       topicsToFocus,
       description,
-      numberOfQuestions:10
+      numberOfQuestions: questions.length
     });
 
     const questionDocs = await Question.insertMany(
@@ -78,6 +78,14 @@ const getSessionById = async (req, res) => {
             return res.status(404).json({ success: false, message: "Session not found." })
         }
 
+        // Only the owner can view a session
+        if (session.user?.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                success: false,
+                message: "You are not authorized to view this session."
+            })
+        }
+
         res.status(200).json({ success: true, session })
     } catch (error) {
         console.error("Get session by ID error:", error) // ✅ logging added
@@ -95,7 +103,7 @@ const deleteSession = async (req, res) => {
         }
 
         // ✅ FIXED: ObjectId comparison bug
-        if (session.user.toString() !== req.user._id.toString()) {
+        if (session.user?.toString() !== req.user._id.toString()) {
             return res.status(401).json({
                 success: false,
                 message: "You are not authorized to delete this session."
@@ -105,7 +113,7 @@ const deleteSession = async (req, res) => {
         await Question.deleteMany({ session: session._id })
         await session.deleteOne()
 
-        res.status(201).json({ message: "Session deleted successfully" })
+        res.status(200).json({ success: true, message: "Session deleted successfully" })
     } catch (error) {
         console.error("Delete session error:", error) // ✅ logging added
         res.status(500).json({ message: "Server Error", success: false })

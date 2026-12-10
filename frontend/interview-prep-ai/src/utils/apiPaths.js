@@ -1,4 +1,6 @@
-export const BASE_URL = "https://interview-prep-ai-1-8pyn.onrender.com";
+export const BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://interview-prep-ai-1-8pyn.onrender.com";
 
 export const API_PATHS = {
   AUTH: {

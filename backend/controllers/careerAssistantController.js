@@ -99,7 +99,6 @@ const resumeReviewer = async (req, res) => {
     success: false,
     message: "Failed to review resume",
     error: error.message,
-    stack: error.stack,
   });
 }
 };
