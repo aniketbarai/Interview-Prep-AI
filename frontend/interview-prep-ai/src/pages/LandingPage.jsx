@@ -529,7 +529,7 @@ const LandingPage = () => {
               </ul>
             </motion.div>
 
-            {/* Product preview */}
+            {/* Free-floating hero illustration */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -537,64 +537,32 @@ const LandingPage = () => {
               className="relative"
             >
               <div
-                className="absolute -inset-2 -z-10 rounded-2xl blur-xl"
+                className="absolute -inset-6 -z-10 rounded-full blur-3xl"
                 style={{
                   background:
                     "linear-gradient(135deg, rgba(8, 164, 141, 0.24), transparent 55%, rgba(13, 196, 168, 0.18))",
                 }}
               />
 
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_24px_50px_-24px_rgba(15,23,42,0.3)]">
-                {/* Window bar */}
-                <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-3.5 py-2">
-                  <div className="flex gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-slate-300" />
-                    <span className="h-2 w-2 rounded-full bg-slate-300" />
-                    <span className="h-2 w-2 rounded-full bg-slate-300" />
-                  </div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                    Live session overview
-                  </p>
-                  <span className="w-8" />
-                </div>
-
-                <div className="relative bg-slate-950">
-                  <img
-                    src={HERO_IMG}
-                    alt="IntervyoPrep AI career platform illustration"
-                    width="1200"
-                    height="675"
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                    className="h-[260px] w-full object-cover opacity-90 sm:h-[340px] lg:h-[400px]"
-                  />
-
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,23,42,0.05)_0%,rgba(15,23,42,0.65)_100%)]" />
-
-                  <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                    <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-md">
-                      Smooth motion
-                    </span>
-                    <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-md">
-                      Responsive layout
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-3 left-3 right-3 grid grid-cols-3 divide-x divide-white/15 overflow-hidden rounded-lg border border-white/15 bg-white/10 text-white backdrop-blur-md">
-                    {heroStats.map((stat) => (
-                      <div key={stat.label} className="px-3 py-2">
-                        <div className="text-base font-semibold sm:text-lg">
-                          {stat.value}
-                        </div>
-                        <div className="text-[11px] leading-3.5 text-white/75">
-                          {stat.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              {/* Free-floating hero illustration — no frame, soft edge fades */}
+              <img
+                src={HERO_IMG}
+                alt="IntervyoPrep AI career platform illustration"
+                width="1200"
+                height="675"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className="w-full select-none"
+                style={{
+                  maskImage:
+                    "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)",
+                  maskComposite: "intersect",
+                  WebkitMaskComposite: "source-in",
+                }}
+              />
             </motion.div>
           </section>
 
