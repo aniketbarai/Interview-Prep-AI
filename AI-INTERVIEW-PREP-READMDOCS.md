@@ -1,4 +1,4 @@
-# Interview Prep AI — Deep Study & AI Walkthrough (README)
+# IntervyoPrep — Deep Study & AI Walkthrough (README)
 
 > Exam-notes style documentation for how this project works **from beginning to end**, with diagrams, flowcharts, and “how to rebuild the same app” guidance.
 
@@ -20,7 +20,7 @@
 
 ## 1) Project Overview
 ### What the project does (simple)
-**Interview Prep AI** is a web app that helps users prepare for technical interviews by:
+**IntervyoPrep** is a web app that helps users prepare for technical interviews by:
 - generating role-based interview questions (AI)
 - generating deep concept explanations (AI)
 - storing everything in MongoDB so users can revisit and revise

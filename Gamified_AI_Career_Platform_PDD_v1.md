@@ -1,6 +1,6 @@
 # Product Design Document (PDD) v1 — Gamified AI Career Platform (Additive & Backward-Compatible)
 
-> **Scope**: Redesign and extend the existing *Interview Prep AI* app into a modern gamified AI Career Platform. **No existing feature will be removed, rewritten, or broken.** All new functionality is additive and must remain backward compatible with current routes and collections.
+> **Scope**: Redesign and extend the existing *IntervyoPrep* app into a modern gamified AI Career Platform. **No existing feature will be removed, rewritten, or broken.** All new functionality is additive and must remain backward compatible with current routes and collections.
 
 ---
 
@@ -1118,7 +1118,7 @@ All components are additive; existing components can be reused visually.
 ---
 
 ## 25) Conclusion
-This PDD transforms the existing Interview Prep AI app into a scalable, premium gamified career platform by layering a complete progression/reward system and narrative UI (Career City) on top of your already robust interview and coaching capabilities.
+This PDD transforms the existing IntervyoPrep app into a scalable, premium gamified career platform by layering a complete progression/reward system and narrative UI (Career City) on top of your already robust interview and coaching capabilities.
 
 All additions are additive/backward compatible:
 - Existing routes and data collections remain compatible.

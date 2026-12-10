@@ -1,4 +1,4 @@
-﻿import axiosInstance from "../utils/axiosInstance";
+import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
 
 let firebaseAuthSingleton;
@@ -20,7 +20,27 @@ const getFirebaseAuth = async () => {
     appId: import.meta.env.VITE_FIREBASE_APP_ID,
   };
 
-  const app = initializeApp(firebaseConfig, "interview-prep-ai");
+  // Fail early with a clear message instead of a cryptic Firebase error later.
+  const envVarNames = {
+    apiKey: "VITE_FIREBASE_API_KEY",
+    authDomain: "VITE_FIREBASE_AUTH_DOMAIN",
+    projectId: "VITE_FIREBASE_PROJECT_ID",
+    appId: "VITE_FIREBASE_APP_ID",
+  };
+  const missing = Object.entries(firebaseConfig)
+    .filter(([, value]) => !value)
+    .map(([key]) => envVarNames[key]);
+
+  if (missing.length > 0) {
+    const error = new Error(
+      `Firebase config is incomplete (missing: ${missing.join(", ")}). ` +
+        "Set the VITE_FIREBASE_* variables in frontend/interview-prep-ai/.env (and in your host's environment for deployed builds)."
+    );
+    error.code = "auth/configuration-not-found";
+    throw error;
+  }
+
+  const app = initializeApp(firebaseConfig, "intervyo-prep");
   const auth = getAuth(app);
   const googleProvider = new GoogleAuthProvider();
   googleProvider.setCustomParameters({ prompt: "select_account" });

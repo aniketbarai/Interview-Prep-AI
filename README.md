@@ -1,4 +1,4 @@
-# 🚀 Interview Prep AI
+# 🚀 IntervyoPrep
 
 An AI-driven technical interview preparation web application designed to simulate structured interviews, generate role-specific challenges, and facilitate deep concept retention through AI-powered explanations. 
 

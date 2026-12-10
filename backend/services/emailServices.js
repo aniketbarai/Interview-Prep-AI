@@ -50,7 +50,7 @@ const baseTemplate = (content) => `
     <div style="max-width:600px;margin:auto;background:white;padding:25px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1);">
 
       <div style="text-align:center;margin-bottom:20px;">
-        <h2 style="color:#4f46e5;">Interview Prep AI 🚀</h2>
+        <h2 style="color:#4f46e5;">IntervyoPrep 🚀</h2>
       </div>
 
       ${content}
@@ -58,7 +58,7 @@ const baseTemplate = (content) => `
       <hr style="margin:20px 0;" />
 
       <p style="font-size:12px;color:#888;text-align:center;">
-        © ${new Date().getFullYear()} Interview Prep AI. All rights reserved.
+        © ${new Date().getFullYear()} IntervyoPrep. All rights reserved.
       </p>
 
     </div>
@@ -103,10 +103,10 @@ const sendWelcomeEmail = async (email, name) => {
     const res = await mailApi.sendTransacEmail({
       sender: {
         email: process.env.ADMIN_EMAIL,
-        name: "Interview Prep AI",
+        name: "IntervyoPrep",
       },
       to: [{ email }],
-      subject: "Welcome to Interview Prep AI 🚀",
+      subject: "Welcome to IntervyoPrep 🚀",
       htmlContent: html,
     });
 
@@ -133,7 +133,7 @@ const notifyAdmin = async (email, name, type = "REGISTER") => {
       <h2 style="color:#111;">Admin Alert ⚡</h2>
 
       <p style="color:#555;">
-        A new user activity was detected in Interview Prep AI system.
+        A new user activity was detected in IntervyoPrep system.
       </p>
 
       <div style="background:#f9fafb;padding:15px;border-radius:8px;">
@@ -151,10 +151,10 @@ const notifyAdmin = async (email, name, type = "REGISTER") => {
     const res = await mailApi.sendTransacEmail({
       sender: {
         email: process.env.ADMIN_EMAIL,
-        name: "Interview Prep AI System",
+        name: "IntervyoPrep System",
       },
       to: [{ email: process.env.ADMIN_EMAIL }],
-      subject: `New User ${type} - Interview Prep AI`,
+      subject: `New User ${type} - IntervyoPrep`,
       htmlContent: html,
     });
 
