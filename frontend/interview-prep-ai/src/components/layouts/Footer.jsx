@@ -27,17 +27,17 @@ const Footer = () => {
 
   return (
     <footer className="mt-auto">
-      {/* Brand accent line — matches the dashboard hero */}
-      <div className="h-1 w-full bg-gradient-to-r from-orange-500 via-orange-400 to-amber-300" />
+      {/* Brand accent line in #08A48D teal gradient */}
+      <div className="h-1 w-full bg-gradient-to-r from-[#08A48D] via-[#0dc4a8] to-teal-300" />
 
       <div className="border-t border-slate-200 bg-white">
-        <div className="page-shell grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           {/* Brand */}
           <div className="max-w-sm sm:col-span-2 lg:col-span-1">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <img src={logo} alt="IntervyoPrep" className="h-8 w-auto" />
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <img src={logo} alt="IntervyoPrep" className="h-7 w-auto sm:h-8" />
             </Link>
-            <p className="mt-4 text-sm leading-6 text-slate-600">
+            <p className="mt-3 text-sm leading-5 text-slate-600">
               Generate role-specific questions, learn through expanded answers,
               pin what matters, and keep every session organized in one clean
               workspace.
@@ -46,17 +46,18 @@ const Footer = () => {
 
           {/* Product */}
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               Product
             </p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-2">
               {productLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-sm text-slate-600 transition-colors hover:text-orange-600"
+                    className="group relative inline-block py-0.5 text-sm text-slate-600 transition-colors hover:text-[#068270]"
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <span className="absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#08A48D] transition-transform duration-300 ease-out group-hover:scale-x-100" />
                   </Link>
                 </li>
               ))}
@@ -65,19 +66,20 @@ const Footer = () => {
 
           {/* Resources */}
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               Resources
             </p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-2">
               {resourceLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-slate-600 transition-colors hover:text-orange-600"
+                    className="group relative inline-block py-0.5 text-sm text-slate-600 transition-colors hover:text-[#068270]"
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <span className="absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#08A48D] transition-transform duration-300 ease-out group-hover:scale-x-100" />
                   </a>
                 </li>
               ))}
@@ -86,25 +88,25 @@ const Footer = () => {
 
           {/* CTA */}
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               Keep practicing
             </p>
-            <p className="mt-4 text-sm leading-6 text-slate-600">
+            <p className="mt-3 text-sm leading-5 text-slate-600">
               Jump back into your prep workspace and continue where you left off.
             </p>
             <Link
               to="/dashboard"
-              className="mt-4 inline-flex h-10 items-center gap-2 rounded-md bg-orange-600 px-5 text-sm font-medium text-white transition-colors hover:bg-orange-700"
+              className="group mt-3.5 inline-flex h-10 items-center gap-2 rounded-lg bg-[#08A48D] px-5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#068270]"
             >
-              Open dashboard
-              <LuArrowRight />
+              <span>Open dashboard</span>
+              <LuArrowRight className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="border-t border-slate-200">
-          <div className="page-shell flex flex-col items-center justify-between gap-3 py-5 sm:flex-row">
+          <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 sm:flex-row sm:px-6">
             <p className="text-xs text-slate-500">
               © {year} IntervyoPrep. All rights reserved.
             </p>
@@ -116,7 +118,7 @@ const Footer = () => {
                   href="https://www.linkedin.com/in/aniketbarai"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-slate-600 transition-colors hover:text-orange-600"
+                  className="font-medium text-slate-600 transition-colors hover:text-[#068270]"
                 >
                   Aniket Barai
                 </a>
@@ -128,7 +130,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:border-orange-200 hover:text-orange-600"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/10 hover:text-[#08A48D]"
                 >
                   <LuGithub />
                 </a>
@@ -137,7 +139,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:border-orange-200 hover:text-orange-600"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/10 hover:text-[#08A48D]"
                 >
                   <LuLinkedin />
                 </a>
