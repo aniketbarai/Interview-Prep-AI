@@ -155,7 +155,7 @@ Create a `.env` file inside `frontend/interview-prep-ai`:
 ```env
 # Optional — overrides the API base URL. Defaults:
 #   local dev (localhost/127.0.0.1) -> http://localhost:5000
-#   production                     -> https://interview-prep-ai-1-8pyn.onrender.com
+#   production                     -> https://intervyoprep.onrender.com
 VITE_API_BASE_URL=http://localhost:5000
 
 # Firebase (Google login):
