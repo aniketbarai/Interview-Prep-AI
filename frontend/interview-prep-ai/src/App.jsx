@@ -52,102 +52,41 @@ const routeFallback = (
   </div>
 );
 
+// Auth guard: keeps nav links "working" — logged-out visitors are sent to
+// the landing page (with its login modal) instead of hitting a 401 loop.
+const ProtectedRoute = ({ children }) => {
+  const { user, loading } = useContext(UserContext);
+  if (loading) return routeFallback;
+  return user ? children : <Navigate to="/" replace />;
+};
+
+const page = (Component) => (
+  <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
+    <Suspense fallback={routeFallback}>
+      <Component />
+    </Suspense>
+  </motion.div>
+);
+
+const protectedPage = (Component) => (
+  <ProtectedRoute>{page(Component)}</ProtectedRoute>
+);
+
 const AnimatedRoutes = () => {
   const location = useLocation();
 
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
-        <Route
-          path="/"
-          element={
-            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <Suspense fallback={routeFallback}>
-                <LandingPage />
-              </Suspense>
-            </motion.div>
-          }
-        />
-        <Route
-          path="/dashboard"
-          element={
-            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <Suspense fallback={routeFallback}>
-                <Dashboard />
-              </Suspense>
-            </motion.div>
-          }
-        />
-        <Route
-          path="/interview-prep/:sessionId"
-          element={
-            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <Suspense fallback={routeFallback}>
-                <InterviewPrep />
-              </Suspense>
-            </motion.div>
-          }
-        />
-        <Route
-          path="/career-assistant"
-          element={
-            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <Suspense fallback={routeFallback}>
-                <CareerAssistantHub />
-              </Suspense>
-            </motion.div>
-          }
-        />
-        <Route
-          path="/career-assistant/interview"
-          element={
-            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <Suspense fallback={routeFallback}>
-                <InterviewCoachPage />
-              </Suspense>
-            </motion.div>
-          }
-        />
-        <Route
-          path="/career-assistant/resume"
-          element={
-            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <Suspense fallback={routeFallback}>
-                <ResumeReviewerPage />
-              </Suspense>
-            </motion.div>
-          }
-        />
-        <Route
-          path="/career-assistant/project"
-          element={
-            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <Suspense fallback={routeFallback}>
-                <ProjectReviewerPage />
-              </Suspense>
-            </motion.div>
-          }
-        />
-        <Route
-          path="/career-assistant/roadmap"
-          element={
-            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <Suspense fallback={routeFallback}>
-                <CareerAdvisorPage />
-              </Suspense>
-            </motion.div>
-          }
-        />
-        <Route
-          path="/career-assistant/hr"
-          element={
-            <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
-              <Suspense fallback={routeFallback}>
-                <HRInterviewerPage />
-              </Suspense>
-            </motion.div>
-          }
-        />
+        <Route path="/" element={page(LandingPage)} />
+        <Route path="/dashboard" element={protectedPage(Dashboard)} />
+        <Route path="/interview-prep/:sessionId" element={protectedPage(InterviewPrep)} />
+        <Route path="/career-assistant" element={protectedPage(CareerAssistantHub)} />
+        <Route path="/career-assistant/interview" element={protectedPage(InterviewCoachPage)} />
+        <Route path="/career-assistant/resume" element={protectedPage(ResumeReviewerPage)} />
+        <Route path="/career-assistant/project" element={protectedPage(ProjectReviewerPage)} />
+        <Route path="/career-assistant/roadmap" element={protectedPage(CareerAdvisorPage)} />
+        <Route path="/career-assistant/hr" element={protectedPage(HRInterviewerPage)} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AnimatePresence>

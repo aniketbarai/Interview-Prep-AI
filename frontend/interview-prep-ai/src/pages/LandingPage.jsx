@@ -11,6 +11,7 @@ import Modal from "../components/Modal";
 import { UserContext } from "../context/userContext";
 import ProfileInfoCard from "../components/Cards/ProfileInfoCard";
 import Footer from "../components/layouts/Footer";
+import logo from "../assets/logo.png";
 
 const heroStats = [
   { value: "10x", label: "Faster prep cycles" },
@@ -69,19 +70,14 @@ const LandingPage = () => {
 
         <div className="page-shell relative z-10 pt-6">
           <header className="glass-surface sticky top-4 z-20 mx-auto flex items-center justify-between rounded-full px-4 py-3 shadow-[0_18px_60px_-40px_rgba(15,23,42,0.35)]">
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-900 text-white">
-                <LuSparkles className="text-base text-orange-400" />
-              </div>
-              <div>
-                <h1 className="text-base font-semibold text-slate-900">
-                  IntervyoPrep
-                </h1>
-                <p className="hidden text-xs text-slate-500 sm:block">
-                  Interview practice platform
-                </p>
-              </div>
-            </div>
+            <h1 className="flex items-center gap-3">
+              <img
+                src={logo}
+                alt="IntervyoPrep"
+                className="h-8 w-auto"
+              />
+              <span className="sr-only">IntervyoPrep</span>
+            </h1>
 
             {user ? (
               <div className="hidden sm:block">
