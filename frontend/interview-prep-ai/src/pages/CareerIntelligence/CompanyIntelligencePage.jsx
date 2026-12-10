@@ -35,7 +35,7 @@ const questionTabs = [
 ];
 
 const sourceTypeTone = (t) =>
-  t === "verified" ? "green" : t === "candidateReported" ? "amber" : "slate";
+  t === "verified" ? "green" : t === "candidateReported" ? "violet" : "slate";
 
 const CompanyIntelligencePage = () => {
   const navigate = useNavigate();
@@ -205,7 +205,7 @@ const CompanyIntelligencePage = () => {
           <Disclaimer>{research.disclaimer}</Disclaimer>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone={research.researchStatus === "full" ? "green" : research.researchStatus === "partial" ? "amber" : "slate"}>
+            <Badge tone={research.researchStatus === "full" ? "green" : research.researchStatus === "partial" ? "violet" : "slate"}>
               <LuShieldCheck className="text-xs" />
               {research.researchStatus === "full"
                 ? "Official sources verified"
@@ -327,7 +327,7 @@ const CompanyIntelligencePage = () => {
                       <div className="text-sm font-medium text-slate-800">{r.round}</div>
                       <div className="mt-0.5 text-[11px] leading-4 text-slate-500">{r.rationale}</div>
                     </div>
-                    <Badge tone={r.likelihood === "reported" ? "amber" : "slate"}>{r.likelihood}</Badge>
+                    <Badge tone={r.likelihood === "reported" ? "violet" : "slate"}>{r.likelihood}</Badge>
                   </div>
                 ))}
                 {!(research.potentialRounds || []).length && (

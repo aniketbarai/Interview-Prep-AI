@@ -367,7 +367,7 @@ const RoadmapPage = () => {
                                 <LuClock className="text-[10px]" /> {task.estimatedMinutes} min
                               </span>
                               {task.rescheduledFrom && (
-                                <Badge tone="amber">moved from day {task.rescheduledFrom}</Badge>
+                                <Badge>moved from day {task.rescheduledFrom}</Badge>
                               )}
                             </div>
                           </>

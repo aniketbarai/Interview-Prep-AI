@@ -180,7 +180,7 @@ const SavedReportsPage = () => {
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-semibold text-slate-900">{openReport.title}</h3>
                 <Badge tone="teal">v{openReport.version}</Badge>
-                {openReport.stale && <Badge tone="amber">stale — sources changed</Badge>}
+                {openReport.stale && <Badge tone="red">stale — sources changed</Badge>}
               </div>
               <div className="mt-1 text-xs text-slate-500">
                 Generated {new Date(openReport.createdAt).toLocaleString()}
@@ -294,7 +294,7 @@ const SavedReportsPage = () => {
                   <div className="flex items-center gap-2">
                     <span className="truncate text-sm font-medium text-slate-900">{item.title}</span>
                     <Badge tone="teal">v{item.version}</Badge>
-                    {item.stale && <Badge tone="amber">stale</Badge>}
+                    {item.stale && <Badge tone="red">stale</Badge>}
                   </div>
                   <div className="mt-0.5 text-xs text-slate-500">
                     {item.jobAnalysis?.jobTitle || "—"} @ {item.jobAnalysis?.companyName || "—"} ·{" "}

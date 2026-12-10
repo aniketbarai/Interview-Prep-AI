@@ -425,7 +425,7 @@ const JDDecoderPage = () => {
                     <div className="text-sm font-medium text-slate-800">{r.round}</div>
                     <div className="mt-0.5 text-xs leading-5 text-slate-500">{r.rationale}</div>
                   </div>
-                  <Badge tone={r.likelihood === "reported" ? "amber" : "slate"}>{r.likelihood}</Badge>
+                  <Badge tone={r.likelihood === "reported" ? "violet" : "slate"}>{r.likelihood}</Badge>
                 </div>
               ))}
             </div>
@@ -438,7 +438,7 @@ const JDDecoderPage = () => {
                   <div className="text-sm leading-6 text-slate-700">{q.question}</div>
                   <div className="mt-1.5 flex gap-1.5">
                     <Badge>{q.topic || "general"}</Badge>
-                    <Badge tone={q.difficulty === "hard" ? "red" : q.difficulty === "easy" ? "green" : "amber"}>{q.difficulty}</Badge>
+                    <Badge tone={q.difficulty === "hard" ? "red" : q.difficulty === "easy" ? "green" : "violet"}>{q.difficulty}</Badge>
                   </div>
                 </div>
               ))}

@@ -16,7 +16,7 @@ export const Badge = ({ children, tone = "slate" }) => {
     slate: "border-slate-200 bg-slate-50 text-slate-600",
     teal: "border-[#08A48D]/25 bg-[#08A48D]/10 text-[#068270]",
     green: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    amber: "border-amber-200 bg-amber-50 text-amber-700",
+    violet: "border-violet-200 bg-violet-50 text-violet-700",
     red: "border-rose-200 bg-rose-50 text-rose-700",
   };
   return (
@@ -110,8 +110,8 @@ export const SkillMeter = ({ current = 0, required = 0 }) => (
 );
 
 export const Disclaimer = ({ children }) => (
-  <div className="flex items-start gap-2.5 rounded-lg border border-amber-200/70 bg-amber-50/70 px-4 py-3 text-xs leading-5 text-amber-800">
-    <LuTriangleAlert className="mt-0.5 shrink-0 text-amber-600" />
+  <div className="flex items-start gap-2.5 rounded-lg border border-violet-200/70 bg-violet-50/60 px-4 py-3 text-xs leading-5 text-violet-800">
+    <LuTriangleAlert className="mt-0.5 shrink-0 text-violet-600" />
     <div>{children}</div>
   </div>
 );
@@ -120,7 +120,7 @@ export const VerifiedTag = ({ verified }) =>
   verified ? (
     <Badge tone="green"><LuCheck className="text-[11px]" /> Verified</Badge>
   ) : (
-    <Badge tone="amber"><LuInfo className="text-[11px]" /> AI estimate</Badge>
+    <Badge tone="violet"><LuInfo className="text-[11px]" /> AI estimate</Badge>
   );
 
 export const EmptyState = ({ title, detail, action }) => (
