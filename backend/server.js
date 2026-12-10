@@ -43,9 +43,7 @@ if (!process.env.BREVO_API_KEY) {
 const defaultOrigins = [
   "http://localhost:5173",
   "http://127.0.0.1:5173",
-  "https://interview-prep-ai-rho.vercel.app",
-  "https://interviewprepai.com",
-  "https://www.interviewprepai.com",
+  "https://intervyoprep.vercel.app",
 ];
 
 const allowedOrigins = new Set(
