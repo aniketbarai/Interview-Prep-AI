@@ -5,36 +5,25 @@ import { LuMenu, LuPanelTopClose, LuSparkles } from "react-icons/lu";
 
 import ProfileInfoCard from "../Cards/ProfileInfoCard";
 
-// Cleaned up core classes to work reliably across viewports and active state transitions
 const navLinkClass = ({ isActive }) => {
-  const baseClasses = "rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 block text-center md:inline-block";
-  
-  // 📱 Mobile styles are the baseline, 💻 Desktop overrides happen at md: breakpoints
-  const activeClasses = "bg-black text-white md:bg-slate-900 md:text-white md:shadow-lg md:shadow-slate-900/20";
-  const inactiveClasses = "text-zinc-400 hover:text-white bg-zinc-900 hover:bg-zinc-800 md:bg-transparent md:text-slate-600 md:hover:bg-slate-100 md:hover:text-slate-900";
-  
+  const baseClasses =
+    "block rounded-md px-3.5 py-2 text-sm font-medium transition-colors duration-150 text-center md:inline-block";
+  const activeClasses = "bg-slate-900 text-white";
+  const inactiveClasses =
+    "text-slate-600 hover:bg-slate-100 hover:text-slate-900";
+
   return `${baseClasses} ${isActive ? activeClasses : inactiveClasses}`;
 };
 
 const Navbar = () => {
   const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsScrolled(currentScrollY > 8);
-      setIsVisible(currentScrollY < 20 || currentScrollY < lastScrollY || currentScrollY < 120);
-      lastScrollY = currentScrollY;
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 8);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -45,10 +34,10 @@ const Navbar = () => {
   const shellClass = useMemo(
     () =>
       [
-        "sticky top-0 z-40 transition-all duration-300",
-        isVisible ? "translate-y-0" : "-translate-y-full",
+        "sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur transition-shadow duration-200",
+        isScrolled ? "shadow-sm shadow-slate-900/5" : "",
       ].join(" "),
-    [isVisible]
+    [isScrolled]
   );
 
   return (
@@ -58,21 +47,15 @@ const Navbar = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
     >
-      <div
-        className={[
-          "border-b",
-          isScrolled
-            ? "glass-surface border-white/60 bg-white/80"
-            : "border-transparent bg-transparent",
-        ].join(" ")}
-      >
+      <div className="relative">
         <div className="page-shell flex h-16 items-center justify-between gap-3">
-          <Link to="/dashboard" className="flex items-center gap-3 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/20 transition-transform duration-200 group-hover:scale-105">
-              <LuSparkles className="text-lg" />
+          {/* Brand */}
+          <Link to="/dashboard" className="group flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-900 text-white transition-transform duration-200 group-hover:scale-105">
+              <LuSparkles className="text-base text-orange-400" />
             </div>
             <div className="leading-tight">
-              <h2 className="text-base font-semibold text-slate-900 sm:text-lg">
+              <h2 className="text-base font-semibold text-slate-900">
                 IntervyoPrep
               </h2>
               <p className="hidden text-xs text-slate-500 sm:block">
@@ -81,56 +64,63 @@ const Navbar = () => {
             </div>
           </Link>
 
-          {/* 💻 Desktop Navigation Menu */}
-          <nav className="hidden items-center gap-2 md:flex">
+          {/* Desktop navigation */}
+          <nav className="hidden items-center gap-1.5 md:flex">
             <NavLink to="/" className={navLinkClass} end>
               Home
             </NavLink>
             <NavLink to="/dashboard" className={navLinkClass}>
               Dashboard
             </NavLink>
+            <NavLink to="/career-assistant" className={navLinkClass}>
+              Career Assistant
+            </NavLink>
           </nav>
 
-
-          {/* 💻 Desktop Action System Profile Card */}
+          {/* Desktop profile */}
           <div className="hidden items-center gap-4 md:flex">
+            <div className="h-8 w-px bg-slate-200" />
             <ProfileInfoCard compact />
           </div>
 
-          {/* 📱 Mobile Drawer Menu Hamburger/X Button */}
+          {/* Mobile menu toggle */}
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-900 shadow-sm transition-transform duration-200 hover:scale-105 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-900 transition-colors hover:bg-slate-50 md:hidden"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <LuPanelTopClose className="text-xl" /> : <LuMenu className="text-xl" />}
+            {mobileMenuOpen ? (
+              <LuPanelTopClose className="text-xl" />
+            ) : (
+              <LuMenu className="text-xl" />
+            )}
           </button>
         </div>
 
+        {/* Mobile menu */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -10, height: 0 }}
-              animate={{ opacity: 1, y: 0, height: "auto" }}
-              exit={{ opacity: 0, y: -10, height: 0 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              // Changed background completely to solid pure black (bg-slate-950)
-              className="border-zinc-80 px-4 py-5 backdrop-blur-xl md:hidden shadow-xl"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="absolute inset-x-0 top-full border-b border-slate-200 bg-white px-4 py-4 shadow-lg shadow-slate-900/10 md:hidden"
             >
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-2">
                 <NavLink to="/" className={navLinkClass} end>
                   Home
                 </NavLink>
-
                 <NavLink to="/dashboard" className={navLinkClass}>
                   Dashboard
                 </NavLink>
+                <NavLink to="/career-assistant" className={navLinkClass}>
+                  Career Assistant
+                </NavLink>
 
-                {/* Embedded Profile Area customized for premium presentation inside the dark mobile theme */}
-
-                <div className="rounded-2xl border border-zinc-800 p-3 text-white">
+                <div className="mt-2 rounded-md border border-slate-200 bg-slate-50 p-3">
                   <ProfileInfoCard compact />
                 </div>
               </div>

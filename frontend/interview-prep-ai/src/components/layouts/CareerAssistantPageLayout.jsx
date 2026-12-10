@@ -2,12 +2,14 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { LuArrowLeft } from "react-icons/lu";
 
+import Footer from "./Footer";
+
 const CareerAssistantPageLayout = ({ title, subtitle, children, rightSlot }) => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-dvh bg-transparent">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-6 max-w-7xl">
+    <div className="flex min-h-dvh flex-col bg-transparent">
+      <div className="container mx-auto max-w-7xl flex-1 px-4 py-4 md:px-6 md:py-6 lg:px-8">
         <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
@@ -40,6 +42,7 @@ const CareerAssistantPageLayout = ({ title, subtitle, children, rightSlot }) => 
           <div className="mt-6">{children}</div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };
