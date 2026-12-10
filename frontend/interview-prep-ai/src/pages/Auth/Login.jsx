@@ -7,6 +7,7 @@ import { validateEmail } from "../../utils/helper";
 import axiosInstance from "../../utils/axiosInstance";
 import { API_PATHS } from "../../utils/apiPaths";
 import { UserContext } from "../../context/userContext";
+import { describeNetworkError } from "../../utils/networkDiagnostics";
 import GoogleButton from "./GoogleButton";
 
 const Login = ({ setCurrentPage }) => {
@@ -53,10 +54,14 @@ const Login = ({ setCurrentPage }) => {
         navigate("/dashboard");
       }
     } catch (loginError) {
-      setError(
-        loginError?.response?.data?.message ||
-          "Unable to log in. Please try again."
-      );
+      if (loginError?.request && !loginError?.response) {
+        setError(await describeNetworkError(loginError));
+      } else {
+        setError(
+          loginError?.response?.data?.message ||
+            "Unable to log in. Please try again."
+        );
+      }
     } finally {
       setIsLoading(false);
     }

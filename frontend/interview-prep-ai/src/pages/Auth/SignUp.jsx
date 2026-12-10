@@ -9,6 +9,7 @@ import { UserContext } from "../../context/userContext";
 import { API_PATHS } from "../../utils/apiPaths";
 import axiosInstance from "../../utils/axiosInstance";
 import uploadImage from "../../utils/uploadImage";
+import { describeNetworkError } from "../../utils/networkDiagnostics";
 import GoogleButton from "./GoogleButton";
 
 const SignUp = ({ setCurrentPage }) => {
@@ -76,10 +77,14 @@ const SignUp = ({ setCurrentPage }) => {
         navigate("/dashboard");
       }
     } catch (signupError) {
-      setError(
-        signupError?.response?.data?.message ||
-          "Unable to create your account. Please try again."
-      );
+      if (signupError?.request && !signupError?.response) {
+        setError(await describeNetworkError(signupError));
+      } else {
+        setError(
+          signupError?.response?.data?.message ||
+            "Unable to create your account. Please try again."
+        );
+      }
     } finally {
       setIsLoading(false);
     }
