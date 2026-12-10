@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { LuArrowRight, LuGithub, LuLinkedin, LuSparkles } from "react-icons/lu";
+import { LuArrowRight, LuGithub, LuLinkedin } from "react-icons/lu";
+
+import logo from "../../assets/logo.png";
 
 const productLinks = [
   { label: "Home", to: "/" },
@@ -33,17 +35,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="max-w-sm sm:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-900 text-white">
-                <LuSparkles className="text-base text-orange-400" />
-              </div>
-              <div>
-                <p className="text-base font-semibold leading-tight text-slate-900">
-                  IntervyoPrep
-                </p>
-                <p className="text-xs text-slate-500">
-                  AI interview preparation
-                </p>
-              </div>
+              <img src={logo} alt="IntervyoPrep" className="h-8 w-auto" />
             </Link>
             <p className="mt-4 text-sm leading-6 text-slate-600">
               Generate role-specific questions, learn through expanded answers,

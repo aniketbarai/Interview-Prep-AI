@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { LuMenu, LuPanelTopClose, LuSparkles } from "react-icons/lu";
+import { LuMenu, LuPanelTopClose } from "react-icons/lu";
 
 import ProfileInfoCard from "../Cards/ProfileInfoCard";
+import logo from "../../assets/logo.png";
 
 const navLinkClass = ({ isActive }) => {
   const baseClasses =
@@ -51,17 +52,11 @@ const Navbar = () => {
         <div className="page-shell flex h-16 items-center justify-between gap-3">
           {/* Brand */}
           <Link to="/dashboard" className="group flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-900 text-white transition-transform duration-200 group-hover:scale-105">
-              <LuSparkles className="text-base text-orange-400" />
-            </div>
-            <div className="leading-tight">
-              <h2 className="text-base font-semibold text-slate-900">
-                IntervyoPrep
-              </h2>
-              <p className="hidden text-xs text-slate-500 sm:block">
-                Interview workspace
-              </p>
-            </div>
+            <img
+              src={logo}
+              alt="IntervyoPrep"
+              className="h-8 w-auto transition-transform duration-200 group-hover:scale-105"
+            />
           </Link>
 
           {/* Desktop navigation */}
