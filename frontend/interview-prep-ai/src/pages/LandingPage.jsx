@@ -10,6 +10,7 @@ import SignUp from "./Auth/SignUp";
 import Modal from "../components/Modal";
 import { UserContext } from "../context/userContext";
 import ProfileInfoCard from "../components/Cards/ProfileInfoCard";
+import Footer from "../components/layouts/Footer";
 
 const heroStats = [
   { value: "10x", label: "Faster prep cycles" },
@@ -69,11 +70,11 @@ const LandingPage = () => {
         <div className="page-shell relative z-10 pt-6">
           <header className="glass-surface sticky top-4 z-20 mx-auto flex items-center justify-between rounded-full px-4 py-3 shadow-[0_18px_60px_-40px_rgba(15,23,42,0.35)]">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg shadow-slate-900/20">
-                <LuSparkles className="text-lg" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-900 text-white">
+                <LuSparkles className="text-base text-orange-400" />
               </div>
               <div>
-                <h1 className="text-base font-semibold text-slate-900 sm:text-lg">
+                <h1 className="text-base font-semibold text-slate-900">
                   IntervyoPrep
                 </h1>
                 <p className="hidden text-xs text-slate-500 sm:block">
@@ -93,7 +94,7 @@ const LandingPage = () => {
                   setCurrentPage("login");
                   setOpenAuthModal(true);
                 }}
-                className="premium-button-secondary"
+                className="inline-flex h-10 items-center rounded-md border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
               >
                 Login / Sign Up
               </button>
@@ -295,12 +296,8 @@ const LandingPage = () => {
               </div>
             </section>
           </main>
-
-          <footer className="pb-8 pt-2 text-center text-sm text-slate-500">
-            Made with precision for interview prep teams and solo learners.
-            Crafted by <a href="https://www.linkedin.com/in/aniketbarai">Aniket Barai</a>
-          </footer>
         </div>
+        <Footer />
       </div>
     </>
   );
