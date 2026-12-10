@@ -561,9 +561,9 @@ const LandingPage = () => {
                 <div className="relative bg-slate-950">
                   <img
                     src={HERO_IMG}
-                    alt="IntervyoPrep dashboard preview"
+                    alt="IntervyoPrep AI career platform illustration"
                     width="1200"
-                    height="860"
+                    height="675"
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
