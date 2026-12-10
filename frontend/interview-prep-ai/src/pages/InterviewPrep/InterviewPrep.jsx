@@ -1,7 +1,12 @@
-import React, { Suspense, lazy, useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { LuCircleAlert, LuListCollapse } from "react-icons/lu";
+import {
+  LuCircleAlert,
+  LuListCollapse,
+  LuPin,
+  LuSparkles,
+} from "react-icons/lu";
 import { toast } from "react-hot-toast";
 
 import DashboardLayout from "../../components/layouts/DashboardLayout";
@@ -16,6 +21,11 @@ const AIResponsePreview = lazy(() => import("./components/AIResponsePreview"));
 import axiosInstance from "../../utils/axiosInstance";
 import { API_PATHS } from "../../utils/apiPaths";
 
+const FILTERS = [
+  { id: "all", label: "All" },
+  { id: "pinned", label: "Pinned" },
+];
+
 const InterviewPrep = () => {
   const { sessionId } = useParams();
 
@@ -24,18 +34,31 @@ const InterviewPrep = () => {
   const [openLearnMoreDrawer, setOpenLearnMoreDrawer] = useState(false);
   const [explanation, setExplanation] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [filter, setFilter] = useState("all");
   const [loadingMessage, setLoadingMessage] = useState(
     "Loading interview session..."
   );
+
+  const total = sessionData?.questions?.length || 0;
+  const pinnedCount = useMemo(
+    () => sessionData?.questions?.filter((q) => q.isPinned).length || 0,
+    [sessionData]
+  );
+
+  const visibleQuestions = useMemo(() => {
+    const list = (sessionData?.questions || []).map((q, i) => ({
+      ...q,
+      number: i + 1,
+    }));
+    return filter === "pinned" ? list.filter((q) => q.isPinned) : list;
+  }, [sessionData, filter]);
 
   const fetchSessionDetailsById = async () => {
     try {
       setLoadingMessage("Loading interview session...");
       setIsLoading(true);
 
-      const res = await axiosInstance.get(
-        API_PATHS.SESSION.GET_ONE(sessionId)
-      );
+      const res = await axiosInstance.get(API_PATHS.SESSION.GET_ONE(sessionId));
       if (res.data?.session) setSessionData(res.data.session);
     } catch (err) {
       toast.error("Failed to fetch session");
@@ -52,10 +75,9 @@ const InterviewPrep = () => {
       setIsLoading(true);
       setOpenLearnMoreDrawer(true);
 
-      const res = await axiosInstance.post(
-        API_PATHS.AI.GENERATE_EXPLANATION,
-        { question }
-      );
+      const res = await axiosInstance.post(API_PATHS.AI.GENERATE_EXPLANATION, {
+        question,
+      });
 
       if (res.data) setExplanation(res.data);
     } catch (err) {
@@ -70,16 +92,13 @@ const InterviewPrep = () => {
       setSessionData((prev) => ({
         ...prev,
         questions: prev.questions.map((q) =>
-          q._id === questionId
-            ? { ...q, isPinned: !q.isPinned }
-            : q
+          q._id === questionId ? { ...q, isPinned: !q.isPinned } : q
         ),
       }));
 
-      const res = await axiosInstance.post(
-        API_PATHS.QUESTION.PIN(questionId),
-        { sessionId }
-      );
+      const res = await axiosInstance.post(API_PATHS.QUESTION.PIN(questionId), {
+        sessionId,
+      });
 
       if (res.data?.success) {
         toast.success("Question updated");
@@ -116,13 +135,8 @@ const InterviewPrep = () => {
       const questions = rawQuestions
         .map((q) => ({
           question:
-            typeof q.question === "string"
-              ? q.question
-              : q.questionText || "",
-          answer:
-            typeof q.answer === "string"
-              ? q.answer
-              : q.answerText || "",
+            typeof q.question === "string" ? q.question : q.questionText || "",
+          answer: typeof q.answer === "string" ? q.answer : q.answerText || "",
         }))
         .filter((q) => q.question && q.answer);
 
@@ -170,61 +184,166 @@ const InterviewPrep = () => {
       />
 
       {/* Main */}
-      <div className="container mx-auto px-4 md:px-6 lg:px-10 py-6">
-        <h2 className="text-base md:text-lg font-semibold mb-4">
-          Interview Q & A
-        </h2>
+      <div className="container mx-auto px-4 py-6 md:px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+          {/* Questions column */}
+          <div className="md:col-span-8">
+            {/* Sticky toolbar */}
+            <div className="sticky top-0 z-10 -mx-1 mb-4 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-1 py-3 backdrop-blur">
+              <div className="flex items-baseline gap-2">
+                <h2 className="text-base font-semibold text-slate-900 md:text-lg">
+                  Interview Q &amp; A
+                </h2>
+                <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600">
+                  {visibleQuestions.length}
+                </span>
+              </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-          {/* Questions */}
-          <div className="md:col-span-8 lg:col-span-7">
+              <div className="inline-flex rounded-md border border-slate-200 bg-slate-50 p-0.5">
+                {FILTERS.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setFilter(f.id)}
+                    className={`flex items-center gap-1.5 rounded px-3 py-1 text-xs font-medium transition-colors ${
+                      filter === f.id
+                        ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200"
+                        : "text-slate-500 hover:text-slate-900"
+                    }`}
+                  >
+                    {f.id === "pinned" && <LuPin className="text-[11px]" />}
+                    {f.label}
+                    {f.id === "pinned" && pinnedCount > 0 && (
+                      <span className="text-orange-600">{pinnedCount}</span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {isLoading && !openLearnMoreDrawer && (
               <LoadingMessage message={loadingMessage} />
             )}
 
-            <AnimatePresence>
-              {sessionData?.questions?.map((q, index) => (
+            <AnimatePresence mode="popLayout">
+              {visibleQuestions.map((q) => (
                 <motion.div
+                  layout
                   key={q._id}
-                  initial={{ opacity: 0, y: -10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  className="mb-4"
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.25 }}
+                  className="relative mb-3 pl-9"
                 >
+                  {/* question number rail */}
+                  <span className="absolute left-0 top-4 flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-[11px] font-semibold tabular-nums text-slate-500">
+                    {q.number}
+                  </span>
+
                   <QuestionCard
                     question={q.question}
                     answer={q.answer}
                     isPinned={q.isPinned}
-                    onLearnMore={() =>
-                      generateConceptExplanation(q.question)
-                    }
-                    onTogglePin={() =>
-                      toggleQuestionPinStatus(q._id)
-                    }
+                    onLearnMore={() => generateConceptExplanation(q.question)}
+                    onTogglePin={() => toggleQuestionPinStatus(q._id)}
                   />
-
-                  {sessionData?.questions?.length ===
-                    index + 1 && (
-                    <div className="flex justify-center mt-6">
-                      <button
-                        onClick={uploadMoreQuestions}
-                        disabled={isLoading}
-                        className="flex items-center gap-2 bg-black text-white px-4 py-2 rounded-md text-sm hover:bg-neutral-800"
-                      >
-                        {isLoading ? (
-                          <SpinnerLoader size={18} />
-                        ) : (
-                          <LuListCollapse />
-                        )}
-                        Load More
-                      </button>
-                    </div>
-                  )}
                 </motion.div>
               ))}
             </AnimatePresence>
+
+            {/* Empty states */}
+            {!isLoading && sessionData && filter === "pinned" && pinnedCount === 0 && (
+              <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
+                <LuPin className="mx-auto text-xl text-slate-400" />
+                <p className="mt-2 text-sm font-medium text-slate-900">
+                  No pinned questions
+                </p>
+                <p className="mt-1 text-sm text-slate-500">
+                  Pin the questions you want to revisit and they will show up
+                  here.
+                </p>
+              </div>
+            )}
+
+            {/* Load more */}
+            {total > 0 && filter === "all" && (
+              <div className="mt-6 flex justify-center">
+                <button
+                  onClick={uploadMoreQuestions}
+                  disabled={isLoading}
+                  className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-900 px-5 text-sm font-medium text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isLoading ? <SpinnerLoader size={18} /> : <LuListCollapse />}
+                  Load More
+                </button>
+              </div>
+            )}
           </div>
+
+          {/* Sticky side panel */}
+          <aside className="hidden md:col-span-4 md:block">
+            <div className="sticky top-4 space-y-4">
+              <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+                <div className="h-0.5 bg-gradient-to-r from-orange-500 to-amber-300" />
+                <div className="p-4">
+                  <h3 className="text-sm font-semibold text-slate-900">
+                    Session progress
+                  </h3>
+
+                  <div className="mt-3 grid grid-cols-2 divide-x divide-slate-200 rounded-md border border-slate-200 bg-slate-50/60">
+                    <div className="px-3 py-2.5">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                        Questions
+                      </p>
+                      <p className="mt-0.5 text-xl font-semibold tabular-nums text-slate-900">
+                        {total}
+                      </p>
+                    </div>
+                    <div className="px-3 py-2.5">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                        Pinned
+                      </p>
+                      <p className="mt-0.5 text-xl font-semibold tabular-nums text-slate-900">
+                        {pinnedCount}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4">
+                    <div className="mb-1.5 flex justify-between text-xs text-slate-500">
+                      <span>Marked for revision</span>
+                      <span className="font-medium tabular-nums text-slate-700">
+                        {total ? Math.round((pinnedCount / total) * 100) : 0}%
+                      </span>
+                    </div>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{
+                          width: `${total ? (pinnedCount / total) * 100 : 0}%`,
+                        }}
+                        transition={{ duration: 0.5, ease: "easeOut" }}
+                        className="h-full bg-orange-500"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+                <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                  <LuSparkles className="text-orange-600" />
+                  Quick tips
+                </h3>
+                <ul className="mt-2.5 space-y-2 text-sm leading-6 text-slate-600">
+                  <li>Use Learn More on any question for a deeper concept breakdown.</li>
+                  <li>Pin tough questions, then switch to the Pinned tab to revise them.</li>
+                  <li>Load more to generate fresh questions for this role.</li>
+                </ul>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
 
@@ -244,7 +363,13 @@ const InterviewPrep = () => {
         )}
 
         {!isLoading && explanation && (
-          <Suspense fallback={<div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">Loading explanation…</div>}>
+          <Suspense
+            fallback={
+              <div className="rounded-md border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+                Loading explanation…
+              </div>
+            }
+          >
             <AIResponsePreview content={explanation.explanation} />
           </Suspense>
         )}

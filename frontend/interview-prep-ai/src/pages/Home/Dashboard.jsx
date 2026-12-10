@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { LuArrowRight, LuLayoutGrid, LuPlus } from "react-icons/lu";
+import { LuArrowRight, LuLayoutGrid, LuPlus, LuSearch } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 
@@ -21,6 +21,7 @@ const Dashboard = () => {
   const [openCreateModal, setOpenCreateModal] = useState(false);
   const [sessions, setSessions] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [query, setQuery] = useState("");
   const [openDeleteAlert, setOpenDeleteAlert] = useState({
     open: false,
     data: null,
@@ -31,7 +32,7 @@ const Dashboard = () => {
       {
         label: "Total sessions",
         value: sessions.length,
-        accent: "from-orange-50 to-amber-50",
+        bar: "bg-orange-500",
       },
       {
         label: "Pinned workflow",
@@ -40,7 +41,7 @@ const Dashboard = () => {
             count + (session?.questions?.filter((q) => q?.isPinned)?.length || 0),
           0
         ),
-        accent: "from-sky-50 to-cyan-50",
+        bar: "bg-sky-500",
       },
       {
         label: "Practice depth",
@@ -48,11 +49,23 @@ const Dashboard = () => {
           (count, session) => count + (session?.questions?.length || 0),
           0
         )} Qs`,
-        accent: "from-emerald-50 to-teal-50",
+        bar: "bg-emerald-500",
       },
     ],
     [sessions]
   );
+
+  const filteredSessions = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return sessions;
+    return sessions.filter((s) =>
+      [s?.role, s?.topicsToFocus, s?.description, s?.experience]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .includes(q)
+    );
+  }, [sessions, query]);
 
   const fetchAllSession = async () => {
     try {
@@ -86,41 +99,46 @@ const Dashboard = () => {
 
   return (
     <DashboardLayout>
-      <div className="pb-24">
+      <div className="pb-20">
         {/* Dashboard Title Header Section */}
         <motion.section
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          className="premium-section mb-8 overflow-hidden px-5 py-6 sm:px-6 lg:px-8"
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          className="mb-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
         >
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <div className="premium-badge mb-4 w-fit">
-                <LuLayoutGrid />
+          {/* thin brand accent line */}
+          <div className="h-1 w-full bg-gradient-to-r from-orange-500 via-orange-400 to-amber-300" />
+
+          <div className="flex flex-col gap-6 px-5 py-6 sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+            <div className="max-w-2xl">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
+                <LuLayoutGrid className="text-orange-600" />
                 <span>Interview session dashboard</span>
               </div>
 
-              <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+              <h1 className="text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-3xl">
                 Build, revisit, and refine every interview prep session.
               </h1>
 
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-                Keep your sessions organized in one premium workspace. Open a card to continue practicing, pin the questions that matter, or launch a fresh prep flow in seconds.
+              <p className="mt-2.5 text-sm leading-6 text-slate-600">
+                Keep your sessions organized in one premium workspace. Open a card
+                to continue practicing, pin the questions that matter, or launch a
+                fresh prep flow in seconds.
               </p>
             </div>
 
             {/* Performance Stats Cards Group */}
-            <div className="grid gap-3 sm:grid-cols-3 lg:min-w-[420px]">
+            <div className="grid grid-cols-3 divide-x divide-slate-200 overflow-hidden rounded-md border border-slate-200 bg-slate-50/60 lg:min-w-[440px]">
               {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className={`rounded-2xl border border-white/80 bg-gradient-to-br ${stat.accent} px-4 py-4 shadow-sm`}
-                >
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
+                <div key={stat.label} className="relative px-4 py-4">
+                  <span
+                    className={`absolute left-0 top-0 h-0.5 w-full ${stat.bar}`}
+                  />
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
                     {stat.label}
                   </p>
-                  <p className="mt-2 text-2xl font-semibold text-slate-950">
+                  <p className="mt-1.5 text-2xl font-semibold tabular-nums text-slate-900">
                     {stat.value}
                   </p>
                 </div>
@@ -128,6 +146,30 @@ const Dashboard = () => {
             </div>
           </div>
         </motion.section>
+
+        {/* Section toolbar */}
+        {!isLoading && sessions.length > 0 && (
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-baseline gap-2">
+              <h2 className="text-base font-semibold text-slate-900">
+                Your sessions
+              </h2>
+              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600">
+                {filteredSessions.length}
+              </span>
+            </div>
+
+            <div className="relative sm:w-72">
+              <LuSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search by role, topic or experience"
+                className="h-9 w-full rounded-md border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/15"
+              />
+            </div>
+          </div>
+        )}
 
         {/* Dynamic Context Processing Area */}
         {isLoading && (
@@ -138,27 +180,29 @@ const Dashboard = () => {
 
         {!isLoading && sessions.length === 0 && (
           <motion.section
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="premium-card mx-auto max-w-3xl p-6 text-center sm:p-10"
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="mx-auto max-w-2xl rounded-lg border border-slate-200 bg-white px-6 py-10 text-center shadow-sm sm:px-10"
           >
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-[linear-gradient(135deg,#fff7ed_0%,#ffedd5_100%)] text-orange-600 shadow-sm">
-              <LuPlus className="text-3xl" />
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-orange-50 text-orange-600 ring-1 ring-orange-100">
+              <LuPlus className="text-2xl" />
             </div>
 
-            <h2 className="mt-5 text-2xl font-semibold text-slate-950">
+            <h2 className="mt-4 text-xl font-semibold text-slate-900">
               No sessions yet
             </h2>
 
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-600">
-              Create your first interview session to generate role-specific questions, save your progress, and start practicing in a polished workflow.
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+              Create your first interview session to generate role-specific
+              questions, save your progress, and start practicing in a polished
+              workflow.
             </p>
 
             <button
               type="button"
               onClick={() => setOpenCreateModal(true)}
-              className="premium-button mt-6"
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-orange-600 px-5 text-sm font-medium text-white transition-colors hover:bg-orange-700"
             >
               Create session
               <LuArrowRight />
@@ -166,16 +210,25 @@ const Dashboard = () => {
           </motion.section>
         )}
 
-        {!isLoading && sessions.length > 0 && (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            <AnimatePresence>
-              {sessions.map((data, index) => (
+        {!isLoading && sessions.length > 0 && filteredSessions.length === 0 && (
+          <p className="py-12 text-center text-sm text-slate-500">
+            No sessions match “{query}”.
+          </p>
+        )}
+
+        {!isLoading && filteredSessions.length > 0 && (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+              {filteredSessions.map((data, index) => (
                 <motion.div
+                  layout
                   key={data?._id}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3, delay: index * 0.04, ease: "easeOut" }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.25, delay: index * 0.03, ease: "easeOut" }}
+                  className="rounded-lg transition-shadow duration-200 hover:shadow-lg hover:shadow-slate-900/10"
                 >
                   <SummaryCard
                     colors={CARD_BG[index % CARD_BG.length]}
@@ -206,7 +259,7 @@ const Dashboard = () => {
         <button
           type="button"
           onClick={() => setOpenCreateModal(true)}
-          className="fixed bottom-5 right-5 z-20 inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_45px_-22px_rgba(15,23,42,0.8)] transition-all duration-200 hover:-translate-y-1 hover:bg-slate-900 sm:right-8"
+          className="fixed bottom-5 right-5 z-20 inline-flex h-11 items-center gap-2 rounded-md bg-slate-900 px-4 text-sm font-medium text-white shadow-lg shadow-slate-900/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-600 sm:right-8"
         >
           <LuPlus className="text-lg" />
           <span className="hidden sm:inline">Add new</span>

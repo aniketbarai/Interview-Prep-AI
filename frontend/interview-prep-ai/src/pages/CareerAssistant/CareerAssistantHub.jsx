@@ -1,7 +1,15 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { LuArrowRight, LuBriefcase, LuCode, LuFileText, LuGraduationCap, LuSparkles, LuUsers } from "react-icons/lu";
+import {
+  LuArrowRight,
+  LuBriefcase,
+  LuCode,
+  LuFileText,
+  LuGraduationCap,
+  LuSparkles,
+  LuUsers,
+} from "react-icons/lu";
 
 import DashboardLayout from "../../components/layouts/DashboardLayout";
 
@@ -10,110 +18,217 @@ const modeCards = [
     key: "interview",
     title: "Mock Interview",
     icon: LuCode,
-    description: "Get any question explained, see a model answer, and learn how to make yours better.",
+    description:
+      "Get any question explained, see a model answer, and learn how to make yours better.",
     badge: "Practice",
-    gradient: "from-violet-500 to-fuchsia-500",
+    accent: "#7c3aed",
+    glow: "rgba(124,58,237,0.10)",
     route: "/career-assistant/interview",
+    layout: "lg:col-span-3 lg:row-span-2",
+    featured: true,
   },
   {
     key: "resume",
     title: "Resume Check",
     icon: LuFileText,
-    description: "Upload your resume and get an ATS score plus clear fixes to improve it.",
+    description:
+      "Upload your resume and get an ATS score plus clear fixes to improve it.",
     badge: "ATS Score",
-    gradient: "from-sky-500 to-cyan-400",
+    accent: "#0284c7",
+    glow: "rgba(2,132,199,0.10)",
     route: "/career-assistant/resume",
+    layout: "lg:col-span-3",
   },
   {
     key: "project",
     title: "Project Viva",
     icon: LuUsers,
-    description: "Describe your project and get tough viva-style questions on its design and scale.",
+    description:
+      "Describe your project and get tough viva-style questions on its design and scale.",
     badge: "Viva Prep",
-    gradient: "from-emerald-500 to-teal-400",
+    accent: "#059669",
+    glow: "rgba(5,150,105,0.10)",
     route: "/career-assistant/project",
+    layout: "lg:col-span-3",
   },
   {
     key: "roadmap",
     title: "Career Roadmap",
     icon: LuGraduationCap,
-    description: "Tell us your skills and get a step-by-step plan to reach your dream role.",
+    description:
+      "Tell us your skills and get a step-by-step plan to reach your dream role.",
     badge: "Plan",
-    gradient: "from-amber-500 to-orange-500",
+    accent: "#d97706",
+    glow: "rgba(217,119,6,0.10)",
     route: "/career-assistant/roadmap",
+    layout: "lg:col-span-3",
   },
   {
     key: "hr",
     title: "HR Round",
     icon: LuBriefcase,
-    description: "Answer real HR questions one by one and get instant, honest feedback.",
+    description:
+      "Answer real HR questions one by one and get instant, honest feedback.",
     badge: "Mock HR",
-    gradient: "from-rose-500 to-pink-500",
+    accent: "#e11d48",
+    glow: "rgba(225,29,72,0.10)",
     route: "/career-assistant/hr",
+    layout: "lg:col-span-3",
   },
 ];
 
-const Card = ({ title, description, badge, icon: Icon, gradient, onClick }) => (
-  <motion.button
-    whileHover={{ scale: 1.03, y: -4 }}
-    whileTap={{ scale: 0.97 }}
-    type="button"
-    onClick={onClick}
-    className="group relative text-left rounded-2xl p-6 overflow-hidden border border-slate-200/70 bg-white shadow-sm hover:shadow-xl transition-all duration-300"
-  >
-    <div
-      className={`absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br ${gradient} opacity-10 group-hover:opacity-20 blur-2xl transition-opacity`}
-    />
-    <div className="relative space-y-4">
-      <div className={`flex items-center justify-center h-11 w-11 rounded-xl bg-gradient-to-br ${gradient} text-white shadow-md`}>
-        <Icon className="text-lg" />
-      </div>
-      <div>
-        <div className="flex items-center gap-2 mb-1 flex-wrap">
-          <h3 className="text-base font-bold text-slate-900">{title}</h3>
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">{badge}</span>
-        </div>
-        <p className="text-xs leading-5 text-slate-500">{description}</p>
-      </div>
-      <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 group-hover:text-slate-900 transition-colors">
-        <span>Open</span>
-        <LuArrowRight className="group-hover:translate-x-1 transition-transform" />
-      </div>
+// Decorative sample shown only on the featured card
+const SamplePreview = ({ accent }) => (
+  <div className="mt-6 hidden flex-1 flex-col justify-end gap-2 lg:flex">
+    <div className="max-w-[80%] rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+      <span className="mr-1.5 font-semibold" style={{ color: accent }}>
+        Q
+      </span>
+      Explain how the event loop works in Node.js.
     </div>
-  </motion.button>
+    <div className="ml-auto max-w-[80%] rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 shadow-sm">
+      <span className="mr-1.5 font-semibold text-emerald-600">A</span>
+      Model answer, key points and how to improve yours…
+    </div>
+    <div className="flex items-center gap-1.5 pl-1 pt-1">
+      {[0, 1, 2].map((i) => (
+        <motion.span
+          key={i}
+          animate={{ opacity: [0.25, 1, 0.25] }}
+          transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }}
+          className="h-1.5 w-1.5 rounded-full"
+          style={{ background: accent }}
+        />
+      ))}
+    </div>
+  </div>
 );
+
+const ToolCard = ({ index, card, onClick }) => {
+  const Icon = card.icon;
+
+  // cursor-following spotlight via CSS variables (no re-renders)
+  const handleMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+  };
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      onMouseMove={handleMove}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: 0.05 + index * 0.06, ease: "easeOut" }}
+      whileTap={{ scale: 0.99 }}
+      className={`group relative flex min-h-[170px] flex-col overflow-hidden rounded-lg border border-slate-200 bg-white p-5 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/10 ${card.layout}`}
+      style={{ "--x": "50%", "--y": "50%" }}
+    >
+      {/* spotlight */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: `radial-gradient(380px circle at var(--x) var(--y), ${card.glow}, transparent 65%)`,
+        }}
+      />
+      {/* accent line */}
+      <div
+        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
+        style={{ background: card.accent }}
+      />
+
+      <div className="relative flex items-start justify-between">
+        <div
+          className="flex h-10 w-10 items-center justify-center rounded-md"
+          style={{ color: card.accent, background: card.glow }}
+        >
+          <Icon className="text-lg" />
+        </div>
+        <span className="font-mono text-xs text-slate-400">0{index + 1}</span>
+      </div>
+
+      <div className="relative mt-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3
+            className={`font-semibold tracking-tight text-slate-900 ${
+              card.featured ? "text-2xl" : "text-lg"
+            }`}
+          >
+            {card.title}
+          </h3>
+          <span
+            className="rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+            style={{ color: card.accent, borderColor: `${card.accent}40` }}
+          >
+            {card.badge}
+          </span>
+        </div>
+        <p
+          className={`mt-2 leading-6 text-slate-500 ${
+            card.featured ? "max-w-md text-sm" : "text-[13px]"
+          }`}
+        >
+          {card.description}
+        </p>
+      </div>
+
+      {card.featured && <SamplePreview accent={card.accent} />}
+
+      <div className="relative mt-auto flex items-center gap-1.5 pt-5 text-xs font-semibold text-slate-400 transition-colors group-hover:text-slate-900">
+        <span>Open</span>
+        <LuArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+      </div>
+    </motion.button>
+  );
+};
 
 const CareerAssistantHub = () => {
   const navigate = useNavigate();
 
   return (
     <DashboardLayout>
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 py-6 max-w-7xl">
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 md:p-8 shadow-sm">
-          <div className="flex flex-col gap-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white rounded-lg w-fit">
-                <LuSparkles />
-                <span>AI Career Assistant</span>
-              </div>
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">What do you want to work on today?</h1>
-              <p className="text-xs leading-5 text-slate-500 max-w-2xl font-medium">Pick a tool below — it opens in its own page so you can focus.</p>
+      <div className="w-full pb-8">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="mb-5 flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">
+              <LuSparkles />
+              <span>AI Career Assistant</span>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-              {modeCards.map((m) => (
-                <Card
-                  key={m.key}
-                  title={m.title}
-                  description={m.description}
-                  badge={m.badge}
-                  icon={m.icon}
-                  gradient={m.gradient}
-                  onClick={() => navigate(m.route)}
-                />
-              ))}
-            </div>
+            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              What do you want to work on today?
+            </h1>
+            <p className="mt-1.5 text-sm leading-6 text-slate-500">
+              Pick a tool below — it opens in its own page so you can focus.
+            </p>
           </div>
+
+          <div className="flex items-center gap-2 self-start rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 sm:self-auto">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            {modeCards.length} tools ready
+          </div>
+        </motion.div>
+
+        {/* Full-width bento grid */}
+        <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {modeCards.map((m, i) => (
+            <ToolCard
+              key={m.key}
+              index={i}
+              card={m}
+              onClick={() => navigate(m.route)}
+            />
+          ))}
         </div>
       </div>
     </DashboardLayout>
@@ -121,4 +236,3 @@ const CareerAssistantHub = () => {
 };
 
 export default CareerAssistantHub;
-
