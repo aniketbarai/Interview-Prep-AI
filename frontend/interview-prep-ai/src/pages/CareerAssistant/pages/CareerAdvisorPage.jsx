@@ -39,7 +39,7 @@ const TextListCard = ({ title, items }) => {
         ) : (
           safeItems.map((it, idx) => (
             <li key={idx} className="text-sm leading-6 text-slate-700 flex items-start gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0" />
+              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#08A48D] shrink-0" />
               <span className="break-words">{it}</span>
             </li>
           ))
@@ -56,7 +56,7 @@ const FunLoader = ({ text }) => (
     exit={{ opacity: 0 }}
     className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm text-center py-10"
   >
-    <span className="inline-block animate-pulse bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent font-semibold text-sm">
+    <span className="inline-block animate-pulse bg-gradient-to-r from-[#08A48D] to-[#068270] bg-clip-text text-transparent font-semibold text-sm">
       {text}
     </span>
   </motion.div>
@@ -133,7 +133,7 @@ const CareerAdvisorPage = () => {
                 <div>
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Dream Role</label>
                   <input
-                    className="w-full text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-400 transition-colors"
+                    className="w-full text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#08A48D]/20 focus:border-[#0dc4a8] transition-colors"
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     placeholder="e.g., Full Stack Developer"
@@ -142,7 +142,7 @@ const CareerAdvisorPage = () => {
                 <div>
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Experience (yrs)</label>
                   <input
-                    className="w-full text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-400 transition-colors"
+                    className="w-full text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#08A48D]/20 focus:border-[#0dc4a8] transition-colors"
                     value={experience}
                     onChange={(e) => setExperience(e.target.value)}
                     placeholder="e.g., 0"
@@ -156,14 +156,14 @@ const CareerAdvisorPage = () => {
                   value={skills}
                   onChange={(e) => setSkills(e.target.value)}
                   placeholder="e.g., React, Node.js, Git, basic DSA..."
-                  className="w-full text-sm text-slate-900 bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-400 min-h-[120px] resize-none transition-all"
+                  className="w-full text-sm text-slate-900 bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-[#08A48D]/20 focus:border-[#0dc4a8] min-h-[120px] resize-none transition-all"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-90 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition-all disabled:opacity-50"
+                className="w-full bg-gradient-to-r from-[#08A48D] to-[#068270] hover:opacity-90 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition-all disabled:opacity-50"
               >
                 {loading ? "Building roadmap..." : "Build My Roadmap"}
               </button>
@@ -193,7 +193,7 @@ const CareerAdvisorPage = () => {
                     <div className="relative border-l border-slate-200 ml-4 pl-6 space-y-6">
                       {timeline.map((ph, idx) => (
                         <div key={idx} className="relative">
-                          <div className="absolute -left-[35px] top-0 h-6 w-6 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 border-4 border-white shadow-sm" />
+                          <div className="absolute -left-[35px] top-0 h-6 w-6 rounded-full bg-gradient-to-br from-[#08A48D] to-[#068270] border-4 border-white shadow-sm" />
                           <div className="bg-slate-50/50 border border-slate-200/60 p-4 rounded-xl space-y-3">
                             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-slate-200/40 pb-2">
                               <h5 className="font-bold text-slate-900 text-sm break-words">{ph.phase}</h5>

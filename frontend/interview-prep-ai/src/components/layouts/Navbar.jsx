@@ -70,6 +70,9 @@ const Navbar = () => {
             <NavLink to="/career-assistant" className={navLinkClass}>
               Career Assistant
             </NavLink>
+            <NavLink to="/career-intelligence" className={navLinkClass}>
+              Career Intelligence
+            </NavLink>
           </nav>
 
           {/* Desktop profile */}
@@ -113,6 +116,9 @@ const Navbar = () => {
                 </NavLink>
                 <NavLink to="/career-assistant" className={navLinkClass}>
                   Career Assistant
+                </NavLink>
+                <NavLink to="/career-intelligence" className={navLinkClass}>
+                  Career Intelligence
                 </NavLink>
 
                 <div className="mt-2 rounded-md border border-slate-200 bg-slate-50 p-3">

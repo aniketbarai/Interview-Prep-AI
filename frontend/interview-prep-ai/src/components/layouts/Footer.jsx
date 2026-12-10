@@ -8,6 +8,7 @@ const productLinks = [
   { label: "Home", to: "/" },
   { label: "Dashboard", to: "/dashboard" },
   { label: "Career Assistant", to: "/career-assistant" },
+  { label: "Career Intelligence", to: "/career-intelligence" },
 ];
 
 const resourceLinks = [

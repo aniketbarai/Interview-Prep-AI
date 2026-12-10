@@ -11,6 +11,7 @@ const authRoute = require("./routes/authRoutes")
 const sessionRoutes = require("./routes/sessionRoutes")
 const questionRoutes = require("./routes/questionRoutes");
 const careerAssistantRoutes = require("./routes/careerAssistantRoutes");
+const careerIntelligenceRoutes = require("./routes/careerIntelligenceRoutes");
 const { protect } = require("./middlewares/authMiddleware");
 const { generateInterviewQuestions, generateConceptExplanation } = require("./controllers/aiController");
 
@@ -76,7 +77,7 @@ app.use(
       console.warn(`CORS origin denied: ${origin}`);
       callback(null, false);
     },
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
@@ -114,6 +115,7 @@ app.use("/api/auth", authRoute);
 app.use("/api/sessions",sessionRoutes);
 app.use("/api/questions",questionRoutes);
 app.use("/api/career-assistant", careerAssistantRoutes);
+app.use("/api/career-intelligence", careerIntelligenceRoutes);
 
 
 app.use("/api/ai/generate-questions",protect, generateInterviewQuestions);

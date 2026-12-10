@@ -214,7 +214,7 @@ const InterviewPrep = () => {
                     {f.id === "pinned" && <LuPin className="text-[11px]" />}
                     {f.label}
                     {f.id === "pinned" && pinnedCount > 0 && (
-                      <span className="text-orange-600">{pinnedCount}</span>
+                      <span className="text-[#08A48D]">{pinnedCount}</span>
                     )}
                   </button>
                 ))}
@@ -272,7 +272,7 @@ const InterviewPrep = () => {
                 <button
                   onClick={uploadMoreQuestions}
                   disabled={isLoading}
-                  className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-900 px-5 text-sm font-medium text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-900 px-5 text-sm font-medium text-white transition-colors hover:bg-[#08A48D] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isLoading ? <SpinnerLoader size={18} /> : <LuListCollapse />}
                   Load More
@@ -285,7 +285,7 @@ const InterviewPrep = () => {
           <aside className="hidden md:col-span-4 md:block">
             <div className="sticky top-4 space-y-4">
               <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-                <div className="h-0.5 bg-gradient-to-r from-orange-500 to-amber-300" />
+                <div className="h-0.5 bg-gradient-to-r from-[#08A48D] to-teal-300" />
                 <div className="p-4">
                   <h3 className="text-sm font-semibold text-slate-900">
                     Session progress
@@ -324,7 +324,7 @@ const InterviewPrep = () => {
                           width: `${total ? (pinnedCount / total) * 100 : 0}%`,
                         }}
                         transition={{ duration: 0.5, ease: "easeOut" }}
-                        className="h-full bg-orange-500"
+                        className="h-full bg-[#08A48D]"
                       />
                     </div>
                   </div>
@@ -333,7 +333,7 @@ const InterviewPrep = () => {
 
               <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
                 <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <LuSparkles className="text-orange-600" />
+                  <LuSparkles className="text-[#08A48D]" />
                   Quick tips
                 </h3>
                 <ul className="mt-2.5 space-y-2 text-sm leading-6 text-slate-600">
@@ -356,7 +356,7 @@ const InterviewPrep = () => {
         {isLoading && <LoadingMessage message={loadingMessage} />}
 
         {errorMsg && (
-          <p className="flex gap-2 text-sm text-amber-600">
+          <p className="flex gap-2 text-sm text-[#068270]">
             <LuCircleAlert />
             {errorMsg}
           </p>

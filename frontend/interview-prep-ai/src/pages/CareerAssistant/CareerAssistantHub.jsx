@@ -58,7 +58,7 @@ const modeCards = [
     description:
       "Tell us your skills and get a step-by-step plan to reach your dream role.",
     badge: "Plan",
-    accent: "#d97706",
+    accent: "#08A48D",
     glow: "rgba(217,119,6,0.10)",
     route: "/career-assistant/roadmap",
     layout: "lg:col-span-3",
@@ -218,6 +218,41 @@ const CareerAssistantHub = () => {
             {modeCards.length} tools ready
           </div>
         </motion.div>
+
+        {/* Career Intelligence Suite entry */}
+        <motion.button
+          type="button"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.05 }}
+          onClick={() => navigate("/career-intelligence")}
+          className="group mb-5 w-full overflow-hidden rounded-lg border border-slate-200 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#08A48D]/40 hover:shadow-lg hover:shadow-slate-900/10"
+        >
+          <div className="h-1 w-full bg-gradient-to-r from-[#08A48D] via-[#0dc4a8] to-teal-300" />
+          <div className="flex flex-wrap items-center justify-between gap-4 p-5">
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
+                <LuSparkles className="text-lg" />
+              </div>
+              <div>
+                <div className="text-[11px] font-medium uppercase tracking-wider text-[#068270]">
+                  New · Connected workflow
+                </div>
+                <h2 className="mt-1 text-base font-semibold tracking-tight text-slate-900">
+                  Career Intelligence Suite
+                </h2>
+                <p className="mt-1 max-w-xl text-xs leading-5 text-slate-500">
+                  JD Decoder → Skill Gap Radar → Company Interview Intelligence — plus a personalised
+                  preparation roadmap and a unified report that ties it all together.
+                </p>
+              </div>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-md bg-[#08A48D] px-4 py-2 text-xs font-medium text-white transition-colors group-hover:bg-[#068270]">
+              Open suite
+              <LuArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+            </div>
+          </div>
+        </motion.button>
 
         {/* Full-width bento grid */}
         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">

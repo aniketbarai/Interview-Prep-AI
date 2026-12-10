@@ -24,7 +24,7 @@ const ProfileInfoCard = () => {
                 {user?.name || "User"}
             </div>
             <button
-            className='text-amber-600 text-sm font-semibold cursor-pointer hover:underline'
+            className='text-[#068270] text-sm font-semibold cursor-pointer hover:underline'
             onClick={handleLogOut}
             >
                 Logout

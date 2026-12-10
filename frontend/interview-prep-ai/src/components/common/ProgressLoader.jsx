@@ -76,9 +76,9 @@ const ProgressLoader = ({
         };
       case "advisor":
         return {
-          bar: "from-amber-500 via-orange-400 to-red-400",
-          ring: "ring-orange-500/20",
-          badge: "bg-orange-50/90 border-orange-200 text-orange-700 dark:bg-orange-950/40 dark:border-orange-800 dark:text-orange-300",
+          bar: "from-[#08A48D] via-[#0dc4a8] to-teal-300",
+          ring: "ring-[#08A48D]/20",
+          badge: "bg-[#08A48D]/10 border-[#08A48D]/25 text-[#068270] dark:bg-[#08A48D]/10 dark:border-[#08A48D]/30 dark:text-[#0dc4a8]",
         };
       case "project":
         return {

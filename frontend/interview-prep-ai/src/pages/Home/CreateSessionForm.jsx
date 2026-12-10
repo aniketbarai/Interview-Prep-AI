@@ -75,7 +75,7 @@ const CreateSessionForm = ({ onClose }) => {
     <div className="w-full">
       {/* Header Info Banner Section */}
       <div className="mb-6 flex items-start gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#fff7ed_0%,#ffedd5_100%)] text-orange-600 shadow-sm">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#e9faf6_0%,#d2f2ea_100%)] text-[#08A48D] shadow-sm">
           <LuSparkles className="text-xl" />
         </div>
 
@@ -125,7 +125,7 @@ const CreateSessionForm = ({ onClose }) => {
             value={formData.description}
             onChange={({ target }) => handleChange("description", target.value)}
             placeholder="Add goals, target companies, or preferences..."
-            className="min-h-[112px] w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-sm text-slate-900 shadow-[0_12px_30px_-22px_rgba(15,23,42,0.25)] outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-orange-300 focus:ring-4 focus:ring-orange-100"
+            className="min-h-[112px] w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-sm text-slate-900 shadow-[0_12px_30px_-22px_rgba(15,23,42,0.25)] outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-[#0dc4a8] focus:ring-4 focus:ring-[#08A48D]/15"
           />
         </div>
 
