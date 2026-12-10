@@ -32,7 +32,7 @@ const Dashboard = () => {
       {
         label: "Total sessions",
         value: sessions.length,
-        bar: "bg-orange-500",
+        bar: "bg-[#08A48D]",
       },
       {
         label: "Pinned workflow",
@@ -108,12 +108,12 @@ const Dashboard = () => {
           className="mb-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
         >
           {/* thin brand accent line */}
-          <div className="h-1 w-full bg-gradient-to-r from-orange-500 via-orange-400 to-amber-300" />
+          <div className="h-1 w-full bg-gradient-to-r from-[#08A48D] via-[#0dc4a8] to-teal-300" />
 
           <div className="flex flex-col gap-6 px-5 py-6 sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <div className="max-w-2xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
-                <LuLayoutGrid className="text-orange-600" />
+                <LuLayoutGrid className="text-[#08A48D]" />
                 <span>Interview session dashboard</span>
               </div>
 
@@ -165,7 +165,7 @@ const Dashboard = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by role, topic or experience"
-                className="h-9 w-full rounded-md border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/15"
+                className="h-9 w-full rounded-md border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
               />
             </div>
           </div>
@@ -185,7 +185,7 @@ const Dashboard = () => {
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="mx-auto max-w-2xl rounded-lg border border-slate-200 bg-white px-6 py-10 text-center shadow-sm sm:px-10"
           >
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-orange-50 text-orange-600 ring-1 ring-orange-100">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
               <LuPlus className="text-2xl" />
             </div>
 
@@ -202,7 +202,7 @@ const Dashboard = () => {
             <button
               type="button"
               onClick={() => setOpenCreateModal(true)}
-              className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-orange-600 px-5 text-sm font-medium text-white transition-colors hover:bg-orange-700"
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-[#08A48D] px-5 text-sm font-medium text-white transition-colors hover:bg-[#068270]"
             >
               Create session
               <LuArrowRight />
@@ -259,7 +259,7 @@ const Dashboard = () => {
         <button
           type="button"
           onClick={() => setOpenCreateModal(true)}
-          className="fixed bottom-5 right-5 z-20 inline-flex h-11 items-center gap-2 rounded-md bg-slate-900 px-4 text-sm font-medium text-white shadow-lg shadow-slate-900/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-600 sm:right-8"
+          className="fixed bottom-5 right-5 z-20 inline-flex h-11 items-center gap-2 rounded-md bg-slate-900 px-4 text-sm font-medium text-white shadow-lg shadow-slate-900/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#08A48D] sm:right-8"
         >
           <LuPlus className="text-lg" />
           <span className="hidden sm:inline">Add new</span>

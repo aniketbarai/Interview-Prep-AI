@@ -193,7 +193,7 @@ const SignUp = ({ setCurrentPage }) => {
               <button
                 type="button"
                 onClick={() => setCurrentPage("login")}
-                className="font-semibold text-orange-600 underline decoration-orange-200 underline-offset-4 transition hover:text-orange-700"
+                className="font-semibold text-[#08A48D] underline decoration-[#08A48D]/30 underline-offset-4 transition hover:text-[#068270]"
               >
                 Login
               </button>

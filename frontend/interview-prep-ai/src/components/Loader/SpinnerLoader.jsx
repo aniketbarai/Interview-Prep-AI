@@ -80,8 +80,8 @@ const SpinnerLoader = ({
 
           className="
             animate-spin
-            text-orange-200
-            fill-orange-500
+            text-teal-200
+            fill-[#08A48D]
             drop-shadow-sm
           "
 

@@ -52,9 +52,9 @@ const ProfilePhoto = ({
 
       {/* NO IMAGE STATE */}
       {!image ? (
-        <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center bg-orange-50 rounded-full cursor-pointer">
+        <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center bg-[#08A48D]/10 rounded-full cursor-pointer">
           
-          <LuUser className="text-4xl text-orange-500" />
+          <LuUser className="text-4xl text-[#08A48D]" />
 
           <button
             type="button"
@@ -63,7 +63,7 @@ const ProfilePhoto = ({
               absolute -bottom-1 -right-1
               w-8 h-8
               flex items-center justify-center
-              bg-gradient-to-r from-orange-500 to-orange-600
+              bg-gradient-to-r from-[#08A48D] to-[#068270]
               text-white rounded-full
               shadow-md
               hover:scale-105 transition
