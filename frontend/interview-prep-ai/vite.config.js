@@ -5,6 +5,17 @@ import { visualizer } from 'rollup-plugin-visualizer'
 import compression from 'vite-plugin-compression2'
 
 export default defineConfig({
+  // Local dev: accept tunnel/preview hosts and proxy API calls to the backend
+  // so the browser only ever talks to this origin (no CORS, no localhost calls
+  // from the user's machine).
+  server: {
+    host: true,
+    allowedHosts: true,
+    proxy: {
+      "/api": { target: "http://127.0.0.1:5000", changeOrigin: true },
+      "/uploads": { target: "http://127.0.0.1:5000", changeOrigin: true },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

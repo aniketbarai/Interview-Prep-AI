@@ -1,4 +1,4 @@
-import React, { useContext, useMemo, useRef, useState } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -15,9 +15,16 @@ import {
   LuShieldCheck,
   LuZap,
   LuLogOut,
+  LuClock,
+  LuTarget,
+  LuCircleCheck,
+  LuTrendingUp,
+  LuMic,
+  LuQuote,
 } from "react-icons/lu";
 
 import HERO_IMG from "../assets/HERO_IMG.webp";
+import HR_ROUND_DEMO from "../assets/HR_ROUND_DEMO.png";
 import { APP_FEATURES } from "../utils/data";
 import Login from "./Auth/Login";
 import SignUp from "./Auth/SignUp";
@@ -75,6 +82,379 @@ const NEW_FEATURES = [
 const fadeUp = {
   initial: { opacity: 0, y: 14 },
   animate: { opacity: 1, y: 0 },
+};
+
+// ---------------------------------------------------------------------------
+// Proof section: a live HR-round demo (left) next to the pitch (right).
+// Split is a hard 50/50 from lg up; it stacks on mobile with the visual first
+// so the demo leads.
+// ---------------------------------------------------------------------------
+
+const PROOF_ANSWER =
+  "I am a backend engineer with 5 years building payment APIs at scale. I moved into platform work because I like owning reliability end to end, and this role is the closest match to that.";
+
+const PROOF_POINTS = [
+  "Answer graded line by line",
+  "Follow-up questions adapt to what you said",
+  "Drills that target the exact gaps found",
+];
+
+const PROOF_METRICS = [
+  { value: 3, suffix: "s", label: "Feedback latency" },
+  { value: 40, suffix: "+", label: "HR question bank" },
+  { value: 0, suffix: "", label: "Cramming required" },
+];
+
+// Count-up that only starts once the section is on screen.
+const CountUp = ({ to, suffix = "", duration = 1400 }) => {
+  const [value, setValue] = useState(0);
+  const box = useRef(null);
+
+  useEffect(() => {
+    const node = box.current;
+    if (!node) return undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      setValue(to);
+      return undefined;
+    }
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+          setValue(to);
+          return;
+        }
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          // easeOutExpo — fast out of the gate, settles gently
+          const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+          setValue(Math.round(eased * to));
+          if (p < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [to, duration]);
+
+  return (
+    <span ref={box}>
+      {value}
+      {suffix}
+    </span>
+  );
+};
+
+// Types the sample answer out, the way the real product fills the box.
+const TypewriterAnswer = ({ text, active }) => {
+  const [shown, setShown] = useState(0);
+  const reduced = useRef(false);
+
+  useEffect(() => {
+    reduced.current =
+      typeof window !== "undefined" &&
+      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  }, []);
+
+  useEffect(() => {
+    if (!active) return undefined;
+    if (reduced.current) {
+      setShown(text.length);
+      return undefined;
+    }
+    if (shown >= text.length) return undefined;
+    const id = setTimeout(() => setShown((n) => n + 1), 18);
+    return () => clearTimeout(id);
+  }, [active, shown, text.length]);
+
+  const done = shown >= text.length;
+
+  return (
+    <span>
+      {text.slice(0, shown)}
+      {!done && (
+        <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[2px] animate-pulse bg-[#5eead4]" />
+      )}
+      {done && (
+        <motion.span
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="ml-1.5 inline-flex items-center gap-1 rounded-full bg-[#08A48D]/15 px-2 py-0.5 align-middle text-[10px] font-semibold text-[#5eead4] ring-1 ring-[#08A48D]/40"
+        >
+          <LuCircleCheck className="text-[11px]" />
+          scored
+        </motion.span>
+      )}
+    </span>
+  );
+};
+
+const HrRoundProof = ({ onStart }) => {
+  const sectionRef = useRef(null);
+  const [typed, setTyped] = useState(false);
+
+  // Scroll-linked parallax: the two halves drift in opposite directions.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const drift = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  const visualY = useTransform(drift, [0, 1], [46, -30]);
+  const copyY = useTransform(drift, [0, 1], [-24, 34]);
+  const glowScale = useTransform(drift, [0, 0.5, 1], [0.85, 1.15, 0.85]);
+
+  // Kick the typewriter once the demo frame is in view.
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      setTyped(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTyped(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section ref={sectionRef} className="relative py-10 sm:py-14">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-[#080d13] px-5 py-8 sm:px-8 sm:py-12 lg:px-10">
+        {/* Ambient depth layers */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scale: glowScale }}
+          className="pointer-events-none absolute -left-32 top-0 h-[26rem] w-[26rem] rounded-full blur-[120px]"
+        >
+          <div className="h-full w-full rounded-full" style={{ backgroundColor: "rgba(8,164,141,0.22)" }} />
+        </motion.div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-28 bottom-0 h-80 w-80 rounded-full blur-[110px]"
+          style={{ backgroundColor: "rgba(244,63,94,0.14)" }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.055]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+            maskImage: "radial-gradient(ellipse at 50% 0%, #000 45%, transparent 78%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 50% 0%, #000 45%, transparent 78%)",
+          }}
+        />
+
+        {/* Hard 50/50 from lg up; single column (visual first) below that. */}
+        <div className="relative grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
+          {/* LEFT — the product, proving it */}
+          <motion.div style={{ y: visualY }} className="relative order-1">
+            <motion.div
+              initial={{ opacity: 0, y: 36, rotateX: 10, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ type: "spring", stiffness: 150, damping: 22, mass: 0.9 }}
+              className="relative"
+              style={{ transformPerspective: 1100 }}
+            >
+              {/* Frame chrome, so it reads as a live window not a flat screenshot */}
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-slate-950/80 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/5">
+                <div className="flex items-center gap-2 border-b border-white/[0.07] bg-white/[0.03] px-2.5 py-2 sm:px-3.5 sm:py-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-rose-400/80 sm:h-2 sm:w-2" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-300/80 sm:h-2 sm:w-2" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80 sm:h-2 sm:w-2" />
+                  <div className="ml-1.5 flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-0.5 sm:ml-2">
+                    <LuMic className="text-[10px] text-[#5eead4]" />
+                    <span className="text-[9px] font-medium tracking-wide text-slate-400 sm:text-[10px]">
+                      HR Round · live
+                    </span>
+                  </div>
+                  <span className="ml-auto flex items-center gap-1 text-[9px] font-medium text-emerald-300/90 sm:text-[10px]">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    </span>
+                    recording
+                  </span>
+                </div>
+
+                <img
+                  src={HR_ROUND_DEMO}
+                  alt="HR Round in Career Assistant: question 1 on introduction and motivation, an answer box with a sample answer typed in, and the Submit Answer button"
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full"
+                />
+
+                {/* Explanation layer over the answer box: the product shows its reasoning */}
+                <div className="border-t border-white/[0.07] bg-slate-950/95 px-2.5 py-3 sm:px-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                      <LuQuote className="text-[#5eead4]" />
+                      Your answer
+                    </span>
+                    <motion.span
+                      animate={{ opacity: [0.55, 1, 0.55] }}
+                      transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                      className="inline-flex items-center gap-1 text-[10px] font-medium text-[#5eead4]"
+                    >
+                      <LuSparkles className="text-[11px]" />
+                      AI feedback streaming
+                    </motion.span>
+                  </div>
+                  <p className="mt-1.5 min-h-[4.5rem] text-[11px] leading-[1.6] text-slate-300 sm:min-h-[3.25rem] sm:text-xs">
+                    <TypewriterAnswer text={PROOF_ANSWER} active={typed} />
+                  </p>
+                  <div className="mt-2.5 grid gap-1.5 sm:grid-cols-3">
+                    {PROOF_POINTS.map((point, i) => (
+                      <motion.div
+                        key={point}
+                        initial={{ opacity: 0, y: 8 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.15 + i * 0.12, duration: 0.4 }}
+                        className="flex items-start gap-1.5 rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-1.5"
+                      >
+                        <LuCircleCheck className="mt-0.5 shrink-0 text-[11px] text-[#5eead4]" />
+                        <span className="text-[10px] leading-[1.45] text-slate-400">{point}</span>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating score chip — breaks the frame for depth */}
+              <motion.div
+                initial={{ opacity: 0, x: -18, scale: 0.9 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 220, damping: 20, delay: 0.45 }}
+                className="absolute -left-2 top-[36%] hidden items-center gap-2 rounded-lg border border-white/10 bg-slate-900/95 px-2.5 py-1.5 shadow-lg backdrop-blur sm:flex lg:-left-3"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#08A48D]/15 text-[#5eead4] ring-1 ring-[#08A48D]/30">
+                  <LuTrendingUp className="text-xs" />
+                </span>
+                <div className="leading-tight">
+                  <div className="text-[11px] font-semibold text-white">Structure improving</div>
+                  <div className="text-[9px] text-slate-400">situation → action → result</div>
+                </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
+          {/* RIGHT — the pitch (content is exactly half the row) */}
+          <motion.div style={{ y: copyY }} className="order-2">
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.35 }}
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09 } } }}
+            >
+              <motion.div
+                variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#08A48D]/30 bg-[#08A48D]/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5eead4]"
+              >
+                <LuTarget className="text-xs" />
+                Inside the product
+              </motion.div>
+
+              <motion.h2
+                variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }}
+                className="mt-4 text-2xl font-semibold leading-[1.15] tracking-tight text-white text-balance sm:text-[2.1rem]"
+              >
+                One question at a time. {""}
+                <span className="bg-[linear-gradient(135deg,#5eead4_0%,#08A48D_55%,#0bc2a7_100%)] bg-clip-text text-transparent">
+                  No canned answers.
+                </span>
+              </motion.h2>
+
+              <motion.p
+                variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
+                className="mt-3 text-sm leading-6 text-slate-400 sm:text-[15px]"
+              >
+                The HR Round reads the answer you actually wrote, not the one it
+                expected. It grades clarity, structure and evidence, then hands
+                back the exact phrasing that would have landed harder — while the
+                question is still in front of you.
+              </motion.p>
+
+              <motion.ul
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
+                className="mt-5 space-y-2.5"
+              >
+                {[
+                  "Grades what you wrote, line by line",
+                  "Names the weak sentence instead of just scoring it",
+                  "Turns every gap into the next practice question",
+                ].map((item) => (
+                  <motion.li
+                    key={item}
+                    variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0 } }}
+                    className="group flex items-start gap-2.5"
+                  >
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#08A48D]/15 ring-1 ring-[#08A48D]/35 transition-transform duration-300 group-hover:scale-110">
+                      <LuCircleCheck className="text-[10px] text-[#5eead4]" />
+                    </span>
+                    <span className="text-[13px] leading-5 text-slate-300">{item}</span>
+                  </motion.li>
+                ))}
+              </motion.ul>
+
+              <motion.div
+                variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
+                className="mt-6 grid grid-cols-3 divide-x divide-white/10 overflow-hidden rounded-lg border border-white/10 bg-white/[0.03]"
+              >
+                {PROOF_METRICS.map((metric) => (
+                  <div key={metric.label} className="px-3 py-3 text-center">
+                    <div className="text-lg font-semibold tracking-tight text-white sm:text-xl">
+                      <CountUp to={metric.value} suffix={metric.suffix} />
+                    </div>
+                    <div className="mt-0.5 text-[10px] leading-tight text-slate-500">
+                      {metric.label}
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+
+              <motion.div
+                variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
+                className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center"
+              >
+                <button
+                  type="button"
+                  onClick={onStart}
+                  className="group inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#08A48D] px-5 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgba(8,164,141,0.8)] transition-all hover:bg-[#0dc4a8] hover:shadow-[0_14px_36px_-12px_rgba(8,164,141,0.95)]"
+                >
+                  Try an HR round
+                  <LuArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+                </button>
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500">
+                  <LuClock className="text-xs" />
+                  First question takes 90 seconds
+                </span>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 const FeatureCard = ({
@@ -467,17 +847,21 @@ const LandingPage = () => {
               </div>
 
               <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-slate-950 text-balance sm:text-5xl lg:text-[3.4rem]">
-                Ace interviews with{" "}
+                A Smarter Way to Build Your{" "}
                 <span className="bg-[linear-gradient(135deg,#08A48D_0%,#0bc2a7_50%,#057a69_100%)] bg-clip-text text-transparent animate-text-shine">
-                  AI-crafted
-                </span>{" "}
-                prep that feels built for a modern startup.
+                  Career Advantage
+                </span>
+                .
               </h1>
 
               <p className="mt-3.5 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
-                Generate role-specific questions, learn through expanded answers,
-                pin important concepts, and keep every session organized in a
-                clean, premium workspace.
+                Discover your strengths, bridge your skill gaps, explore
+                opportunities, and prepare for the future of work — all in one
+                intelligent workspace.
+              </p>
+
+              <p className="mt-2.5 max-w-xl text-sm font-medium leading-6 text-slate-800 sm:text-base">
+                Your ambition deserves a strategy.
               </p>
 
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
@@ -663,6 +1047,18 @@ const LandingPage = () => {
               ))}
             </div>
           </section>
+
+          {/* Proof — live HR round demo, 50 / 50 split */}
+          <HrRoundProof
+            onStart={() => {
+              if (!user) {
+                setCurrentPage("signup");
+                setOpenAuthModal(true);
+                return;
+              }
+              navigate("/career-assistant/hr");
+            }}
+          />
 
           {/* Closing band */}
           <section className="pb-10 pt-2 sm:pb-14">

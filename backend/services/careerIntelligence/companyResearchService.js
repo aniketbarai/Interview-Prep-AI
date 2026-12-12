@@ -172,6 +172,13 @@ const researchCompany = async ({ companyName, companyWebsite, jobTitle, location
       ? "No reliable public sources could be retrieved for this company. The information below is AI-generated, unverified preparation material — treat it as predictions, not company facts."
       : "Predicted rounds and questions are AI-generated preparation aids. Only entries marked as verified are traceable to the listed sources.";
 
+  // Provenance enforcement for stack claims: "verified" is only meaningful
+  // when at least one page was actually fetched. With no sources there is
+  // nothing to verify against, so every entry is downgraded.
+  const techStack = data.techStack.map((t) =>
+    sourcePages.length ? t : { ...t, verified: false }
+  );
+
   return {
     researchStatus,
     sources: sourceRecords,
@@ -179,7 +186,7 @@ const researchCompany = async ({ companyName, companyWebsite, jobTitle, location
     overview: data.overview,
     roleExpectations: data.roleExpectations,
     likelyTechnicalTopics: data.likelyTechnicalTopics,
-    techStack: data.techStack,
+    techStack,
     potentialRounds: data.potentialRounds,
     generatedQuestions: data.generatedQuestions,
     scorecard: data.scorecard,
@@ -190,4 +197,4 @@ const researchCompany = async ({ companyName, companyWebsite, jobTitle, location
   };
 };
 
-module.exports = { researchCompany, validateResearch, collectSources };
+module.exports = { researchCompany, validateResearch, collectSources, pickSourceUrls };
