@@ -39,10 +39,11 @@ import { UserContext } from "../context/userContext";
 import Footer from "../components/layouts/Footer";
 import logo from "../assets/logo.png";
 
+// Numeric so each one can animate 0 → target. `suffix` carries the unit.
 const heroStats = [
-  { value: "10x", label: "Faster prep cycles" },
-  { value: "24/7", label: "AI interview support" },
-  { value: "90%", label: "Answer clarity boost" },
+  { value: 10, suffix: "x", label: "Faster prep cycles" },
+  { value: 24, suffix: "/7", label: "AI interview support" },
+  { value: 90, suffix: "%", label: "Answer clarity boost" },
 ];
 
 const NEW_FEATURES = [
@@ -106,86 +107,159 @@ const PROOF_POINTS = [
 ];
 
 const PROOF_METRICS = [
-  { value: 3, suffix: "s", label: "Feedback latency" },
+  { value: 3, decimals: 1, suffix: "s", label: "Feedback latency" },
   { value: 40, suffix: "+", label: "HR question bank" },
-  { value: 0, suffix: "", label: "Cramming required" },
+  { value: 100, suffix: "%", label: "Feedback coverage" },
 ];
 
-// Count-up that only starts once the section is on screen.
-const CountUp = ({ to, suffix = "", duration = 1400 }) => {
-  const [value, setValue] = useState(0);
-  const box = useRef(null);
+// ---------------------------------------------------------------------------
+// Count-up numbers: every figure on the page runs 0 → target the first time it
+// scrolls into view.
+//
+// Performance notes (the page already carries a lot of scroll motion):
+//   - ONE IntersectionObserver is shared by every counter, not one each.
+//   - Values are written straight to the node's textContent inside rAF, so the
+//     animation never triggers a React re-render — 15+ counters cost one frame
+//     budget, not fifteen component updates.
+//   - Each counter unobserves itself as soon as it has started.
+// ---------------------------------------------------------------------------
+const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+const counterStarters = new Map();
+let sharedCounterObserver = null;
+
+const getCounterObserver = () => {
+  if (typeof IntersectionObserver === "undefined") return null;
+  if (!sharedCounterObserver) {
+    sharedCounterObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const start = counterStarters.get(entry.target);
+          if (start) start();
+          counterStarters.delete(entry.target);
+          sharedCounterObserver.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.35 }
+    );
+  }
+  return sharedCounterObserver;
+};
+
+const CountUp = ({
+  to,
+  from = 0,
+  duration = 1200,
+  decimals = 0,
+  pad = 0,
+  prefix = "",
+  suffix = "",
+  className = "",
+}) => {
+  const numRef = useRef(null);
 
   useEffect(() => {
-    const node = box.current;
+    const node = numRef.current;
     if (!node) return undefined;
-    if (typeof IntersectionObserver === "undefined") {
-      setValue(to);
+
+    const fmt = (v) => {
+      const fixed = Number(v).toFixed(decimals);
+      return pad ? fixed.padStart(pad, "0") : fixed;
+    };
+
+    // Always start at the floor, never at the target.
+    node.textContent = fmt(from);
+
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    const observer = getCounterObserver();
+    if (reduced || !observer) {
+      node.textContent = fmt(to);
       return undefined;
     }
+
     let frame = 0;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-          setValue(to);
-          return;
-        }
-        const start = performance.now();
-        const tick = (now) => {
-          const p = Math.min((now - start) / duration, 1);
-          // easeOutExpo — fast out of the gate, settles gently
-          const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-          setValue(Math.round(eased * to));
-          if (p < 1) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 }
-    );
+    const start = () => {
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / duration, 1);
+        node.textContent = fmt(from + (to - from) * easeOutExpo(p));
+        if (p < 1) frame = requestAnimationFrame(tick);
+        else node.textContent = fmt(to);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    counterStarters.set(node, start);
     observer.observe(node);
+
     return () => {
-      observer.disconnect();
+      counterStarters.delete(node);
+      observer.unobserve(node);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [to, duration]);
+  }, [to, from, duration, decimals, pad]);
+
+  // Render the floor (padded) on the very first pass too, so the markup is
+  // correct without JS and there is no 0 → "00" flash before the effect runs.
+  const initial = pad
+    ? Number(from).toFixed(decimals).padStart(pad, "0")
+    : Number(from).toFixed(decimals);
 
   return (
-    <span ref={box}>
-      {value}
+    <span className={className}>
+      {prefix}
+      <span ref={numRef}>{initial}</span>
       {suffix}
     </span>
   );
 };
 
 // Types the sample answer out, the way the real product fills the box.
+// The text is written straight into the DOM on an interval instead of through
+// state: at one character per 18ms, a re-render per character is pure waste.
 const TypewriterAnswer = ({ text, active }) => {
-  const [shown, setShown] = useState(0);
-  const reduced = useRef(false);
+  const textRef = useRef(null);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    reduced.current =
+    const node = textRef.current;
+    if (!node) return undefined;
+
+    const reduced =
       typeof window !== "undefined" &&
-      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  }, []);
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-  useEffect(() => {
-    if (!active) return undefined;
-    if (reduced.current) {
-      setShown(text.length);
+    if (!active) {
+      node.textContent = "";
       return undefined;
     }
-    if (shown >= text.length) return undefined;
-    const id = setTimeout(() => setShown((n) => n + 1), 18);
-    return () => clearTimeout(id);
-  }, [active, shown, text.length]);
+    if (reduced) {
+      node.textContent = text;
+      setDone(true);
+      return undefined;
+    }
 
-  const done = shown >= text.length;
+    let i = 0;
+    node.textContent = "";
+    setDone(false);
+    const id = setInterval(() => {
+      i += 1;
+      node.textContent = text.slice(0, i);
+      if (i >= text.length) {
+        clearInterval(id);
+        setDone(true);
+      }
+    }, 18);
+    return () => clearInterval(id);
+  }, [active, text]);
 
   return (
     <span>
-      {text.slice(0, shown)}
+      <span ref={textRef} />
       {!done && (
         <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[2px] animate-pulse bg-[#5eead4]" />
       )}
@@ -469,6 +543,9 @@ const MobileShowcase = ({ onStart }) => {
 const HrRoundProof = ({ onStart }) => {
   const sectionRef = useRef(null);
   const [typed, setTyped] = useState(false);
+  // Drives the looping "streaming" pulse: infinite opacity animations keep the
+  // compositor busy forever, so the loop only runs while the band is visible.
+  const [inView, setInView] = useState(false);
 
   // Scroll-linked parallax: the two halves drift in opposite directions.
   const { scrollYProgress } = useScroll({
@@ -490,10 +567,8 @@ const HrRoundProof = ({ onStart }) => {
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setTyped(true);
-          observer.disconnect();
-        }
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) setTyped(true);
       },
       { threshold: 0.25 }
     );
@@ -502,7 +577,7 @@ const HrRoundProof = ({ onStart }) => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#080d13] py-14 sm:py-20">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[#0b1016] py-14 sm:py-20">
       {/* Decorative layers sit on the band itself so they span the viewport,
           not a floating rectangle inside the content container. */}
       <motion.div
@@ -533,7 +608,7 @@ const HrRoundProof = ({ onStart }) => {
         {/* Hard 50/50 from lg up; single column (visual first) below that. */}
         <div className="relative grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
           {/* LEFT — the product, proving it */}
-          <motion.div style={{ y: visualY }} className="relative order-1 xl:pr-6">
+          <motion.div style={{ y: visualY }} className="relative order-1 will-change-transform">
             <motion.div
               initial={{ opacity: 0, y: 36, rotateX: 10, scale: 0.96 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
@@ -579,8 +654,12 @@ const HrRoundProof = ({ onStart }) => {
                       Your answer
                     </span>
                     <motion.span
-                      animate={{ opacity: [0.55, 1, 0.55] }}
-                      transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                      animate={inView ? { opacity: [0.55, 1, 0.55] } : { opacity: 0.8 }}
+                      transition={
+                        inView
+                          ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
+                          : { duration: 0.2 }
+                      }
                       className="inline-flex items-center gap-1 text-[10px] font-medium text-[#5eead4]"
                     >
                       <LuSparkles className="text-[11px]" />
@@ -608,29 +687,6 @@ const HrRoundProof = ({ onStart }) => {
                 </div>
               </div>
 
-              {/* Companion phone on wide screens: the same session in your hand.
-                  Hidden below xl so it never collides with the copy column. */}
-              <motion.div
-                initial={{ opacity: 0, y: 28, rotate: 8, scale: 0.9 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 5, scale: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ type: "spring", stiffness: 140, damping: 20, delay: 0.25 }}
-                className="pointer-events-none absolute -bottom-10 -right-6 hidden w-[118px] xl:block"
-              >
-                <div className="rounded-[1.6rem] border border-white/15 bg-[#0b1016] p-[2px] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)]">
-                  <div className="relative overflow-hidden rounded-[1.45rem] bg-[#05070a]">
-                    <div className="absolute left-1/2 top-[3px] z-10 h-[5px] w-[24px] -translate-x-1/2 rounded-full bg-black" />
-                    <img
-                      src={MOBILE_QA_DEMO}
-                      alt="The same question set on a phone"
-                      loading="lazy"
-                      decoding="async"
-                      className="block w-full"
-                    />
-                  </div>
-                </div>
-              </motion.div>
-
               {/* Floating score chip — breaks the frame for depth */}
               <motion.div
                 initial={{ opacity: 0, x: -18, scale: 0.9 }}
@@ -651,7 +707,7 @@ const HrRoundProof = ({ onStart }) => {
           </motion.div>
 
           {/* RIGHT — the pitch (content is exactly half the row) */}
-          <motion.div style={{ y: copyY }} className="order-2">
+          <motion.div style={{ y: copyY }} className="order-2 will-change-transform">
             <motion.div
               initial="hidden"
               whileInView="show"
@@ -714,8 +770,12 @@ const HrRoundProof = ({ onStart }) => {
               >
                 {PROOF_METRICS.map((metric) => (
                   <div key={metric.label} className="px-3 py-3 text-center">
-                    <div className="text-lg font-semibold tracking-tight text-white sm:text-xl">
-                      <CountUp to={metric.value} suffix={metric.suffix} />
+                    <div className="text-lg font-semibold tracking-tight text-white tabular-nums sm:text-xl">
+                      <CountUp
+                        to={metric.value}
+                        decimals={metric.decimals || 0}
+                        suffix={metric.suffix}
+                      />
                     </div>
                     <div className="mt-0.5 text-[10px] leading-tight text-slate-500">
                       {metric.label}
@@ -853,9 +913,9 @@ const FeatureCard = ({
           <motion.div
             whileHover={{ scale: 1.12, rotate: -6 }}
             transition={{ type: "spring", stiffness: 400, damping: 16 }}
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#08A48D]/10 font-mono text-xs font-bold text-[#08A48D] ring-1 ring-[#08A48D]/25 transition-colors duration-300 group-hover:bg-[#08A48D] group-hover:text-white group-hover:ring-[#08A48D]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#08A48D]/10 font-mono text-xs font-bold tabular-nums text-[#08A48D] ring-1 ring-[#08A48D]/25 transition-colors duration-300 group-hover:bg-[#08A48D] group-hover:text-white group-hover:ring-[#08A48D]"
           >
-            {badgeText}
+            <CountUp to={Number(badgeText) || 0} pad={2} duration={800} />
           </motion.div>
 
           {tag && (
@@ -1287,7 +1347,7 @@ const LandingPage = () => {
                 />
               </div>
               <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-                {allFeatures.length} Modules
+                <CountUp to={allFeatures.length} pad={2} duration={900} /> Modules
               </span>
             </div>
 
@@ -1366,7 +1426,7 @@ const LandingPage = () => {
 
           {/* Closing band — full-bleed, mirrors the band above so the page
               closes on the same edge-to-edge rhythm it built up. */}
-          <section className="relative overflow-hidden bg-slate-950 py-12 sm:py-16">
+          <section className="relative overflow-hidden bg-[#0b1016] py-14 sm:py-20">
             <div
               className="pointer-events-none absolute -right-32 -top-32 h-[26rem] w-[26rem] rounded-full blur-[120px]"
               style={{ backgroundColor: "rgba(8, 164, 141, 0.34)" }}
@@ -1420,8 +1480,8 @@ const LandingPage = () => {
                       className="flex items-center justify-between px-4 py-3"
                     >
                       <div>
-                        <div className="text-lg font-semibold text-white">
-                          {stat.value}
+                        <div className="text-lg font-semibold tabular-nums text-white">
+                          <CountUp to={stat.value} suffix={stat.suffix} duration={1100} />
                         </div>
                         <div className="text-xs text-slate-400">
                           {stat.label}
