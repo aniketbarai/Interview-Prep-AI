@@ -11,7 +11,7 @@ const RoleInfoHeader = ({
   const exp = Number(experience);
 
   return (
-    <div className="bg-white relative overflow-hidden border-b border-gray-100 px-4 md:px-10">
+    <div className="bg-app-surface relative overflow-hidden border-b border-app-line-soft px-4 md:px-10">
 
       <div className="container mx-auto">
 
@@ -21,16 +21,16 @@ const RoleInfoHeader = ({
           {/* Title Section */}
           <div className="max-w-3xl">
 
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 leading-tight">
+            <h2 className="text-2xl md:text-4xl font-bold text-app-heading leading-tight">
               {role || "Frontend Developer"}
             </h2>
 
-            <p className="text-sm md:text-base font-medium text-gray-600 mt-3">
+            <p className="text-sm md:text-base font-medium text-app-muted-strong mt-3">
               {topicsToFocus || "React, Node.js, MongoDB"}
             </p>
 
             {description && (
-              <p className="text-xs md:text-sm text-gray-500 mt-4 leading-relaxed">
+              <p className="text-xs md:text-sm text-app-muted mt-4 leading-relaxed">
                 {description}
               </p>
             )}

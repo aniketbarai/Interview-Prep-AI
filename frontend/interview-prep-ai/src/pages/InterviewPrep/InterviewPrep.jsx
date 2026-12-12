@@ -189,26 +189,26 @@ const InterviewPrep = () => {
           {/* Questions column */}
           <div className="md:col-span-8">
             {/* Sticky toolbar */}
-            <div className="sticky top-0 z-10 -mx-1 mb-4 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-1 py-3 backdrop-blur">
+            <div className="sticky top-0 z-10 -mx-1 mb-4 flex items-center justify-between gap-3 border-b border-app-line bg-app-surface px-1 py-3 backdrop-blur">
               <div className="flex items-baseline gap-2">
-                <h2 className="text-base font-semibold text-slate-900 md:text-lg">
+                <h2 className="text-base font-semibold text-app-heading md:text-lg">
                   Interview Q &amp; A
                 </h2>
-                <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600">
+                <span className="rounded bg-app-surface-3 px-1.5 py-0.5 text-xs font-medium text-app-muted-strong">
                   {visibleQuestions.length}
                 </span>
               </div>
 
-              <div className="inline-flex rounded-md border border-slate-200 bg-slate-50 p-0.5">
+              <div className="inline-flex rounded-md border border-app-line bg-app-surface-2 p-0.5">
                 {FILTERS.map((f) => (
                   <button
                     key={f.id}
                     type="button"
                     onClick={() => setFilter(f.id)}
                     className={`flex items-center gap-1.5 rounded px-3 py-1 text-xs font-medium transition-colors ${
-                      filter === f.id
-                        ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200"
-                        : "text-slate-500 hover:text-slate-900"
+ filter === f.id
+ ? "bg-app-surface text-app-heading shadow-sm ring-1 ring-app-line"
+                        : "text-app-muted hover:text-app-heading"
                     }`}
                   >
                     {f.id === "pinned" && <LuPin className="text-[11px]" />}
@@ -237,7 +237,7 @@ const InterviewPrep = () => {
                   className="relative mb-3 pl-9"
                 >
                   {/* question number rail */}
-                  <span className="absolute left-0 top-4 flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-[11px] font-semibold tabular-nums text-slate-500">
+                  <span className="absolute left-0 top-4 flex h-6 w-6 items-center justify-center rounded border border-app-line bg-app-surface text-[11px] font-semibold tabular-nums text-app-muted">
                     {q.number}
                   </span>
 
@@ -254,12 +254,12 @@ const InterviewPrep = () => {
 
             {/* Empty states */}
             {!isLoading && sessionData && filter === "pinned" && pinnedCount === 0 && (
-              <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
-                <LuPin className="mx-auto text-xl text-slate-400" />
-                <p className="mt-2 text-sm font-medium text-slate-900">
+              <div className="rounded-lg border border-dashed border-app-line-strong bg-app-surface px-6 py-10 text-center">
+                <LuPin className="mx-auto text-xl text-app-subtle" />
+                <p className="mt-2 text-sm font-medium text-app-heading">
                   No pinned questions
                 </p>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-app-muted">
                   Pin the questions you want to revisit and they will show up
                   here.
                 </p>
@@ -272,7 +272,7 @@ const InterviewPrep = () => {
                 <button
                   onClick={uploadMoreQuestions}
                   disabled={isLoading}
-                  className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-900 px-5 text-sm font-medium text-white transition-colors hover:bg-[#08A48D] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-10 items-center gap-2 rounded-md bg-app-inverse px-5 text-sm font-medium text-app-fg transition-colors hover:bg-[#08A48D] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isLoading ? <SpinnerLoader size={18} /> : <LuListCollapse />}
                   Load More
@@ -284,40 +284,40 @@ const InterviewPrep = () => {
           {/* Sticky side panel */}
           <aside className="hidden md:col-span-4 md:block">
             <div className="sticky top-4 space-y-4">
-              <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+              <div className="overflow-hidden rounded-lg border border-app-line bg-app-surface shadow-sm">
                 <div className="h-0.5 bg-gradient-to-r from-[#08A48D] to-teal-300" />
                 <div className="p-4">
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-app-heading">
                     Session progress
                   </h3>
 
-                  <div className="mt-3 grid grid-cols-2 divide-x divide-slate-200 rounded-md border border-slate-200 bg-slate-50/60">
+                  <div className="mt-3 grid grid-cols-2 divide-x divide-app-line rounded-md border border-app-line bg-app-surface-2">
                     <div className="px-3 py-2.5">
-                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-app-muted">
                         Questions
                       </p>
-                      <p className="mt-0.5 text-xl font-semibold tabular-nums text-slate-900">
+                      <p className="mt-0.5 text-xl font-semibold tabular-nums text-app-heading">
                         {total}
                       </p>
                     </div>
                     <div className="px-3 py-2.5">
-                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-app-muted">
                         Pinned
                       </p>
-                      <p className="mt-0.5 text-xl font-semibold tabular-nums text-slate-900">
+                      <p className="mt-0.5 text-xl font-semibold tabular-nums text-app-heading">
                         {pinnedCount}
                       </p>
                     </div>
                   </div>
 
                   <div className="mt-4">
-                    <div className="mb-1.5 flex justify-between text-xs text-slate-500">
+                    <div className="mb-1.5 flex justify-between text-xs text-app-muted">
                       <span>Marked for revision</span>
-                      <span className="font-medium tabular-nums text-slate-700">
+                      <span className="font-medium tabular-nums text-app-body">
                         {total ? Math.round((pinnedCount / total) * 100) : 0}%
                       </span>
                     </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-app-surface-3">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{
@@ -331,12 +331,12 @@ const InterviewPrep = () => {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+              <div className="rounded-lg border border-app-line bg-app-surface p-4 shadow-sm">
+                <h3 className="flex items-center gap-2 text-sm font-semibold text-app-heading">
                   <LuSparkles className="text-[#08A48D]" />
                   Quick tips
                 </h3>
-                <ul className="mt-2.5 space-y-2 text-sm leading-6 text-slate-600">
+                <ul className="mt-2.5 space-y-2 text-sm leading-6 text-app-muted-strong">
                   <li>Use Learn More on any question for a deeper concept breakdown.</li>
                   <li>Pin tough questions, then switch to the Pinned tab to revise them.</li>
                   <li>Load more to generate fresh questions for this role.</li>
@@ -356,7 +356,7 @@ const InterviewPrep = () => {
         {isLoading && <LoadingMessage message={loadingMessage} />}
 
         {errorMsg && (
-          <p className="flex gap-2 text-sm text-[#068270]">
+          <p className="flex gap-2 text-sm text-app-accent">
             <LuCircleAlert />
             {errorMsg}
           </p>
@@ -365,7 +365,7 @@ const InterviewPrep = () => {
         {!isLoading && explanation && (
           <Suspense
             fallback={
-              <div className="rounded-md border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+              <div className="rounded-md border border-app-line bg-app-surface-2 p-4 text-sm text-app-muted-strong">
                 Loading explanation…
               </div>
             }

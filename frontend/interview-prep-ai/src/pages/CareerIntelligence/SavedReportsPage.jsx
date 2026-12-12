@@ -128,8 +128,8 @@ const SavedReportsPage = () => {
     <FadeIn className="space-y-6">
       <Card accent className="flex flex-wrap items-center justify-between gap-3 p-5">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight text-slate-900">Your saved work</h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <h2 className="text-lg font-semibold tracking-tight text-app-heading">Your saved work</h2>
+          <p className="mt-1 text-sm text-app-muted-strong">
             Every analysis is preserved with version history — nothing is silently overwritten.
           </p>
         </div>
@@ -141,7 +141,7 @@ const SavedReportsPage = () => {
       {showGenerate && (
         <Card className="p-6">
           <Label>Generate a unified Career Intelligence Report</Label>
-          <p className="mt-1 text-xs leading-5 text-slate-500">
+          <p className="mt-1 text-xs leading-5 text-app-muted">
             Reports bundle your JD analysis, skill gaps, company research and roadmap into one
             document. Each generation creates a new version — earlier versions stay listed below.
           </p>
@@ -157,7 +157,7 @@ const SavedReportsPage = () => {
                 <select
                   value={genForm[key]}
                   onChange={(e) => setGenForm((f) => ({ ...f, [key]: e.target.value }))}
-                  className="mt-1.5 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
+                  className="mt-1.5 h-10 w-full rounded-md border border-app-line bg-app-surface px-3 text-sm text-app-heading outline-none focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
                 >
                   <option value="">None</option>
                   {list.map((i) => (
@@ -178,11 +178,11 @@ const SavedReportsPage = () => {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-semibold text-slate-900">{openReport.title}</h3>
+                <h3 className="text-base font-semibold text-app-heading">{openReport.title}</h3>
                 <Badge tone="teal">v{openReport.version}</Badge>
                 {openReport.stale && <Badge tone="red">stale — sources changed</Badge>}
               </div>
-              <div className="mt-1 text-xs text-slate-500">
+              <div className="mt-1 text-xs text-app-muted">
                 Generated {new Date(openReport.createdAt).toLocaleString()}
               </div>
             </div>
@@ -193,7 +193,7 @@ const SavedReportsPage = () => {
                   href={CAREER_INTELLIGENCE_API.exportReportUrl(openReport._id, format)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#08A48D]/40 hover:text-[#068270]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-app-line bg-app-surface px-3.5 text-xs font-medium text-app-body transition-colors hover:border-[#08A48D]/40 hover:text-app-accent"
                 >
                   <LuDownload /> .{format}
                 </a>
@@ -205,27 +205,27 @@ const SavedReportsPage = () => {
           <div className="mt-5 space-y-4">
             <div>
               <Label>Executive summary</Label>
-              <p className="mt-1.5 text-sm leading-6 text-slate-600">{openReport.reportData?.executiveSummary || "—"}</p>
+              <p className="mt-1.5 text-sm leading-6 text-app-muted-strong">{openReport.reportData?.executiveSummary || "—"}</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <Label>Role summary</Label>
-                <p className="mt-1.5 text-xs leading-5 text-slate-600">{openReport.reportData?.roleSummary || "—"}</p>
+                <p className="mt-1.5 text-xs leading-5 text-app-muted-strong">{openReport.reportData?.roleSummary || "—"}</p>
               </div>
               <div>
                 <Label>Research summary</Label>
-                <p className="mt-1.5 text-xs leading-5 text-slate-600">{openReport.reportData?.researchSummary || "—"}</p>
+                <p className="mt-1.5 text-xs leading-5 text-app-muted-strong">{openReport.reportData?.researchSummary || "—"}</p>
               </div>
             </div>
             <div>
               <Label>Readiness: {openReport.reportData?.readiness?.score ?? 0}%</Label>
-              <p className="mt-1.5 text-xs leading-5 text-slate-600">{openReport.reportData?.readiness?.explanation}</p>
+              <p className="mt-1.5 text-xs leading-5 text-app-muted-strong">{openReport.reportData?.readiness?.explanation}</p>
             </div>
             <div>
               <Label>Preparation checklist</Label>
               <ul className="mt-1.5 space-y-1.5">
                 {(openReport.reportData?.checklist || []).map((c) => (
-                  <li key={c} className="flex items-start gap-2 text-xs leading-5 text-slate-600">
+                  <li key={c} className="flex items-start gap-2 text-xs leading-5 text-app-muted-strong">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#08A48D]" /> {c}
                   </li>
                 ))}
@@ -236,8 +236,8 @@ const SavedReportsPage = () => {
                 <Label>Possible interview rounds (predictions)</Label>
                 <div className="mt-1.5 space-y-1">
                   {openReport.reportData.possibleRounds.map((r) => (
-                    <div key={r.round} className="text-xs leading-5 text-slate-600">
-                      <span className="font-medium text-slate-800">{r.round}</span> — {r.likelihood}: {r.rationale}
+                    <div key={r.round} className="text-xs leading-5 text-app-muted-strong">
+                      <span className="font-medium text-app-body-strong">{r.round}</span> — {r.likelihood}: {r.rationale}
                     </div>
                   ))}
                 </div>
@@ -248,7 +248,7 @@ const SavedReportsPage = () => {
                 <Label>Technical questions</Label>
                 <ul className="mt-1.5 space-y-1">
                   {(openReport.reportData?.technicalQuestions || []).slice(0, 10).map((q) => (
-                    <li key={q} className="text-xs leading-5 text-slate-600">• {q}</li>
+                    <li key={q} className="text-xs leading-5 text-app-muted-strong">• {q}</li>
                   ))}
                 </ul>
               </div>
@@ -256,7 +256,7 @@ const SavedReportsPage = () => {
                 <Label>HR questions</Label>
                 <ul className="mt-1.5 space-y-1">
                   {(openReport.reportData?.hrQuestions || []).slice(0, 10).map((q) => (
-                    <li key={q} className="text-xs leading-5 text-slate-600">• {q}</li>
+                    <li key={q} className="text-xs leading-5 text-app-muted-strong">• {q}</li>
                   ))}
                 </ul>
               </div>
@@ -280,7 +280,7 @@ const SavedReportsPage = () => {
       )}
 
       {!loading && tab === "reports" && (
-        <Card className="divide-y divide-slate-100">
+        <Card className="divide-y divide-app-line-soft">
           {(reports.items || []).length === 0 ? (
             <EmptyState
               title="No reports yet"
@@ -292,11 +292,11 @@ const SavedReportsPage = () => {
               <div key={item._id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="truncate text-sm font-medium text-slate-900">{item.title}</span>
+                    <span className="truncate text-sm font-medium text-app-heading">{item.title}</span>
                     <Badge tone="teal">v{item.version}</Badge>
                     {item.stale && <Badge tone="red">stale</Badge>}
                   </div>
-                  <div className="mt-0.5 text-xs text-slate-500">
+                  <div className="mt-0.5 text-xs text-app-muted">
                     {item.jobAnalysis?.jobTitle || "—"} @ {item.jobAnalysis?.companyName || "—"} ·{" "}
                     {new Date(item.createdAt).toLocaleDateString()}
                   </div>
@@ -309,7 +309,7 @@ const SavedReportsPage = () => {
                     href={CAREER_INTELLIGENCE_API.exportReportUrl(item._id, "md")}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:border-[#08A48D]/40 hover:text-[#068270]"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-app-line bg-app-surface px-3 text-xs font-medium text-app-body transition-colors hover:border-[#08A48D]/40 hover:text-app-accent"
                   >
                     <LuDownload /> .md
                   </a>
@@ -319,7 +319,7 @@ const SavedReportsPage = () => {
           )}
           {reports.total > reports.limit && (
             <div className="flex items-center justify-between px-5 py-4">
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-app-muted">
                 Page {reports.page} of {Math.ceil(reports.total / reports.limit)} · {reports.total} reports
               </span>
               <div className="flex gap-2">
@@ -344,15 +344,15 @@ const SavedReportsPage = () => {
       )}
 
       {!loading && tab === "jd" && (
-        <Card className="divide-y divide-slate-100">
+        <Card className="divide-y divide-app-line-soft">
           {(jdList || []).length === 0 ? (
             <EmptyState title="No JD analyses saved" action={<PrimaryButton onClick={() => navigate("/career-intelligence/jd-decoder")}>Decode a JD</PrimaryButton>} />
           ) : (
             jdList.map((item) => (
               <div key={item._id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                 <div>
-                  <div className="text-sm font-medium text-slate-900">{item.jobTitle || "Untitled role"}</div>
-                  <div className="mt-0.5 text-xs text-slate-500">
+                  <div className="text-sm font-medium text-app-heading">{item.jobTitle || "Untitled role"}</div>
+                  <div className="mt-0.5 text-xs text-app-muted">
                     {item.companyName || "—"} · {item.inputSource} · {new Date(item.createdAt).toLocaleDateString()} ·
                     complexity {item.complexityScore?.score ?? "—"}/100
                   </div>
@@ -364,7 +364,7 @@ const SavedReportsPage = () => {
                   <button
                     type="button"
                     onClick={() => handleDeleteJd(item)}
-                    className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-400 transition-colors hover:border-rose-200 hover:text-rose-600"
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-app-line text-app-subtle transition-colors hover:border-rose-200 dark:border-rose-800/70 hover:text-rose-600 dark:text-rose-400"
                     aria-label="Delete analysis"
                   >
                     <LuTrash2 className="text-xs" />
@@ -377,17 +377,17 @@ const SavedReportsPage = () => {
       )}
 
       {!loading && tab === "skills" && (
-        <Card className="divide-y divide-slate-100">
+        <Card className="divide-y divide-app-line-soft">
           {(skillList || []).length === 0 ? (
             <EmptyState title="No skill assessments yet" action={<PrimaryButton onClick={() => navigate("/career-intelligence/skill-gap")}>Run Skill Gap Radar</PrimaryButton>} />
           ) : (
             skillList.map((item) => (
               <div key={item._id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                 <div>
-                  <div className="text-sm font-medium text-slate-900">
+                  <div className="text-sm font-medium text-app-heading">
                     {item.jobAnalysis?.jobTitle || "Assessment"} @ {item.jobAnalysis?.companyName || "—"}
                   </div>
-                  <div className="mt-0.5 text-xs text-slate-500">
+                  <div className="mt-0.5 text-xs text-app-muted">
                     {item.skillCount} skills · {item.resumeProvided ? "resume used" : "no resume"} ·{" "}
                     {new Date(item.createdAt).toLocaleDateString()}
                   </div>
@@ -405,15 +405,15 @@ const SavedReportsPage = () => {
       )}
 
       {!loading && tab === "research" && (
-        <Card className="divide-y divide-slate-100">
+        <Card className="divide-y divide-app-line-soft">
           {(researchList || []).length === 0 ? (
             <EmptyState title="No company research saved" action={<PrimaryButton onClick={() => navigate("/career-intelligence/company")}>Research a company</PrimaryButton>} />
           ) : (
             researchList.map((item) => (
               <div key={item._id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                 <div>
-                  <div className="text-sm font-medium text-slate-900">{item.companyName}</div>
-                  <div className="mt-0.5 text-xs text-slate-500">
+                  <div className="text-sm font-medium text-app-heading">{item.companyName}</div>
+                  <div className="mt-0.5 text-xs text-app-muted">
                     {item.jobTitle || "General"} · {item.researchStatus} ·{" "}
                     {new Date(item.researchDate).toLocaleDateString()} · {item.sources?.length ?? 0} sources
                   </div>
@@ -428,17 +428,17 @@ const SavedReportsPage = () => {
       )}
 
       {!loading && tab === "roadmaps" && (
-        <Card className="divide-y divide-slate-100">
+        <Card className="divide-y divide-app-line-soft">
           {(roadmapList || []).length === 0 ? (
             <EmptyState title="No roadmaps yet" action={<PrimaryButton onClick={() => navigate("/career-intelligence/roadmap")}>Build a roadmap</PrimaryButton>} />
           ) : (
             roadmapList.map((item) => (
               <div key={item._id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                 <div>
-                  <div className="text-sm font-medium text-slate-900">
+                  <div className="text-sm font-medium text-app-heading">
                     {item.jobAnalysis?.jobTitle || "Roadmap"} @ {item.jobAnalysis?.companyName || "—"}
                   </div>
-                  <div className="mt-0.5 text-xs text-slate-500">
+                  <div className="mt-0.5 text-xs text-app-muted">
                     {item.duration} days · {new Date(item.createdAt).toLocaleDateString()}
                   </div>
                 </div>

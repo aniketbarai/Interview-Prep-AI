@@ -20,11 +20,11 @@ const ProfileInfoCard = () => {
           className="mr-3"
         />
         <div>
-            <div className="text-sm font-medium text-slate-900">
+            <div className="text-sm font-medium text-app-heading">
                 {user?.name || "User"}
             </div>
             <button
-            className='text-[#068270] text-sm font-semibold cursor-pointer hover:underline'
+            className='text-app-accent text-sm font-semibold cursor-pointer hover:underline'
             onClick={handleLogOut}
             >
                 Logout

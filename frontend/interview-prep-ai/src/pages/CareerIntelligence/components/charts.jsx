@@ -14,7 +14,7 @@ export const RadarChart = ({ data = [], size = 320 }) => {
 
   if (n < 3) {
     return (
-      <div className="flex h-64 items-center justify-center text-xs text-slate-500">
+      <div className="flex h-64 items-center justify-center text-xs text-app-muted">
         Not enough categories for a radar view (need 3+).
       </div>
     );
@@ -57,7 +57,7 @@ export const RadarChart = ({ data = [], size = 320 }) => {
                 y={ly}
                 textAnchor="middle"
                 dominantBaseline="middle"
-                className="fill-slate-500"
+                className="fill-app-muted"
                 style={{ fontSize: 10.5 }}
               >
                 {d.name.length > 16 ? `${d.name.slice(0, 15)}…` : d.name}
@@ -70,12 +70,12 @@ export const RadarChart = ({ data = [], size = 320 }) => {
         {/* current (brand teal) */}
         <polygon points={polygon("currentAvg")} fill="rgba(8,164,141,0.18)" stroke="#08A48D" strokeWidth="2" />
       </svg>
-      <div className="mt-1 flex items-center gap-5 text-xs text-slate-600">
+      <div className="mt-1 flex items-center gap-5 text-xs text-app-muted-strong">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm bg-[#08A48D]" /> Current (evidence-based)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm border border-slate-500" /> Required by JD
+          <span className="h-2.5 w-2.5 rounded-sm border border-app-line-strong" /> Required by JD
         </span>
       </div>
     </div>
@@ -89,14 +89,14 @@ export const RadarChart = ({ data = [], size = 320 }) => {
 export const GapBarChart = ({ data = [] }) => {
   const rows = [...data].sort((a, b) => b.gap - a.gap).slice(0, 12);
   if (!rows.length) {
-    return <div className="py-8 text-center text-xs text-slate-500">No gaps — you meet every requirement. 🎉</div>;
+    return <div className="py-8 text-center text-xs text-app-muted">No gaps — you meet every requirement. 🎉</div>;
   }
   return (
     <div className="space-y-2.5">
       {rows.map((s) => (
         <div key={s.name} className="flex items-center gap-3">
-          <div className="w-36 truncate text-xs font-medium text-slate-700" title={s.name}>{s.name}</div>
-          <div className="relative h-5 flex-1 overflow-hidden rounded-md bg-slate-100">
+          <div className="w-36 truncate text-xs font-medium text-app-body" title={s.name}>{s.name}</div>
+          <div className="relative h-5 flex-1 overflow-hidden rounded-md bg-app-surface-3">
             <div
               className="absolute inset-y-0 left-0 rounded-md"
               style={{
@@ -105,12 +105,12 @@ export const GapBarChart = ({ data = [] }) => {
               }}
             />
           </div>
-          <div className="w-16 text-right text-[11px] tabular-nums text-slate-500">
+          <div className="w-16 text-right text-[11px] tabular-nums text-app-muted">
             gap {s.gap}/5 {s.importance >= 4 ? "·!" : ""}
           </div>
         </div>
       ))}
-      <div className="pt-1 text-[11px] text-slate-400">
+      <div className="pt-1 text-[11px] text-app-subtle">
         Teal = gap size (0–5) · darker teal marks high-importance skills (≥4).
       </div>
     </div>
@@ -133,10 +133,10 @@ export const PriorityMatrix = ({ data = [] }) => {
         {/* quadrant lines at importance 3.5 / gap 2 */}
         <line x1={xFor(3.5)} y1={pad} x2={xFor(3.5)} y2={size - pad} stroke="#cbd5e1" strokeDasharray="4 4" />
         <line x1={pad} y1={yFor(2)} x2={size - pad} y2={yFor(2)} stroke="#cbd5e1" strokeDasharray="4 4" />
-        <text x={pad + 8} y={pad + 16} className="fill-slate-400" style={{ fontSize: 9 }}>QUICK WINS LATER</text>
+        <text x={pad + 8} y={pad + 16} className="fill-app-subtle" style={{ fontSize: 9 }}>QUICK WINS LATER</text>
         <text x={size - pad - 8} y={pad + 16} textAnchor="end" className="fill-[#08A48D]" style={{ fontSize: 9 }}>FOCUS NOW</text>
-        <text x={pad + 8} y={size - pad - 8} className="fill-slate-400" style={{ fontSize: 9 }}>LOW PRIORITY</text>
-        <text x={size - pad - 8} y={size - pad - 8} textAnchor="end" className="fill-slate-400" style={{ fontSize: 9 }}>MAINTAIN</text>
+        <text x={pad + 8} y={size - pad - 8} className="fill-app-subtle" style={{ fontSize: 9 }}>LOW PRIORITY</text>
+        <text x={size - pad - 8} y={size - pad - 8} textAnchor="end" className="fill-app-subtle" style={{ fontSize: 9 }}>MAINTAIN</text>
         {data.map((p) => (
           <g key={p.skill}>
             <circle
@@ -149,7 +149,7 @@ export const PriorityMatrix = ({ data = [] }) => {
             <title>{`${p.skill} — importance ${p.importance}, gap ${p.gap}`}</title>
           </g>
         ))}
-        <text x={size / 2} y={size - 8} textAnchor="middle" className="fill-slate-500" style={{ fontSize: 10 }}>Skill importance →</text>
+        <text x={size / 2} y={size - 8} textAnchor="middle" className="fill-app-muted" style={{ fontSize: 10 }}>Skill importance →</text>
       </svg>
     </div>
   );
@@ -191,14 +191,14 @@ export const DistributionDonut = ({ segments = [] }) => {
             </circle>
           );
         })}
-        <text x="70" y="66" textAnchor="middle" className="fill-slate-900" style={{ fontSize: 18, fontWeight: 600 }}>{total}</text>
-        <text x="70" y="84" textAnchor="middle" className="fill-slate-500" style={{ fontSize: 9, letterSpacing: 1 }}>SKILLS</text>
+        <text x="70" y="66" textAnchor="middle" className="fill-app-heading" style={{ fontSize: 18, fontWeight: 600 }}>{total}</text>
+        <text x="70" y="84" textAnchor="middle" className="fill-app-muted" style={{ fontSize: 9, letterSpacing: 1 }}>SKILLS</text>
       </svg>
       <div className="space-y-1.5">
         {segments.map((seg, i) => (
-          <div key={seg.name} className="flex items-center gap-2 text-xs text-slate-600">
+          <div key={seg.name} className="flex items-center gap-2 text-xs text-app-muted-strong">
             <span className="h-2.5 w-2.5 rounded-sm" style={{ background: seg.color || colors[i % colors.length] }} />
-            {seg.name} <span className="tabular-nums text-slate-400">({seg.count})</span>
+            {seg.name} <span className="tabular-nums text-app-subtle">({seg.count})</span>
           </div>
         ))}
       </div>

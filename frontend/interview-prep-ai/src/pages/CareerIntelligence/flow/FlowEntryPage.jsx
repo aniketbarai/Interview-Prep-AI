@@ -85,10 +85,10 @@ const FlowEntryPage = () => {
                 <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
                   <Icon className="text-sm" />
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Step {step.id}</div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-app-subtle">Step {step.id}</div>
               </div>
-              <h3 className="mt-2.5 text-sm font-semibold text-slate-900">{step.label}</h3>
-              <p className="mt-1 text-[11px] leading-4 text-slate-500">{step.description}</p>
+              <h3 className="mt-2.5 text-sm font-semibold text-app-heading">{step.label}</h3>
+              <p className="mt-1 text-[11px] leading-4 text-app-muted">{step.description}</p>
             </Panel>
           );
         })}
@@ -101,7 +101,7 @@ const FlowEntryPage = () => {
       {state.loading && (
         <div className="mt-3 space-y-2">
           {[0, 1].map((i) => (
-            <div key={i} className="h-16 animate-pulse rounded-lg bg-slate-100" />
+            <div key={i} className="h-16 animate-pulse rounded-lg bg-app-surface-3" />
           ))}
         </div>
       )}
@@ -133,14 +133,14 @@ const FlowEntryPage = () => {
               <Panel key={flow._id} className="flex flex-wrap items-center gap-3 p-4">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="truncate text-sm font-semibold text-slate-900">
+                    <h3 className="truncate text-sm font-semibold text-app-heading">
                       {flow.jd?.jobTitle || flow.title || "Career flow"}
-                      {flow.jd?.companyName ? <span className="font-normal text-slate-500"> @ {flow.jd.companyName}</span> : null}
+                      {flow.jd?.companyName ? <span className="font-normal text-app-muted"> @ {flow.jd.companyName}</span> : null}
                     </h3>
                     <Pill tone={flow.status === "completed" ? "green" : flow.status === "archived" ? "slate" : "teal"}>{status}</Pill>
                     <Pill>{done}/5 steps</Pill>
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-app-muted">
                     <span>
                       Last activity{" "}
                       {flow.lastActivityAt ? new Date(flow.lastActivityAt).toLocaleDateString() : "—"}

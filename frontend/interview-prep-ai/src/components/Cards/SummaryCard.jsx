@@ -17,16 +17,16 @@ const SummaryCard = ({
     <div
       onClick={onSelect}
       className="
-        bg-white 
-        border border-gray-200 
-        rounded-xl 
-        shadow-sm 
-        hover:shadow-lg 
-        transition 
-        duration-200 
-        overflow-hidden 
-        cursor-pointer
-      "
+ bg-app-surface 
+ border border-app-line 
+ rounded-xl 
+ shadow-sm 
+ hover:shadow-lg 
+ transition 
+ duration-200 
+ overflow-hidden 
+ cursor-pointer
+ "
     >
       {/* TOP SECTION */}
       <div
@@ -34,7 +34,7 @@ const SummaryCard = ({
         style={{ background: colors.bgcolor }}
       >
         {/* INITIALS */}
-        <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-md flex items-center justify-center">
+        <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-app-surface rounded-md flex items-center justify-center">
           <span className="text-base sm:text-lg font-semibold text-black">
             {getInitials(role)}
           </span>
@@ -46,7 +46,7 @@ const SummaryCard = ({
             {role}
           </h2>
 
-          <p className="text-xs sm:text-sm text-gray-800 mt-1 line-clamp-2">
+          <p className="text-xs sm:text-sm text-app-body-strong mt-1 line-clamp-2">
             {topicsToFocus}
           </p>
         </div>
@@ -58,17 +58,17 @@ const SummaryCard = ({
             onDelete();
           }}
           className="
-            absolute top-3 right-3 
-            flex items-center gap-1 
-            text-xs font-medium 
-            text-rose-600 
-            bg-rose-50 
-            px-2 py-1 
-            rounded 
-            border border-rose-200 
-            hover:border-rose-300 
-            transition
-          "
+ absolute top-3 right-3 
+ flex items-center gap-1 
+ text-xs font-medium 
+ text-rose-600 dark:text-rose-400 
+ bg-rose-50 dark:bg-rose-950/45 
+ px-2 py-1 
+ rounded 
+ border border-rose-200 dark:border-rose-800/70 
+ hover:border-rose-300 
+ transition
+ "
         >
           <LuTrash2 size={14} />
           <span className="hidden sm:inline">Delete</span>
@@ -79,21 +79,21 @@ const SummaryCard = ({
       <div className="p-4 sm:p-5">
         <div className="flex flex-wrap gap-2">
           
-          <div className="text-xs font-medium text-gray-800 px-3 py-1 border border-gray-300 rounded-full">
+          <div className="text-xs font-medium text-app-body-strong px-3 py-1 border border-app-line-strong rounded-full">
             Experience: {experience} {experience == 1 ? "Year" : "Years"}
           </div>
 
-          <div className="text-xs font-medium text-gray-800 px-3 py-1 border border-gray-300 rounded-full">
+          <div className="text-xs font-medium text-app-body-strong px-3 py-1 border border-app-line-strong rounded-full">
             {questions} Q&A
           </div>
 
-          <div className="text-xs font-medium text-gray-800 px-3 py-1 border border-gray-300 rounded-full">
+          <div className="text-xs font-medium text-app-body-strong px-3 py-1 border border-app-line-strong rounded-full">
             Last Updated: {lastUpdated}
           </div>
         </div>
 
         {description && (
-          <p className="text-xs sm:text-sm text-gray-600 mt-3 line-clamp-2">
+          <p className="text-xs sm:text-sm text-app-muted-strong mt-3 line-clamp-2">
             {description}
           </p>
         )}

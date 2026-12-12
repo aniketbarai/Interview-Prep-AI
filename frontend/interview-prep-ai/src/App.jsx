@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Toaster } from "react-hot-toast";
 
 import UserProvider, { UserContext } from "./context/userContext";
+import ThemeProvider, { useTheme } from "./context/themeContext";
 import SpinnerLoader from "./components/Loader/SpinnerLoader";
 
 const SpeedInsights = lazy(() =>
@@ -19,6 +20,7 @@ const ResumeReviewerPage = lazy(() => import("./pages/CareerAssistant/pages/Resu
 const ProjectReviewerPage = lazy(() => import("./pages/CareerAssistant/pages/ProjectReviewerPage"));
 const CareerAdvisorPage = lazy(() => import("./pages/CareerAssistant/pages/CareerAdvisorPage"));
 const HRInterviewerPage = lazy(() => import("./pages/CareerAssistant/pages/HRInterviewerPage"));
+const ProfilePage = lazy(() => import("./pages/Profile/ProfilePage"));
 
 // Career Intelligence Suite
 const CareerIntelligenceLayout = lazy(() => import("./pages/CareerIntelligence/CareerIntelligenceLayout"));
@@ -65,7 +67,7 @@ const ScrollToTop = () => {
 };
 
 const routeFallback = (
-  <div className="flex min-h-screen items-center justify-center bg-slate-50">
+  <div className="flex min-h-screen items-center justify-center bg-app-surface-2">
     <SpinnerLoader fullscreen text="Loading experience..." />
   </div>
 );
@@ -98,6 +100,7 @@ const AnimatedRoutes = () => {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={page(LandingPage)} />
         <Route path="/dashboard" element={protectedPage(Dashboard)} />
+        <Route path="/profile" element={protectedPage(ProfilePage)} />
         <Route path="/interview-prep/:sessionId" element={protectedPage(InterviewPrep)} />
         <Route path="/career-assistant" element={protectedPage(CareerAssistantHub)} />
         <Route path="/career-assistant/interview" element={protectedPage(InterviewCoachPage)} />
@@ -144,28 +147,43 @@ const AppContent = () => {
   );
 };
 
+// Toasts must follow the chosen theme, which means reading the context — so
+// this is its own component rather than inline toastOptions on <App>.
+const ThemedToaster = () => {
+  const { isDark } = useTheme();
+  return (
+    <Toaster
+      position="top-right"
+      toastOptions={{
+        duration: 3500,
+        style: {
+          fontSize: "13px",
+          borderRadius: "14px",
+          background: isDark ? "#151d28" : "rgba(255,255,255,0.96)",
+          color: isDark ? "#e6edf5" : "#0f172a",
+          boxShadow: isDark
+            ? "0 18px 50px -26px rgba(0,0,0,0.8)"
+            : "0 18px 50px -26px rgba(15,23,42,0.38)",
+          border: isDark
+            ? "1px solid rgba(255,255,255,0.10)"
+            : "1px solid rgba(148,163,184,0.25)",
+        },
+      }}
+    />
+  );
+};
+
 const App = () => {
   return (
-    <UserProvider>
+    <ThemeProvider>
+      <UserProvider>
       <AppContent />
-      <Toaster
-        position="top-right"
-        toastOptions={{
-          duration: 3500,
-          style: {
-            fontSize: "13px",
-            borderRadius: "14px",
-            background: "rgba(255,255,255,0.96)",
-            color: "#0f172a",
-            boxShadow: "0 18px 50px -26px rgba(15,23,42,0.38)",
-            border: "1px solid rgba(148,163,184,0.25)",
-          },
-        }}
-      />
-      <Suspense fallback={null}>
-        <SpeedInsights />
-      </Suspense>
-    </UserProvider>
+      <ThemedToaster />
+        <Suspense fallback={null}>
+          <SpeedInsights />
+        </Suspense>
+      </UserProvider>
+    </ThemeProvider>
   );
 };
 

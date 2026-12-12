@@ -306,10 +306,55 @@ const deleteUploadedImage = async (req, res) => {
   }
 };
 
+// ==============================
+// UPDATE PROFILE (name)
+// ==============================
+// Scoped to the authenticated user: the id always comes from the JWT, never
+// from the body, so one account can never rename another.
+const updateUserProfile = async (req, res) => {
+  try {
+    const userId = req.user?._id || req.userId;
+    if (!userId) return res.status(401).json({ message: "Not authorized." });
+
+    if (!("name" in (req.body || {}))) {
+      return res.status(400).json({ message: "Nothing to update." });
+    }
+
+    const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
+    if (name.length < 2 || name.length > 60) {
+      return res
+        .status(400)
+        .json({ message: "Name must be between 2 and 60 characters." });
+    }
+    // Collapse runs of whitespace so "  Ada   Lovelace " stores as "Ada Lovelace".
+    if (/\s{2,}/.test(name)) {
+      return res
+        .status(400)
+        .json({ message: "Name must not contain repeated spaces." });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      userId,
+      { $set: { name } },
+      { new: true, runValidators: true }
+    ).select("-password");
+
+    if (!user) return res.status(404).json({ message: "User not found." });
+    return res.status(200).json({ success: true, user });
+  } catch (error) {
+    console.error("Update user profile failed:", error);
+    return res.status(500).json({
+      message: "Server Error, Try later.",
+      error: error.message,
+    });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
   getUserProfile,
   googleAuth,
   deleteUploadedImage,
+  updateUserProfile,
 };

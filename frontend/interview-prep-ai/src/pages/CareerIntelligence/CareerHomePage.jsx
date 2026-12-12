@@ -110,10 +110,10 @@ const CareerHomePage = () => {
             <Pill tone="teal">
               <LuSparkles className="text-[11px]" /> Guided flow
             </Pill>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-app-heading sm:text-3xl">
               Resume in, interview-ready plan out
             </h1>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
+            <p className="mt-2 text-sm leading-6 text-app-muted-strong">
               Five connected steps. Upload your resume once, then decode the job description you are targeting and let
               the suite compute your real gaps, research the company and build a preparation plan around the time you
               actually have.
@@ -129,14 +129,14 @@ const CareerHomePage = () => {
               <button
                 type="button"
                 onClick={() => navigate("/career-intelligence/start/skills")}
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:border-[#08A48D]/40 hover:text-[#068270]"
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-app-line bg-app-surface px-5 text-sm font-medium text-app-body transition-colors hover:border-[#08A48D]/40 hover:text-app-accent"
               >
                 Continue a saved flow
               </button>
             </div>
           </div>
-          <div className="rounded-lg border border-slate-100 bg-slate-50/70 px-4 py-3 text-xs leading-5 text-slate-600">
-            <div className="font-semibold text-slate-800">Accuracy first</div>
+          <div className="rounded-lg border border-app-line-soft bg-app-surface-2 px-4 py-3 text-xs leading-5 text-app-muted-strong">
+            <div className="font-semibold text-app-body-strong">Accuracy first</div>
             <p className="mt-1 max-w-xs">
               Skills, gaps, tenure and ATS checks are computed deterministically and unit-tested. AI writes the
               explanations — never the scores.
@@ -153,17 +153,17 @@ const CareerHomePage = () => {
               key={step.id}
               type="button"
               onClick={() => navigate(step.path)}
-              className="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-4 text-left shadow-sm transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/[0.03]"
+              className="group flex h-full flex-col rounded-lg border border-app-line bg-app-surface p-4 text-left shadow-sm transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/[0.03]"
             >
               <div className="flex items-center justify-between">
                 <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
                   <Icon className="text-sm" />
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Step {step.id}</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-app-subtle">Step {step.id}</span>
               </div>
-              <h3 className="mt-2.5 text-sm font-semibold text-slate-900">{step.title}</h3>
-              <p className="mt-1 flex-1 text-[11px] leading-4 text-slate-500">{step.detail}</p>
-              <div className="mt-2 flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-[#068270]">
+              <h3 className="mt-2.5 text-sm font-semibold text-app-heading">{step.title}</h3>
+              <p className="mt-1 flex-1 text-[11px] leading-4 text-app-muted">{step.detail}</p>
+              <div className="mt-2 flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-app-accent">
                 {step.outcome} <LuArrowRight className="opacity-0 transition-opacity group-hover:opacity-100" />
               </div>
             </button>
@@ -173,8 +173,8 @@ const CareerHomePage = () => {
 
       <div>
         <div className="flex items-baseline justify-between">
-          <h2 className="text-sm font-semibold text-slate-900">Deep-dive modules</h2>
-          <span className="text-[11px] text-slate-500">Already have saved work here? It is still available.</span>
+          <h2 className="text-sm font-semibold text-app-heading">Deep-dive modules</h2>
+          <span className="text-[11px] text-app-muted">Already have saved work here? It is still available.</span>
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {deepDives.map((item) => {
@@ -184,14 +184,14 @@ const CareerHomePage = () => {
                 key={item.path}
                 type="button"
                 onClick={() => navigate(item.path)}
-                className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-3.5 text-left transition-colors hover:border-[#08A48D]/40"
+                className="flex items-start gap-3 rounded-lg border border-app-line bg-app-surface p-3.5 text-left transition-colors hover:border-[#08A48D]/40"
               >
-                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
+                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-app-surface-3 text-app-muted-strong">
                   <Icon className="text-xs" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-slate-800">{item.title}</div>
-                  <div className="mt-0.5 text-[11px] leading-4 text-slate-500">{item.detail}</div>
+                  <div className="text-xs font-semibold text-app-body-strong">{item.title}</div>
+                  <div className="mt-0.5 text-[11px] leading-4 text-app-muted">{item.detail}</div>
                 </div>
               </button>
             );

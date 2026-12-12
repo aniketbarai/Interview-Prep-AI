@@ -10,13 +10,13 @@ const CareerAssistantPageLayout = ({ title, subtitle, children, rightSlot }) => 
   return (
     <div className="flex min-h-dvh flex-col bg-transparent">
       <div className="container mx-auto max-w-7xl flex-1 px-4 py-4 md:px-6 md:py-6 lg:px-8">
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm">
+        <div className="bg-app-surface border border-app-line rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <button
                 type="button"
                 onClick={() => navigate("/career-assistant")}
-                className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-slate-900 transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-bold text-app-body hover:text-app-heading transition-colors"
               >
                 <LuArrowLeft className="text-base" />
                 <span>Back to Career Assistant</span>
@@ -24,12 +24,12 @@ const CareerAssistantPageLayout = ({ title, subtitle, children, rightSlot }) => 
 
               <div className="mt-3 space-y-2">
                 {title ? (
-                  <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 break-words">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-app-heading break-words">
                     {title}
                   </h1>
                 ) : null}
                 {subtitle ? (
-                  <p className="text-xs leading-5 text-slate-500 max-w-2xl font-medium break-words">
+                  <p className="text-xs leading-5 text-app-muted max-w-2xl font-medium break-words">
                     {subtitle}
                   </p>
                 ) : null}

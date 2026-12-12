@@ -179,7 +179,7 @@ const PreparationStepPage = () => {
         <SectionTitle hint="Priorities and durations come from your gaps × importance × time budget. The AI only polishes wording." />
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">Plan length</span>
+            <span className="block text-[11px] font-medium uppercase tracking-wider text-app-muted">Plan length</span>
             <div className="mt-1.5 flex gap-1.5">
               {[7, 14, 30].map((d) => (
                 <button
@@ -187,9 +187,9 @@ const PreparationStepPage = () => {
                   type="button"
                   onClick={() => setDays(d)}
                   className={`h-10 flex-1 rounded-md border text-xs font-medium transition-colors ${
-                    days === d
-                      ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-[#068270]"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+ days === d
+ ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-app-accent"
+                      : "border-app-line bg-app-surface text-app-muted-strong hover:border-app-line-strong"
                   }`}
                 >
                   {d} days
@@ -219,7 +219,7 @@ const PreparationStepPage = () => {
         </div>
 
         {stats && (
-          <div className="mt-5 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-4">
+          <div className="mt-5 grid gap-3 border-t border-app-line-soft pt-4 sm:grid-cols-4">
             <Stat label="Plan" value={`${prep.requestsDays} days`} sub={`${prep.hoursPerDay}h/day`} />
             <Stat label="Total effort" value={`${prep.totalHours}h`} sub={`~${stats.perDay}h/day`} />
             <Stat label="Tasks done" value={`${stats.done}/${stats.tasks}`} sub={`${prep.completionPercentage}% complete`} tone="teal" />
@@ -229,7 +229,7 @@ const PreparationStepPage = () => {
 
         {stats && (
           <div className="mt-4">
-            <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-wider text-slate-500">
+            <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-wider text-app-muted">
               <span>Progress</span>
               <span className="tabular-nums">{prep.completionPercentage}%</span>
             </div>
@@ -271,19 +271,19 @@ const PreparationStepPage = () => {
             {(prep.phases || []).map((p) => (
               <Panel key={p.key} className="p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#068270]">{p.label}</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-app-accent">{p.label}</span>
                   <Pill tone="teal">
                     {p.days.length} day{p.days.length === 1 ? "" : "s"}
                   </Pill>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-4 text-slate-500">{p.detail}</p>
+                <p className="mt-1.5 text-[11px] leading-4 text-app-muted">{p.detail}</p>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {p.days.map((d) => (
                     <button
                       key={d}
                       type="button"
                       onClick={() => setOpenDay(d)}
-                      className="rounded border border-slate-200 px-1.5 py-0.5 text-[10px] tabular-nums text-slate-500 hover:border-[#08A48D]/40 hover:text-[#068270]"
+                      className="rounded border border-app-line px-1.5 py-0.5 text-[10px] tabular-nums text-app-muted hover:border-[#08A48D]/40 hover:text-app-accent"
                     >
                       D{d}
                     </button>
@@ -303,7 +303,7 @@ const PreparationStepPage = () => {
                 const isOpen = openDay === day.day;
                 const done = day.tasks.filter((t) => t.completed).length;
                 return (
-                  <div key={day.day} className={`rounded-lg border ${isOpen ? "border-[#08A48D]/30" : "border-slate-200"}`}>
+                  <div key={day.day} className={`rounded-lg border ${isOpen ? "border-[#08A48D]/30" : "border-app-line"}`}>
                     <button
                       type="button"
                       onClick={() => setOpenDay(isOpen ? null : day.day)}
@@ -311,34 +311,34 @@ const PreparationStepPage = () => {
                     >
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[11px] font-bold ${
-                          done === day.tasks.length && day.tasks.length
-                            ? "bg-[#08A48D] text-white"
-                            : "bg-[#08A48D]/10 text-[#068270]"
+ done === day.tasks.length && day.tasks.length
+ ? "bg-[#08A48D] text-white"
+                            : "bg-[#08A48D]/10 text-app-accent"
                         }`}
                       >
                         {done === day.tasks.length && day.tasks.length ? <LuCheck /> : `D${day.day}`}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-xs font-semibold text-slate-800">
+                        <span className="block truncate text-xs font-semibold text-app-body-strong">
                           {day.phaseLabel || day.focus}
                         </span>
-                        <span className="block truncate text-[11px] text-slate-500">
+                        <span className="block truncate text-[11px] text-app-muted">
                           {day.date} · {day.tasks.length} task{day.tasks.length === 1 ? "" : "s"} ·{" "}
                           {Math.round(day.totalMinutes / 6) / 10}h
                         </span>
                       </span>
-                      <span className="shrink-0 text-[11px] tabular-nums text-slate-400">
+                      <span className="shrink-0 text-[11px] tabular-nums text-app-subtle">
                         {done}/{day.tasks.length}
                       </span>
                     </button>
                     {isOpen && (
-                      <div className="border-t border-slate-100 px-3 py-2.5">
+                      <div className="border-t border-app-line-soft px-3 py-2.5">
                         <div className="space-y-2">
                           {day.tasks.map((task, ti) => (
                             <div
                               key={task._id || `${day.day}-${ti}`}
                               className={`rounded-md border px-3 py-2 transition-colors ${
-                                task.completed ? "border-emerald-200 bg-emerald-50/40" : "border-slate-100"
+ task.completed ? "border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/45" : "border-app-line-soft"
                               }`}
                             >
                               <div className="flex items-start gap-2.5">
@@ -346,9 +346,9 @@ const PreparationStepPage = () => {
                                   type="button"
                                   onClick={() => toggleTask(task)}
                                   className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
-                                    task.completed
-                                      ? "border-[#08A48D] bg-[#08A48D] text-white"
-                                      : "border-slate-300 bg-white hover:border-[#08A48D]"
+ task.completed
+ ? "border-[#08A48D] bg-[#08A48D] text-white"
+                                      : "border-app-line-strong bg-app-surface hover:border-[#08A48D]"
                                   }`}
                                   aria-label={task.completed ? "Mark incomplete" : "Mark complete"}
                                 >
@@ -358,17 +358,17 @@ const PreparationStepPage = () => {
                                   <div className="flex flex-wrap items-center gap-1.5">
                                     <span
                                       className={`text-xs font-medium ${
-                                        task.completed ? "text-slate-500 line-through" : "text-slate-800"
+ task.completed ? "text-app-muted line-through" : "text-app-body-strong"
                                       }`}
                                     >
                                       {task.title}
                                     </span>
                                     <Pill tone={TYPE_TONE[task.type] || "slate"}>{task.type}</Pill>
-                                    <span className="inline-flex items-center gap-0.5 text-[10px] text-slate-400">
+                                    <span className="inline-flex items-center gap-0.5 text-[10px] text-app-subtle">
                                       <LuClock className="text-[9px]" /> {task.estimatedMinutes}m
                                     </span>
                                   </div>
-                                  <p className="mt-0.5 text-[11px] leading-4 text-slate-500">{task.description}</p>
+                                  <p className="mt-0.5 text-[11px] leading-4 text-app-muted">{task.description}</p>
                                 </div>
                               </div>
                             </div>
@@ -394,9 +394,9 @@ const PreparationStepPage = () => {
                       type="button"
                       onClick={() => setQTab(t.key)}
                       className={`rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
-                        qTab === t.key
-                          ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-[#068270]"
-                          : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+ qTab === t.key
+ ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-app-accent"
+                          : "border-app-line bg-app-surface text-app-muted-strong hover:border-app-line-strong"
                       }`}
                     >
                       {t.label}
@@ -409,23 +409,23 @@ const PreparationStepPage = () => {
             </SectionTitle>
             <ul className="mt-3 space-y-1.5">
               {(prep.questionBank?.[qTab] || []).map((q, i) => (
-                <li key={i} className="flex items-start gap-2 rounded-md border border-slate-100 px-3 py-2 text-xs leading-5 text-slate-700">
+                <li key={i} className="flex items-start gap-2 rounded-md border border-app-line-soft px-3 py-2 text-xs leading-5 text-app-body">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#08A48D]" /> {q}
                 </li>
               ))}
               {!(prep.questionBank?.[qTab] || []).length && (
-                <li className="text-xs text-slate-400">No questions in this category.</li>
+                <li className="text-xs text-app-subtle">No questions in this category.</li>
               )}
             </ul>
 
             {!!prep.questionBank?.answerFrameworks?.length && (
-              <div className="mt-4 border-t border-slate-100 pt-3">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">How to structure answers</div>
+              <div className="mt-4 border-t border-app-line-soft pt-3">
+                <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">How to structure answers</div>
                 <div className="mt-2 space-y-2">
                   {prep.questionBank.answerFrameworks.map((f, i) => (
-                    <div key={i} className="rounded-md border border-slate-100 bg-slate-50/60 px-3 py-2">
-                      <div className="text-[11px] font-medium text-slate-800">{f.question}</div>
-                      <p className="mt-0.5 text-[11px] leading-4 text-slate-600">{f.framework}</p>
+                    <div key={i} className="rounded-md border border-app-line-soft bg-app-surface-2 px-3 py-2">
+                      <div className="text-[11px] font-medium text-app-body-strong">{f.question}</div>
+                      <p className="mt-0.5 text-[11px] leading-4 text-app-muted-strong">{f.framework}</p>
                     </div>
                   ))}
                 </div>
@@ -438,7 +438,7 @@ const PreparationStepPage = () => {
             <SectionTitle hint="Work top to bottom in the final week">Final-week checklist</SectionTitle>
             <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
               {(prep.checklist || []).map((c, i) => (
-                <li key={`check-${i}`} className="flex items-start gap-2 rounded-md border border-slate-100 px-3 py-2 text-[11px] leading-4 text-slate-600">
+                <li key={`check-${i}`} className="flex items-start gap-2 rounded-md border border-app-line-soft px-3 py-2 text-[11px] leading-4 text-app-muted-strong">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#08A48D]" /> {c}
                 </li>
               ))}
@@ -446,7 +446,7 @@ const PreparationStepPage = () => {
           </Panel>
 
           <Panel className="flex flex-wrap items-center gap-3 p-5">
-            <p className="flex-1 text-xs leading-5 text-slate-500">
+            <p className="flex-1 text-xs leading-5 text-app-muted">
               Steps 1–5 complete. Every artifact is saved — revisit any step, correct a rating, and regenerate the plan
               without losing your progress.
             </p>

@@ -105,23 +105,23 @@ const Dashboard = () => {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="mb-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
+          className="mb-6 overflow-hidden rounded-lg border border-app-line bg-app-surface shadow-sm"
         >
           {/* thin brand accent line */}
           <div className="h-1 w-full bg-gradient-to-r from-[#08A48D] via-[#0dc4a8] to-teal-300" />
 
           <div className="flex flex-col gap-6 px-5 py-6 sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <div className="max-w-2xl">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-app-line bg-app-surface-2 px-2.5 py-1 text-xs font-medium text-app-muted-strong">
                 <LuLayoutGrid className="text-[#08A48D]" />
                 <span>Interview session dashboard</span>
               </div>
 
-              <h1 className="text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="text-2xl font-semibold leading-tight tracking-tight text-app-heading sm:text-3xl">
                 Build, revisit, and refine every interview prep session.
               </h1>
 
-              <p className="mt-2.5 text-sm leading-6 text-slate-600">
+              <p className="mt-2.5 text-sm leading-6 text-app-muted-strong">
                 Keep your sessions organized in one premium workspace. Open a card
                 to continue practicing, pin the questions that matter, or launch a
                 fresh prep flow in seconds.
@@ -129,16 +129,16 @@ const Dashboard = () => {
             </div>
 
             {/* Performance Stats Cards Group */}
-            <div className="grid grid-cols-3 divide-x divide-slate-200 overflow-hidden rounded-md border border-slate-200 bg-slate-50/60 lg:min-w-[440px]">
+            <div className="grid grid-cols-3 divide-x divide-app-line overflow-hidden rounded-md border border-app-line bg-app-surface-2 lg:min-w-[440px]">
               {stats.map((stat) => (
                 <div key={stat.label} className="relative px-4 py-4">
                   <span
                     className={`absolute left-0 top-0 h-0.5 w-full ${stat.bar}`}
                   />
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-app-muted">
                     {stat.label}
                   </p>
-                  <p className="mt-1.5 text-2xl font-semibold tabular-nums text-slate-900">
+                  <p className="mt-1.5 text-2xl font-semibold tabular-nums text-app-heading">
                     {stat.value}
                   </p>
                 </div>
@@ -151,21 +151,21 @@ const Dashboard = () => {
         {!isLoading && sessions.length > 0 && (
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-baseline gap-2">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-app-heading">
                 Your sessions
               </h2>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600">
+              <span className="rounded bg-app-surface-3 px-1.5 py-0.5 text-xs font-medium text-app-muted-strong">
                 {filteredSessions.length}
               </span>
             </div>
 
             <div className="relative sm:w-72">
-              <LuSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <LuSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-app-subtle" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by role, topic or experience"
-                className="h-9 w-full rounded-md border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
+                className="h-9 w-full rounded-md border border-app-line bg-app-surface pl-9 pr-3 text-sm text-app-heading outline-none transition placeholder:text-app-subtle focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
               />
             </div>
           </div>
@@ -183,17 +183,17 @@ const Dashboard = () => {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="mx-auto max-w-2xl rounded-lg border border-slate-200 bg-white px-6 py-10 text-center shadow-sm sm:px-10"
+            className="mx-auto max-w-2xl rounded-lg border border-app-line bg-app-surface px-6 py-10 text-center shadow-sm sm:px-10"
           >
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
               <LuPlus className="text-2xl" />
             </div>
 
-            <h2 className="mt-4 text-xl font-semibold text-slate-900">
+            <h2 className="mt-4 text-xl font-semibold text-app-heading">
               No sessions yet
             </h2>
 
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-app-muted-strong">
               Create your first interview session to generate role-specific
               questions, save your progress, and start practicing in a polished
               workflow.
@@ -211,7 +211,7 @@ const Dashboard = () => {
         )}
 
         {!isLoading && sessions.length > 0 && filteredSessions.length === 0 && (
-          <p className="py-12 text-center text-sm text-slate-500">
+          <p className="py-12 text-center text-sm text-app-muted">
             No sessions match “{query}”.
           </p>
         )}
@@ -259,7 +259,7 @@ const Dashboard = () => {
         <button
           type="button"
           onClick={() => setOpenCreateModal(true)}
-          className="fixed bottom-5 right-5 z-20 inline-flex h-11 items-center gap-2 rounded-md bg-slate-900 px-4 text-sm font-medium text-white shadow-lg shadow-slate-900/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#08A48D] sm:right-8"
+          className="fixed bottom-5 right-5 z-20 inline-flex h-11 items-center gap-2 rounded-md bg-app-inverse px-4 text-sm font-medium text-app-fg shadow-lg shadow-slate-900/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#08A48D] sm:right-8"
         >
           <LuPlus className="text-lg" />
           <span className="hidden sm:inline">Add new</span>

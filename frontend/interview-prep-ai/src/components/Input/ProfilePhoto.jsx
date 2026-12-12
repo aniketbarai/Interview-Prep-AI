@@ -60,14 +60,14 @@ const ProfilePhoto = ({
             type="button"
             onClick={onChooseFile}
             className="
-              absolute -bottom-1 -right-1
-              w-8 h-8
-              flex items-center justify-center
-              bg-gradient-to-r from-[#08A48D] to-[#068270]
-              text-white rounded-full
-              shadow-md
-              hover:scale-105 transition
-            "
+ absolute -bottom-1 -right-1
+ w-8 h-8
+ flex items-center justify-center
+ bg-gradient-to-r from-[#08A48D] to-[#068270]
+ text-white rounded-full
+ shadow-md
+ hover:scale-105 transition
+ "
           >
             <LuUpload />
           </button>
@@ -83,21 +83,21 @@ const ProfilePhoto = ({
             height={96}
             loading="lazy"
             decoding="async"
-            className="w-full h-full rounded-full object-cover border border-gray-200"
+            className="w-full h-full rounded-full object-cover border border-app-line"
           />
 
           <button
             type="button"
             onClick={handleRemoveImage}
             className="
-              absolute -bottom-1 -right-1
-              w-8 h-8
-              flex items-center justify-center
-              bg-red-500 text-white
-              rounded-full
-              shadow-md
-              hover:scale-105 transition
-            "
+ absolute -bottom-1 -right-1
+ w-8 h-8
+ flex items-center justify-center
+ bg-red-500 text-white
+ rounded-full
+ shadow-md
+ hover:scale-105 transition
+ "
           >
             <LuTrash />
           </button>

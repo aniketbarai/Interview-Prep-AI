@@ -43,10 +43,10 @@ const SpinnerLoader = ({
     <div
       className={`
 
-        ${
-          fullscreen
+ ${
+ fullscreen
 
-            ? `
+ ? `
               fixed inset-0 z-50
               flex items-center justify-center
               bg-black/30 backdrop-blur-sm
@@ -79,11 +79,11 @@ const SpinnerLoader = ({
           style={spinnerSize}
 
           className="
-            animate-spin
-            text-teal-200
-            fill-[#08A48D]
-            drop-shadow-sm
-          "
+ animate-spin
+ text-teal-200
+ fill-[#08A48D]
+ drop-shadow-sm
+ "
 
           viewBox="0 0 100 101"
 
@@ -134,7 +134,7 @@ const SpinnerLoader = ({
             OPTIONAL LOADING TEXT
         ============================================= */}
         {text && (
-          <p className="text-sm font-medium text-gray-600 animate-pulse">
+          <p className="text-sm font-medium text-app-muted-strong animate-pulse">
 
             {text}
 
