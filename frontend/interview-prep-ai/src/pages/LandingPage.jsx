@@ -21,10 +21,16 @@ import {
   LuTrendingUp,
   LuMic,
   LuQuote,
+  LuPin,
+  LuBookmark,
+  LuSmartphone,
+  LuLayers,
+  LuSearch,
 } from "react-icons/lu";
 
 import HERO_IMG from "../assets/HERO_IMG.webp";
 import HR_ROUND_DEMO from "../assets/HR_ROUND_DEMO.png";
+import MOBILE_QA_DEMO from "../assets/MOBILE_QA_DEMO.png";
 import { APP_FEATURES } from "../utils/data";
 import Login from "./Auth/Login";
 import SignUp from "./Auth/SignUp";
@@ -198,6 +204,268 @@ const TypewriterAnswer = ({ text, active }) => {
   );
 };
 
+// ---------------------------------------------------------------------------
+// Mobile showcase — the same workspace on a phone, framed like an actual
+// device. Sits before the feature grid so the product is seen before it is
+// described.
+// ---------------------------------------------------------------------------
+
+const PHONE_POINTS = [
+  {
+    icon: LuSearch,
+    title: "Ask, then read the long answer",
+    body: "Every question opens into a full explanation, so you learn the reasoning instead of memorising a line.",
+  },
+  {
+    icon: LuPin,
+    title: "Pin what you keep forgetting",
+    body: "Flag an answer once and it comes back in revision — no digging through notes the night before.",
+  },
+  {
+    icon: LuLayers,
+    title: "One indexed space per role",
+    body: "Questions stack per role with counts, so a 40-question set stays navigable on a 6-inch screen.",
+  },
+];
+
+// Deterministic star field — no Math.random so SSR and client agree.
+const PHONE_STARS = [
+  { cx: 18, cy: 22, r: 1.1, o: 0.85, d: 3.2, delay: 0 },
+  { cx: 62, cy: 14, r: 0.9, o: 0.6, d: 4.1, delay: 0.6 },
+  { cx: 88, cy: 30, r: 1.3, o: 0.9, d: 3.6, delay: 1.1 },
+  { cx: 34, cy: 48, r: 0.8, o: 0.5, d: 5.0, delay: 0.3 },
+  { cx: 76, cy: 62, r: 1.0, o: 0.7, d: 4.4, delay: 1.6 },
+  { cx: 12, cy: 74, r: 0.9, o: 0.55, d: 3.9, delay: 0.9 },
+  { cx: 54, cy: 88, r: 1.2, o: 0.75, d: 4.8, delay: 0.2 },
+  { cx: 92, cy: 84, r: 0.7, o: 0.45, d: 3.4, delay: 1.4 },
+];
+
+const PhoneFrame = ({ children, className = "" }) => (
+  <div
+    className={`relative rounded-[2.75rem] border border-slate-700/60 bg-[#0b1016] p-[3px] shadow-[0_50px_120px_-40px_rgba(2,6,23,0.95),0_0_0_1px_rgba(255,255,255,0.06)_inset] ${className}`}
+  >
+    {/* side buttons */}
+    <span aria-hidden="true" className="absolute -left-[2px] top-[22%] h-10 w-[2px] rounded-l bg-slate-600/70" />
+    <span aria-hidden="true" className="absolute -left-[2px] top-[34%] h-14 w-[2px] rounded-l bg-slate-600/70" />
+    <span aria-hidden="true" className="absolute -right-[2px] top-[28%] h-16 w-[2px] rounded-r bg-slate-600/70" />
+
+    <div className="relative overflow-hidden rounded-[2.6rem] bg-[#05070a] ring-1 ring-black/60">
+      {/* status bar */}
+      <div className="relative z-20 flex items-center justify-between px-5 pb-1 pt-[10px] text-[9px] font-semibold tracking-tight text-white/90">
+        <span>9:41</span>
+        <div className="flex items-center gap-[3px] opacity-90">
+          <span className="flex items-end gap-[1.5px]">
+            <span className="h-[3px] w-[2px] rounded-sm bg-white/80" />
+            <span className="h-[5px] w-[2px] rounded-sm bg-white/80" />
+            <span className="h-[7px] w-[2px] rounded-sm bg-white/80" />
+            <span className="h-[9px] w-[2px] rounded-sm bg-white/40" />
+          </span>
+          <span className="ml-1 inline-flex h-[8px] w-[13px] items-center rounded-[2px] border border-white/70 px-[1.5px]">
+            <span className="h-[4px] w-[7px] rounded-[1px] bg-white/85" />
+          </span>
+        </div>
+      </div>
+
+      {/* dynamic island */}
+      <div className="pointer-events-none absolute left-1/2 top-[7px] z-30 h-[17px] w-[62px] -translate-x-1/2 rounded-full bg-black">
+        <span className="absolute right-[6px] top-1/2 h-[4px] w-[4px] -translate-y-1/2 rounded-full bg-[#101a24]" />
+      </div>
+
+      {children}
+
+      {/* home indicator */}
+      <div className="relative z-20 flex justify-center pb-1.5 pt-1">
+        <span className="h-[3px] w-[84px] rounded-full bg-white/30" />
+      </div>
+    </div>
+  </div>
+);
+
+const MobileShowcase = ({ onStart }) => {
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const drift = useSpring(scrollYProgress, { stiffness: 110, damping: 30, restDelta: 0.001 });
+  const phoneY = useTransform(drift, [0, 1], [40, -40]);
+  const phoneRotate = useTransform(drift, [0, 0.5, 1], [-3.5, 0, 3.5]);
+  const copyY = useTransform(drift, [0, 1], [-20, 26]);
+
+  return (
+    <section ref={sectionRef} className="relative overflow-hidden py-12 sm:py-16">
+      {/* full-bleed backdrop — spans the viewport, not just the container */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#f6f9f9_0%,#eef5f4_45%,#ffffff_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.5]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 18% 28%, rgba(8,164,141,0.10) 0%, transparent 42%), radial-gradient(circle at 82% 66%, rgba(8,164,141,0.08) 0%, transparent 46%)",
+        }}
+      />
+
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          {/* LEFT — copy */}
+          <motion.div style={{ y: copyY }} className="order-2 lg:order-1">
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.085 } } }}
+            >
+              <motion.div
+                variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#08A48D]/25 bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#068270] shadow-xs"
+              >
+                <LuSmartphone className="text-xs" />
+                Works on the phone
+              </motion.div>
+
+              <motion.h2
+                variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
+                className="mt-4 text-2xl font-semibold leading-[1.15] tracking-tight text-slate-950 text-balance sm:text-[2.1rem]"
+              >
+                Your whole prep library,{" "}
+                <span className="bg-[linear-gradient(135deg,#08A48D_0%,#0bc2a7_55%,#057a69_100%)] bg-clip-text text-transparent">
+                  readable on a bus.
+                </span>
+              </motion.h2>
+
+              <motion.p
+                variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+                className="mt-3 max-w-lg text-sm leading-6 text-slate-600 sm:text-[15px]"
+              >
+                Deep answers are long by design — that is where the learning is.
+                So the reading experience is built for a thumb: indexed questions,
+                collapsible answers, and pinned concepts that follow you between
+                devices.
+              </motion.p>
+
+              <ul className="mt-6 space-y-4">
+                {PHONE_POINTS.map((point) => (
+                  <motion.li
+                    key={point.title}
+                    variants={{ hidden: { opacity: 0, x: -14 }, show: { opacity: 1, x: 0 } }}
+                    className="group flex gap-3"
+                  >
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#08A48D]/20 bg-white text-[#068270] shadow-xs transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md">
+                      <point.icon className="text-sm" />
+                    </span>
+                    <div>
+                      <p className="text-[13.5px] font-semibold text-slate-900">{point.title}</p>
+                      <p className="mt-0.5 text-[12.5px] leading-5 text-slate-600">{point.body}</p>
+                    </div>
+                  </motion.li>
+                ))}
+              </ul>
+
+              <motion.div
+                variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+                className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center"
+              >
+                <button
+                  type="button"
+                  onClick={onStart}
+                  className="group inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#08A48D] px-5 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgba(8,164,141,0.8)] transition-all hover:bg-[#0dc4a8]"
+                >
+                  Open my workspace
+                  <LuArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+                </button>
+                <span className="text-[11px] text-slate-500">
+                  Mobile, tablet and desktop — same data
+                </span>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
+          {/* RIGHT — the device */}
+          <motion.div
+            style={{ y: phoneY, rotate: phoneRotate }}
+            className="order-1 flex justify-center lg:order-2"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 40, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ type: "spring", stiffness: 140, damping: 20, mass: 0.9 }}
+              className="relative"
+            >
+              {/* halo behind the device */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] blur-3xl"
+                style={{ backgroundColor: "rgba(8,164,141,0.16)" }}
+              />
+
+              {/* faint star field for depth, inside the backdrop not the screen */}
+              <svg
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-10 -z-10 h-[130%] w-[130%]"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+              >
+                {PHONE_STARS.map((star, i) => (
+                  <motion.circle
+                    key={i}
+                    cx={star.cx}
+                    cy={star.cy}
+                    r={star.r * 0.28}
+                    fill="#0f766e"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: star.o }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + i * 0.07, duration: 0.8 }}
+                  >
+                    <animate
+                      attributeName="opacity"
+                      values={`${star.o * 0.3};${star.o};${star.o * 0.3}`}
+                      dur={`${star.d}s`}
+                      begin={`${star.delay}s`}
+                      repeatCount="indefinite"
+                    />
+                  </motion.circle>
+                ))}
+              </svg>
+
+              <PhoneFrame className="w-[262px] sm:w-[286px]">
+                <img
+                  src={MOBILE_QA_DEMO}
+                  alt="Interview Q and A on a phone: a Forward Deployed Engineer role with experience, degree and update badges above an indexed list of questions with expanded answers"
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-full"
+                />
+              </PhoneFrame>
+
+              {/* floating stat — breaks the frame for depth */}
+              <motion.div
+                initial={{ opacity: 0, x: 16, scale: 0.9 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 220, damping: 20, delay: 0.5 }}
+                className="absolute -right-4 top-[16%] hidden items-center gap-2 rounded-xl border border-slate-200 bg-white/95 px-2.5 py-2 shadow-lg backdrop-blur sm:flex"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#068270] ring-1 ring-[#08A48D]/25">
+                  <LuBookmark className="text-[11px]" />
+                </span>
+                <div className="leading-tight">
+                  <div className="text-[11px] font-semibold text-slate-900">Pinned</div>
+                  <div className="text-[9px] text-slate-500">syncs across devices</div>
+                </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const HrRoundProof = ({ onStart }) => {
   const sectionRef = useRef(null);
   const [typed, setTyped] = useState(false);
@@ -234,37 +502,38 @@ const HrRoundProof = ({ onStart }) => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-10 sm:py-14">
-      <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-[#080d13] px-5 py-8 sm:px-8 sm:py-12 lg:px-10">
-        {/* Ambient depth layers */}
-        <motion.div
-          aria-hidden="true"
-          style={{ scale: glowScale }}
-          className="pointer-events-none absolute -left-32 top-0 h-[26rem] w-[26rem] rounded-full blur-[120px]"
-        >
-          <div className="h-full w-full rounded-full" style={{ backgroundColor: "rgba(8,164,141,0.22)" }} />
-        </motion.div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-28 bottom-0 h-80 w-80 rounded-full blur-[110px]"
-          style={{ backgroundColor: "rgba(244,63,94,0.14)" }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.055]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-            maskImage: "radial-gradient(ellipse at 50% 0%, #000 45%, transparent 78%)",
-            WebkitMaskImage: "radial-gradient(ellipse at 50% 0%, #000 45%, transparent 78%)",
-          }}
-        />
+    <section ref={sectionRef} className="relative overflow-hidden bg-[#080d13] py-14 sm:py-20">
+      {/* Decorative layers sit on the band itself so they span the viewport,
+          not a floating rectangle inside the content container. */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scale: glowScale }}
+        className="pointer-events-none absolute -left-40 top-0 h-[30rem] w-[30rem] rounded-full blur-[130px]"
+      >
+        <div className="h-full w-full rounded-full" style={{ backgroundColor: "rgba(8,164,141,0.26)" }} />
+      </motion.div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full blur-[120px]"
+        style={{ backgroundColor: "rgba(244,63,94,0.16)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.05]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage: "radial-gradient(ellipse at 50% 0%, #000 45%, transparent 80%)",
+          WebkitMaskImage: "radial-gradient(ellipse at 50% 0%, #000 45%, transparent 80%)",
+        }}
+      />
 
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Hard 50/50 from lg up; single column (visual first) below that. */}
         <div className="relative grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
           {/* LEFT — the product, proving it */}
-          <motion.div style={{ y: visualY }} className="relative order-1">
+          <motion.div style={{ y: visualY }} className="relative order-1 xl:pr-6">
             <motion.div
               initial={{ opacity: 0, y: 36, rotateX: 10, scale: 0.96 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
@@ -338,6 +607,29 @@ const HrRoundProof = ({ onStart }) => {
                   </div>
                 </div>
               </div>
+
+              {/* Companion phone on wide screens: the same session in your hand.
+                  Hidden below xl so it never collides with the copy column. */}
+              <motion.div
+                initial={{ opacity: 0, y: 28, rotate: 8, scale: 0.9 }}
+                whileInView={{ opacity: 1, y: 0, rotate: 5, scale: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ type: "spring", stiffness: 140, damping: 20, delay: 0.25 }}
+                className="pointer-events-none absolute -bottom-10 -right-6 hidden w-[118px] xl:block"
+              >
+                <div className="rounded-[1.6rem] border border-white/15 bg-[#0b1016] p-[2px] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)]">
+                  <div className="relative overflow-hidden rounded-[1.45rem] bg-[#05070a]">
+                    <div className="absolute left-1/2 top-[3px] z-10 h-[5px] w-[24px] -translate-x-1/2 rounded-full bg-black" />
+                    <img
+                      src={MOBILE_QA_DEMO}
+                      alt="The same question set on a phone"
+                      loading="lazy"
+                      decoding="async"
+                      className="block w-full"
+                    />
+                  </div>
+                </div>
+              </motion.div>
 
               {/* Floating score chip — breaks the frame for depth */}
               <motion.div
@@ -833,9 +1125,9 @@ const LandingPage = () => {
           </div>
         </header>
 
-        <main className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
-          {/* Hero */}
-          <section className="grid items-center gap-8 py-8 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-12">
+        <main className="relative z-10 w-full">
+          {/* Hero — stays inside the content container */}
+          <section className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-12">
             <motion.div
               {...fadeUp}
               transition={{ duration: 0.45, ease: "easeOut" }}
@@ -950,10 +1242,22 @@ const LandingPage = () => {
             </motion.div>
           </section>
 
+          {/* Mobile showcase — full-bleed, sits before the feature grid */}
+          <MobileShowcase
+            onStart={() => {
+              if (!user) {
+                setCurrentPage("signup");
+                setOpenAuthModal(true);
+                return;
+              }
+              navigate("/career-assistant");
+            }}
+          />
+
           {/* Award-Level Scroll Choreography Features Section */}
           <section
             ref={featuresSectionRef}
-            className="relative scroll-mt-16 py-10 sm:py-12"
+            className="relative mx-auto w-full max-w-7xl scroll-mt-16 px-4 py-10 sm:px-6 sm:py-12"
             id="features"
           >
             {/* Dual opposing scroll-parallax ambient auras */}
@@ -1060,14 +1364,30 @@ const LandingPage = () => {
             }}
           />
 
-          {/* Closing band */}
-          <section className="pb-10 pt-2 sm:pb-14">
-            <div className="relative overflow-hidden rounded-xl bg-slate-950 px-5 py-7 sm:px-8 sm:py-9">
-              <div
-                className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full blur-[100px]"
-                style={{ backgroundColor: "rgba(8, 164, 141, 0.32)" }}
-              />
+          {/* Closing band — full-bleed, mirrors the band above so the page
+              closes on the same edge-to-edge rhythm it built up. */}
+          <section className="relative overflow-hidden bg-slate-950 py-12 sm:py-16">
+            <div
+              className="pointer-events-none absolute -right-32 -top-32 h-[26rem] w-[26rem] rounded-full blur-[120px]"
+              style={{ backgroundColor: "rgba(8, 164, 141, 0.34)" }}
+            />
+            <div
+              className="pointer-events-none absolute -left-32 bottom-[-6rem] h-[22rem] w-[22rem] rounded-full blur-[120px]"
+              style={{ backgroundColor: "rgba(8, 164, 141, 0.14)" }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.05]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px)",
+                backgroundSize: "56px 56px",
+                maskImage: "radial-gradient(ellipse at 70% 0%, #000 40%, transparent 75%)",
+                WebkitMaskImage: "radial-gradient(ellipse at 70% 0%, #000 40%, transparent 75%)",
+              }}
+            />
 
+            <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="relative grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
                 <div>
                   <div className="mb-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 py-0.5 text-xs font-semibold text-slate-300">
