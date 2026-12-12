@@ -12,6 +12,7 @@ const sessionRoutes = require("./routes/sessionRoutes")
 const questionRoutes = require("./routes/questionRoutes");
 const careerAssistantRoutes = require("./routes/careerAssistantRoutes");
 const careerIntelligenceRoutes = require("./routes/careerIntelligenceRoutes");
+const careerFlowRoutes = require("./routes/careerFlowRoutes");
 const { protect } = require("./middlewares/authMiddleware");
 const { generateInterviewQuestions, generateConceptExplanation } = require("./controllers/aiController");
 
@@ -116,6 +117,8 @@ app.use("/api/sessions",sessionRoutes);
 app.use("/api/questions",questionRoutes);
 app.use("/api/career-assistant", careerAssistantRoutes);
 app.use("/api/career-intelligence", careerIntelligenceRoutes);
+// Guided 5-step flow (resume → JD → gap → company → preparation).
+app.use("/api/career-intelligence/flow", careerFlowRoutes);
 
 
 app.use("/api/ai/generate-questions",protect, generateInterviewQuestions);

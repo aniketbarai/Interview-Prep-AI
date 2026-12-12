@@ -22,12 +22,21 @@ const HRInterviewerPage = lazy(() => import("./pages/CareerAssistant/pages/HRInt
 
 // Career Intelligence Suite
 const CareerIntelligenceLayout = lazy(() => import("./pages/CareerIntelligence/CareerIntelligenceLayout"));
-const CareerOverviewPage = lazy(() => import("./pages/CareerIntelligence/OverviewPage"));
+const CareerHomePage = lazy(() => import("./pages/CareerIntelligence/CareerHomePage"));
 const JDDecoderPage = lazy(() => import("./pages/CareerIntelligence/JDDecoderPage"));
 const SkillGapRadarPage = lazy(() => import("./pages/CareerIntelligence/SkillGapRadarPage"));
 const CompanyIntelligencePage = lazy(() => import("./pages/CareerIntelligence/CompanyIntelligencePage"));
 const RoadmapPage = lazy(() => import("./pages/CareerIntelligence/RoadmapPage"));
 const SavedReportsPage = lazy(() => import("./pages/CareerIntelligence/SavedReportsPage"));
+
+// Guided 5-step Career Intelligence flow (resume → JD → gap → company → prep)
+const CareerFlowLayout = lazy(() => import("./pages/CareerIntelligence/flow/CareerFlowLayout"));
+const FlowEntryPage = lazy(() => import("./pages/CareerIntelligence/flow/FlowEntryPage"));
+const SkillAnalyzerPage = lazy(() => import("./pages/CareerIntelligence/flow/SkillAnalyzerPage"));
+const JDStepPage = lazy(() => import("./pages/CareerIntelligence/flow/JDStepPage"));
+const SkillGapStepPage = lazy(() => import("./pages/CareerIntelligence/flow/SkillGapStepPage"));
+const CompanyStepPage = lazy(() => import("./pages/CareerIntelligence/flow/CompanyStepPage"));
+const PreparationStepPage = lazy(() => import("./pages/CareerIntelligence/flow/PreparationStepPage"));
 
 const pageVariants = {
   initial: { opacity: 0, y: 14, filter: "blur(6px)" },
@@ -98,12 +107,21 @@ const AnimatedRoutes = () => {
         <Route path="/career-assistant/hr" element={protectedPage(HRInterviewerPage)} />
         {/* Career Intelligence Suite — shared layout with its own sub-navigation */}
         <Route path="/career-intelligence" element={protectedPage(CareerIntelligenceLayout)}>
-          <Route index element={page(CareerOverviewPage)} />
+          <Route index element={page(CareerHomePage)} />
           <Route path="jd-decoder" element={page(JDDecoderPage)} />
           <Route path="skill-gap" element={page(SkillGapRadarPage)} />
           <Route path="company" element={page(CompanyIntelligencePage)} />
           <Route path="roadmap" element={page(RoadmapPage)} />
           <Route path="reports" element={page(SavedReportsPage)} />
+        </Route>
+        {/* Guided flow — resume → JD → gap → company → preparation */}
+        <Route path="/career-intelligence/start" element={protectedPage(CareerFlowLayout)}>
+          <Route index element={page(FlowEntryPage)} />
+          <Route path="skills" element={page(SkillAnalyzerPage)} />
+          <Route path="jd" element={page(JDStepPage)} />
+          <Route path="gap" element={page(SkillGapStepPage)} />
+          <Route path="company-intel" element={page(CompanyStepPage)} />
+          <Route path="preparation" element={page(PreparationStepPage)} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

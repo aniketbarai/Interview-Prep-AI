@@ -39,9 +39,9 @@ const Footer = () => {
               <img src={logo} alt="IntervyoPrep" className="h-7 w-auto sm:h-8" />
             </Link>
             <p className="mt-3 text-sm leading-5 text-slate-600">
-              Generate role-specific questions, learn through expanded answers,
-              pin what matters, and keep every session organized in one clean
-              workspace.
+              Discover your strengths, bridge your skill gaps, explore
+              opportunities, and prepare for the future of work — all in one
+              intelligent workspace.
             </p>
           </div>
 

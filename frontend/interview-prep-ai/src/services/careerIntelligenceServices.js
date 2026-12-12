@@ -49,3 +49,54 @@ export const CAREER_INTELLIGENCE_API = {
   // Overview
   getOverview: () => axiosInstance.get("/api/career-intelligence/overview"),
 };
+
+// ---------------------------------------------------------------------------
+// Guided 5-step Career Intelligence flow
+//  1 resume → 2 JD → 3 skill gap → 4 company → 5 preparation
+// ---------------------------------------------------------------------------
+export const CAREER_FLOW_API = {
+  // Step 1 — resume → current skill analysis
+  analyzeResume: (payload) => axiosInstance.post("/api/career-intelligence/flow/resume", payload),
+  analyzeResumeFile: (formData) =>
+    axiosInstance.post("/api/career-intelligence/flow/resume", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    }),
+  listResumes: () => axiosInstance.get("/api/career-intelligence/flow/resumes"),
+  getResume: (id) => axiosInstance.get(`/api/career-intelligence/flow/resumes/${id}`),
+
+  // Flow lifecycle
+  listFlows: () => axiosInstance.get("/api/career-intelligence/flow"),
+  createFlow: (payload) => axiosInstance.post("/api/career-intelligence/flow", payload || {}),
+  getFlow: (id) => axiosInstance.get(`/api/career-intelligence/flow/${id}`),
+  deleteFlow: (id) => axiosInstance.delete(`/api/career-intelligence/flow/${id}`),
+  attachResume: (id, resumeProfileId) =>
+    axiosInstance.post(`/api/career-intelligence/flow/${id}/resume`, { resumeProfileId }),
+
+  // Step 2 — JD
+  decodeJd: (id, payload) => axiosInstance.post(`/api/career-intelligence/flow/${id}/jd`, payload),
+  uploadJdFile: (id, formData) =>
+    axiosInstance.post(`/api/career-intelligence/flow/${id}/jd/upload`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    }),
+  importJdUrl: (id, url) =>
+    axiosInstance.post(`/api/career-intelligence/flow/${id}/jd/import-url`, { url }),
+
+  // Step 3 — skill gap
+  analyzeGap: (id, payload) => axiosInstance.post(`/api/career-intelligence/flow/${id}/gap`, payload || {}),
+  updateSelfAssessment: (id, selfAssessments) =>
+    axiosInstance.patch(`/api/career-intelligence/flow/${id}/gap/self-assessment`, { selfAssessments }),
+
+  // Step 4 — company
+  researchCompany: (id, payload) =>
+    axiosInstance.post(`/api/career-intelligence/flow/${id}/company`, payload || {}),
+  companyKnowledgeOnly: (id, payload) =>
+    axiosInstance.post(`/api/career-intelligence/flow/${id}/company/knowledge-only`, payload || {}),
+
+  // Step 5 — preparation
+  generatePreparation: (id, payload) =>
+    axiosInstance.post(`/api/career-intelligence/flow/${id}/preparation`, payload || {}),
+  updatePrepTask: (id, taskId, payload) =>
+    axiosInstance.patch(`/api/career-intelligence/flow/${id}/preparation/tasks/${taskId}`, payload),
+  exportPreparationUrl: (id, format = "md") =>
+    `${axiosInstance.defaults.baseURL}/api/career-intelligence/flow/${id}/preparation/export?format=${format}`,
+};

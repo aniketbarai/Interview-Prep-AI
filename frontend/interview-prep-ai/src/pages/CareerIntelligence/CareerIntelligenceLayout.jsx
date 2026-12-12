@@ -9,6 +9,7 @@ import DashboardLayout from "../../components/layouts/DashboardLayout";
 
 const tabs = [
   { to: "/career-intelligence", label: "Overview", end: true },
+  { to: "/career-intelligence/start", label: "Guided flow" },
   { to: "/career-intelligence/jd-decoder", label: "JD Decoder" },
   { to: "/career-intelligence/skill-gap", label: "Skill Gap Radar" },
   { to: "/career-intelligence/company", label: "Company Intelligence" },
