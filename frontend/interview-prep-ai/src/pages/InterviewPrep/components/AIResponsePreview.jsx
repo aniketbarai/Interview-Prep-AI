@@ -18,8 +18,8 @@ const AIResponsePreview = ({ content }) => {
   // fallback UI when no content
   if (!content) {
     return (
-      <div className="p-4 border border-yellow-200 bg-yellow-50 rounded-xl">
-        <p className="text-yellow-700 text-sm">
+      <div className="p-4 border border-yellow-200 dark:border-yellow-800/70 bg-yellow-50 dark:bg-yellow-950/45 rounded-xl">
+        <p className="text-yellow-700 dark:text-yellow-300 text-sm">
           AI response is loading or not available.
         </p>
       </div>
@@ -44,7 +44,7 @@ const AIResponsePreview = ({ content }) => {
 
               if (isInline) {
                 return (
-                  <code className="px-1 py-0.5 bg-gray-100 rounded text-pink-600 text-sm break-words">
+                  <code className="px-1 py-0.5 bg-app-surface-3 rounded text-pink-600 dark:text-pink-400 text-sm break-words">
                     {children}
                   </code>
                 );
@@ -61,7 +61,7 @@ const AIResponsePreview = ({ content }) => {
             // PARAGRAPH (mobile safe)
             p({ children }) {
               return (
-                <p className="mb-3 leading-7 text-gray-700 break-words">
+                <p className="mb-3 leading-7 text-app-body break-words">
                   {children}
                 </p>
               );
@@ -72,7 +72,7 @@ const AIResponsePreview = ({ content }) => {
             },
 
             em({ children }) {
-              return <em className="italic text-gray-700">{children}</em>;
+              return <em className="italic text-app-body">{children}</em>;
             },
 
             ul({ children }) {
@@ -84,12 +84,12 @@ const AIResponsePreview = ({ content }) => {
             },
 
             li({ children }) {
-              return <li className="text-gray-700 leading-7">{children}</li>;
+              return <li className="text-app-body leading-7">{children}</li>;
             },
 
             blockquote({ children }) {
               return (
-                <blockquote className="border-l-4 border-blue-400 bg-blue-50 pl-4 py-2 my-4 rounded-r-lg text-gray-700">
+                <blockquote className="border-l-4 border-blue-400 bg-blue-50 dark:bg-blue-950/45 pl-4 py-2 my-4 rounded-r-lg text-app-body">
                   {children}
                 </blockquote>
               );
@@ -127,7 +127,7 @@ const AIResponsePreview = ({ content }) => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline"
+                  className="text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   {children}
                 </a>
@@ -179,20 +179,20 @@ function CodeBlock({ code, language }) {
   };
 
   return (
-    <div className="my-5 border rounded-xl overflow-hidden bg-white w-full max-w-full">
+    <div className="my-5 border rounded-xl overflow-hidden bg-app-surface w-full max-w-full">
       
       {/* top bar */}
-      <div className="flex items-center justify-between px-3 sm:px-4 py-2 bg-gray-50">
+      <div className="flex items-center justify-between px-3 sm:px-4 py-2 bg-app-surface-2">
         <div className="flex items-center gap-2 text-xs sm:text-sm">
           <LuCode />
-          <span className="uppercase text-gray-600">
+          <span className="uppercase text-app-muted-strong">
             {language || "code"}
           </span>
         </div>
 
-        <button onClick={copyCode} className="text-gray-600 hover:text-black">
+        <button onClick={copyCode} className="text-app-muted-strong hover:text-black">
           {copied ? (
-            <LuCheck className="text-green-600" />
+            <LuCheck className="text-green-600 dark:text-green-400" />
           ) : (
             <LuCopy />
           )}

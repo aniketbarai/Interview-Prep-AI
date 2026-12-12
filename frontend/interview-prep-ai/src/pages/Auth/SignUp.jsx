@@ -99,11 +99,11 @@ const SignUp = ({ setCurrentPage }) => {
           Create your account
         </div>
 
-        <h3 className="text-2xl font-semibold text-slate-950 tracking-tight">
+        <h3 className="text-2xl font-semibold text-app-heading-strong tracking-tight">
           Start your interview prep
         </h3>
 
-        <p className="mt-2 text-sm leading-6 text-slate-500">
+        <p className="mt-2 text-sm leading-6 text-app-muted">
           Build your profile, save sessions, and unlock role-specific AI practice.
         </p>
       </div>
@@ -112,7 +112,7 @@ const SignUp = ({ setCurrentPage }) => {
       <div className="flex flex-col items-center gap-4">
         <GoogleButton />
 
-        <div className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+        <div className="text-xs font-semibold uppercase tracking-[0.25em] text-app-subtle">
           or sign up with email
         </div>
       </div>
@@ -161,7 +161,7 @@ const SignUp = ({ setCurrentPage }) => {
 
           {/* Error Message */}
           {error && (
-            <div className="md:col-span-2 flex items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            <div className="md:col-span-2 flex items-start gap-2 rounded-2xl border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/45 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
               <LuCircleAlert className="mt-0.5 shrink-0" size={18} />
               <span>{error}</span>
             </div>
@@ -182,18 +182,18 @@ const SignUp = ({ setCurrentPage }) => {
 
             {/* Loading Text */}
             {isLoading && (
-              <p className="text-center text-xs text-slate-500 animate-pulse">
+              <p className="text-center text-xs text-app-muted animate-pulse">
                 Creating your account securely...
               </p>
             )}
 
             {/* Link back to login */}
-            <p className="text-center text-sm text-slate-600">
+            <p className="text-center text-sm text-app-muted-strong">
               Already have an account?{" "}
               <button
                 type="button"
                 onClick={() => setCurrentPage("login")}
-                className="font-semibold text-[#08A48D] underline decoration-[#08A48D]/30 underline-offset-4 transition hover:text-[#068270]"
+                className="font-semibold text-[#08A48D] underline decoration-[#08A48D]/30 underline-offset-4 transition hover:text-app-accent"
               >
                 Login
               </button>

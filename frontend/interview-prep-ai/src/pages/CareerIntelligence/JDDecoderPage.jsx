@@ -170,8 +170,8 @@ const JDDecoderPage = () => {
       <Card accent className="p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900">Job description input</h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <h2 className="text-lg font-semibold tracking-tight text-app-heading">Job description input</h2>
+            <p className="mt-1 text-sm text-app-muted-strong">
               Paste text, upload a PDF/DOCX, or import a public URL — you can edit everything before analysis.
             </p>
           </div>
@@ -196,7 +196,7 @@ const JDDecoderPage = () => {
               value={jobTitle}
               onChange={(e) => setJobTitle(e.target.value)}
               placeholder="e.g. Senior Frontend Engineer"
-              className="mt-1.5 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
+              className="mt-1.5 h-10 w-full rounded-md border border-app-line bg-app-surface px-3 text-sm text-app-heading outline-none transition focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
             />
           </div>
           <div>
@@ -205,7 +205,7 @@ const JDDecoderPage = () => {
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="e.g. Acme Corp"
-              className="mt-1.5 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
+              className="mt-1.5 h-10 w-full rounded-md border border-app-line bg-app-surface px-3 text-sm text-app-heading outline-none transition focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
             />
           </div>
         </div>
@@ -216,7 +216,7 @@ const JDDecoderPage = () => {
               type="file"
               accept=".pdf,.docx,.doc"
               onChange={(e) => setFile(e.target.files?.[0] || null)}
-              className="text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-[#08A48D]/10 file:px-3 file:py-2 file:text-xs file:font-medium file:text-[#068270]"
+              className="text-xs text-app-muted file:mr-3 file:rounded-md file:border-0 file:bg-[#08A48D]/10 file:px-3 file:py-2 file:text-xs file:font-medium file:text-app-accent"
             />
             <SecondaryButton onClick={handleUploadExtract} disabled={extracting}>
               {extracting ? <LuLoaderCircle className="animate-spin" /> : <LuFileText />} Extract text
@@ -230,12 +230,12 @@ const JDDecoderPage = () => {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://company.com/jobs/role"
-              className="h-10 min-w-[260px] flex-1 rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
+              className="h-10 min-w-[260px] flex-1 rounded-md border border-app-line bg-app-surface px-3 text-sm text-app-heading outline-none transition focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
             />
             <SecondaryButton onClick={handleUrlImport} disabled={extracting}>
               {extracting ? <LuLoaderCircle className="animate-spin" /> : <LuLink2 />} Import
             </SecondaryButton>
-            <p className="w-full text-[11px] text-slate-400">
+            <p className="w-full text-[11px] text-app-subtle">
               Only public http/https pages are fetched — private addresses are blocked for security.
             </p>
           </div>
@@ -248,9 +248,9 @@ const JDDecoderPage = () => {
             onChange={(e) => setJdText(e.target.value)}
             rows={9}
             placeholder="Paste the full job description here…"
-            className="mt-1.5 w-full resize-y rounded-md border border-slate-200 bg-white px-3.5 py-3 text-sm leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
+            className="mt-1.5 w-full resize-y rounded-md border border-app-line bg-app-surface px-3.5 py-3 text-sm leading-6 text-app-heading outline-none transition placeholder:text-app-subtle focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
           />
-          <div className="mt-1 text-[11px] tabular-nums text-slate-400">{jdText.length} characters</div>
+          <div className="mt-1 text-[11px] tabular-nums text-app-subtle">{jdText.length} characters</div>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -304,12 +304,12 @@ const JDDecoderPage = () => {
 
           <Card className="p-6">
             <Label>Why this complexity score?</Label>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{analysis.complexityScore?.explanation}</p>
+            <p className="mt-2 text-sm leading-6 text-app-muted-strong">{analysis.complexityScore?.explanation}</p>
             <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {(analysis.complexityScore?.factors || []).map((f) => (
-                <div key={f.label} className="flex items-center justify-between rounded-md border border-slate-100 bg-slate-50 px-3 py-2 text-xs">
-                  <span className="text-slate-600">{f.label}</span>
-                  <span className="font-medium tabular-nums text-slate-900">{f.value} · w{f.weight}</span>
+                <div key={f.label} className="flex items-center justify-between rounded-md border border-app-line-soft bg-app-surface-2 px-3 py-2 text-xs">
+                  <span className="text-app-muted-strong">{f.label}</span>
+                  <span className="font-medium tabular-nums text-app-heading">{f.value} · w{f.weight}</span>
                 </div>
               ))}
             </div>
@@ -335,24 +335,24 @@ const JDDecoderPage = () => {
               <div className="mt-4 space-y-4">
                 {(skillFilter === "all" || skillFilter === "required") && (
                   <div>
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-[#068270]">Required</div>
+                    <div className="text-[11px] font-medium uppercase tracking-wider text-app-accent">Required</div>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {filteredRequired.map((s) => (
                         <Badge key={s.name} tone="teal">{s.name} · {s.requiredProficiency}/5</Badge>
                       ))}
-                      {!filteredRequired.length && <span className="text-xs text-slate-400">None listed</span>}
+                      {!filteredRequired.length && <span className="text-xs text-app-subtle">None listed</span>}
                     </div>
                   </div>
                 )}
                 {(skillFilter === "all" || skillFilter === "preferred") && (
                   <div>
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Preferred</div>
+                    <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Preferred</div>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {(analysis.preferredSkills || []).map((s) => (
                         <Badge key={s.name}>{s.name}</Badge>
                       ))}
                       {!(analysis.preferredSkills || []).length && (
-                        <span className="text-xs text-slate-400">None listed</span>
+                        <span className="text-xs text-app-subtle">None listed</span>
                       )}
                     </div>
                   </div>
@@ -364,17 +364,17 @@ const JDDecoderPage = () => {
           <Section title="Responsibilities & deliverables">
             <ul className="space-y-2">
               {(analysis.responsibilities || []).map((r) => (
-                <li key={r} className="flex items-start gap-2 text-sm leading-6 text-slate-600">
+                <li key={r} className="flex items-start gap-2 text-sm leading-6 text-app-muted-strong">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#08A48D]" /> {r}
                 </li>
               ))}
               {(analysis.deliverables || []).map((r) => (
-                <li key={r} className="flex items-start gap-2 text-sm leading-6 text-slate-600">
+                <li key={r} className="flex items-start gap-2 text-sm leading-6 text-app-muted-strong">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0dc4a8]" /> {r}
                 </li>
               ))}
               {!(analysis.responsibilities || []).length && !(analysis.deliverables || []).length && (
-                <li className="text-xs text-slate-400">None extracted.</li>
+                <li className="text-xs text-app-subtle">None extracted.</li>
               )}
             </ul>
           </Section>
@@ -382,13 +382,13 @@ const JDDecoderPage = () => {
           <Section title={`Hidden & implied requirements (${analysis.hiddenRequirements?.length ?? 0})`} defaultOpen={false}>
             <div className="space-y-3">
               {(analysis.hiddenRequirements || []).map((h) => (
-                <div key={h.text} className="rounded-md border border-slate-100 bg-slate-50 px-4 py-3">
-                  <div className="text-sm font-medium text-slate-800">{h.text}</div>
-                  <div className="mt-1 text-xs leading-5 text-slate-500">{h.explanation}</div>
+                <div key={h.text} className="rounded-md border border-app-line-soft bg-app-surface-2 px-4 py-3">
+                  <div className="text-sm font-medium text-app-body-strong">{h.text}</div>
+                  <div className="mt-1 text-xs leading-5 text-app-muted">{h.explanation}</div>
                 </div>
               ))}
               {!(analysis.hiddenRequirements || []).length && (
-                <p className="text-xs text-slate-400">Nothing implied beyond the explicit requirements.</p>
+                <p className="text-xs text-app-subtle">Nothing implied beyond the explicit requirements.</p>
               )}
             </div>
           </Section>
@@ -399,9 +399,9 @@ const JDDecoderPage = () => {
                 <Label>Top requirements</Label>
                 <ol className="mt-2 space-y-2">
                   {(analysis.mostImportantRequirements || []).map((r, i) => (
-                    <li key={r.text} className="text-sm leading-6 text-slate-600">
-                      <span className="font-semibold text-slate-900">{i + 1}.</span> {r.text}
-                      <div className="text-xs text-slate-400">{r.reason}</div>
+                    <li key={r.text} className="text-sm leading-6 text-app-muted-strong">
+                      <span className="font-semibold text-app-heading">{i + 1}.</span> {r.text}
+                      <div className="text-xs text-app-subtle">{r.reason}</div>
                     </li>
                   ))}
                 </ol>
@@ -420,10 +420,10 @@ const JDDecoderPage = () => {
           <Section title={`Potential interview rounds — predictions (${analysis.interviewRounds?.length ?? 0})`} defaultOpen={false}>
             <div className="space-y-2.5">
               {(analysis.interviewRounds || []).map((r) => (
-                <div key={r.round} className="flex items-start justify-between gap-3 rounded-md border border-slate-100 px-4 py-3">
+                <div key={r.round} className="flex items-start justify-between gap-3 rounded-md border border-app-line-soft px-4 py-3">
                   <div>
-                    <div className="text-sm font-medium text-slate-800">{r.round}</div>
-                    <div className="mt-0.5 text-xs leading-5 text-slate-500">{r.rationale}</div>
+                    <div className="text-sm font-medium text-app-body-strong">{r.round}</div>
+                    <div className="mt-0.5 text-xs leading-5 text-app-muted">{r.rationale}</div>
                   </div>
                   <Badge tone={r.likelihood === "reported" ? "violet" : "slate"}>{r.likelihood}</Badge>
                 </div>
@@ -434,8 +434,8 @@ const JDDecoderPage = () => {
           <Section title={`Technical questions (AI-generated · ${analysis.technicalQuestions?.length ?? 0})`} defaultOpen={false}>
             <div className="space-y-2.5">
               {(analysis.technicalQuestions || []).map((q) => (
-                <div key={q.question} className="rounded-md border border-slate-100 px-4 py-3">
-                  <div className="text-sm leading-6 text-slate-700">{q.question}</div>
+                <div key={q.question} className="rounded-md border border-app-line-soft px-4 py-3">
+                  <div className="text-sm leading-6 text-app-body">{q.question}</div>
                   <div className="mt-1.5 flex gap-1.5">
                     <Badge>{q.topic || "general"}</Badge>
                     <Badge tone={q.difficulty === "hard" ? "red" : q.difficulty === "easy" ? "green" : "violet"}>{q.difficulty}</Badge>
@@ -449,7 +449,7 @@ const JDDecoderPage = () => {
             <Label>HR questions</Label>
             <ul className="mt-2 space-y-1.5">
               {(analysis.hrQuestions || []).map((q) => (
-                <li key={q} className="text-sm leading-6 text-slate-600">• {q}</li>
+                <li key={q} className="text-sm leading-6 text-app-muted-strong">• {q}</li>
               ))}
             </ul>
             <Label className="mt-5">Resume keyword recommendations</Label>
@@ -462,7 +462,7 @@ const JDDecoderPage = () => {
 
           <Card className="flex flex-wrap items-center gap-3 p-5">
             <LuRefreshCw className="text-[#08A48D]" />
-            <p className="flex-1 text-xs leading-5 text-slate-500">
+            <p className="flex-1 text-xs leading-5 text-app-muted">
               Every analysis is saved to your account — revisit it any time from Saved Reports. Edit the
               text above and hit “Re-analyze” to create a new version.
             </p>

@@ -32,20 +32,20 @@ const QuestionCard = ({
   };
 
   return (
-    <div className="group bg-white rounded-lg mb-4 overflow-hidden py-5 px-4 sm:px-5 shadow-sm border border-gray-100">
+    <div className="group bg-app-surface rounded-lg mb-4 overflow-hidden py-5 px-4 sm:px-5 shadow-sm border border-app-line-soft">
       
       {/* HEADER */}
       <div className="flex items-start justify-between gap-3 cursor-pointer">
         
         {/* QUESTION */}
         <div className="flex items-start gap-3">
-          <span className="text-xs md:text-sm font-semibold text-gray-400">
+          <span className="text-xs md:text-sm font-semibold text-app-subtle">
             Q
           </span>
 
           <h3
             onClick={toggleExpand}
-            className="text-sm md:text-[15px] font-medium text-gray-800 leading-snug"
+            className="text-sm md:text-[15px] font-medium text-app-body-strong leading-snug"
           >
             {question}
           </h3>
@@ -58,15 +58,15 @@ const QuestionCard = ({
           <button
             onClick={onTogglePin}
             className="
-              flex items-center gap-1
-              text-xs font-medium
-              px-2 sm:px-3 py-1
-              rounded
-              text-indigo-700 bg-indigo-50
-              border border-indigo-100
-              hover:border-indigo-300
-              transition
-            "
+ flex items-center gap-1
+ text-xs font-medium
+ px-2 sm:px-3 py-1
+ rounded
+ text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/45
+ border border-indigo-100
+ hover:border-indigo-300
+ transition
+ "
           >
             {isPinned ? (
               <LuPinOff className="text-xs" />
@@ -82,15 +82,15 @@ const QuestionCard = ({
               onLearnMore();
             }}
             className="
-              flex items-center gap-1
-              text-xs font-medium
-              px-2 sm:px-3 py-1
-              rounded
-              text-cyan-700 bg-cyan-50
-              border border-cyan-100
-              hover:border-cyan-300
-              transition
-            "
+ flex items-center gap-1
+ text-xs font-medium
+ px-2 sm:px-3 py-1
+ rounded
+ text-cyan-700 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/45
+ border border-cyan-100
+ hover:border-cyan-300
+ transition
+ "
           >
             <LuSparkles />
 
@@ -101,12 +101,12 @@ const QuestionCard = ({
           {/* TOGGLE */}
           <button
             onClick={toggleExpand}
-            className="text-gray-400 hover:text-gray-600 transition"
+            className="text-app-subtle hover:text-app-muted-strong transition"
           >
             <LuChevronDown
               size={20}
               className={`transition-transform duration-300 ${
-                isExpanded ? "rotate-180" : ""
+ isExpanded ? "rotate-180" : ""
               }`}
             />
           </button>
@@ -120,7 +120,7 @@ const QuestionCard = ({
       >
         <div
           ref={contentRef}
-          className="mt-4 text-gray-700 bg-gray-50 px-4 sm:px-5 py-3 rounded-lg"
+          className="mt-4 text-app-body bg-app-surface-2 px-4 sm:px-5 py-3 rounded-lg"
         >
           <AIResponsePreview content={answer} />
         </div>

@@ -226,7 +226,7 @@ const SkillGapStepPage = () => {
 
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <div>
-            <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">Days until interview</span>
+            <span className="block text-[11px] font-medium uppercase tracking-wider text-app-muted">Days until interview</span>
             <div className="mt-1.5 flex gap-1.5">
               {[7, 14, 30].map((d) => (
                 <button
@@ -234,9 +234,9 @@ const SkillGapStepPage = () => {
                   type="button"
                   onClick={() => setDistance(d)}
                   className={`h-9 rounded-md border px-3 text-xs font-medium transition-colors ${
-                    distance === d
-                      ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-[#068270]"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+ distance === d
+ ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-app-accent"
+                      : "border-app-line bg-app-surface text-app-muted-strong hover:border-app-line-strong"
                   }`}
                 >
                   {d}d
@@ -255,13 +255,13 @@ const SkillGapStepPage = () => {
         </div>
 
         {gap && (
-          <div className="mt-5 border-t border-slate-100 pt-4">
-            <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-wider text-slate-500">
+          <div className="mt-5 border-t border-app-line-soft pt-4">
+            <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-wider text-app-muted">
               <span>Overall readiness for this role</span>
               <span className="tabular-nums">{gap.readiness}%</span>
             </div>
             <ProgressBar value={gap.readiness} className="mt-2 h-2.5" />
-            <p className="mt-2 text-xs leading-5 text-slate-600">{gap.summary}</p>
+            <p className="mt-2 text-xs leading-5 text-app-muted-strong">{gap.summary}</p>
           </div>
         )}
       </Panel>
@@ -297,18 +297,18 @@ const SkillGapStepPage = () => {
           <div className="grid gap-4 lg:grid-cols-4">
             <Panel className="p-5 lg:col-span-2">
               <ReadinessRing value={gap.readiness} caption={gap.summary} />
-              <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+              <div className="mt-4 grid grid-cols-2 gap-2 border-t border-app-line-soft pt-3">
                 <div className="text-xs">
-                  <span className="block text-[10px] uppercase tracking-wider text-slate-500">Match rate</span>
-                  <span className="font-semibold text-slate-900">{gap.matchRate}%</span>
-                  <span className="text-slate-400"> of {gap.coverage.total} skills</span>
+                  <span className="block text-[10px] uppercase tracking-wider text-app-muted">Match rate</span>
+                  <span className="font-semibold text-app-heading">{gap.matchRate}%</span>
+                  <span className="text-app-subtle"> of {gap.coverage.total} skills</span>
                 </div>
                 <div className="text-xs">
-                  <span className="block text-[10px] uppercase tracking-wider text-slate-500">Core coverage</span>
-                  <span className="font-semibold text-slate-900">
+                  <span className="block text-[10px] uppercase tracking-wider text-app-muted">Core coverage</span>
+                  <span className="font-semibold text-app-heading">
                     {gap.coverage.requiredMatched}/{gap.coverage.requiredTotal}
                   </span>
-                  <span className="text-slate-400"> required met</span>
+                  <span className="text-app-subtle"> required met</span>
                 </div>
               </div>
             </Panel>
@@ -321,24 +321,24 @@ const SkillGapStepPage = () => {
             <Panel className="p-4">
               <div className="flex items-center gap-2">
                 <LuCircleAlert className="text-rose-500" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">Must learn (core gaps)</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-app-muted-strong">Must learn (core gaps)</span>
               </div>
               <div className="mt-2">
                 <Chips items={gap.mustLearn || []} tone="red" />
               </div>
-              <p className="mt-2 text-[11px] leading-4 text-slate-500">
+              <p className="mt-2 text-[11px] leading-4 text-app-muted">
                 {gap.experienceFit?.explanation || "Experience requirement evaluated from the JD."}
               </p>
             </Panel>
             <Panel className="p-4">
               <div className="flex items-center gap-2">
                 <LuCircleCheck className="text-emerald-500" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">Strengths to lead with</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-app-muted-strong">Strengths to lead with</span>
               </div>
               <div className="mt-2">
                 <Chips items={gap.strengths || []} tone="green" />
               </div>
-              <p className="mt-2 text-[11px] leading-4 text-slate-500">
+              <p className="mt-2 text-[11px] leading-4 text-app-muted">
                 {gap.educationFit?.explanation || "Education requirement evaluated from the JD."}
               </p>
             </Panel>
@@ -352,10 +352,10 @@ const SkillGapStepPage = () => {
               </SectionTitle>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                 {skills.map((skill) => (
-                  <div key={skill.name} className="rounded-md border border-slate-200 bg-slate-50/60 px-3 py-2">
+                  <div key={skill.name} className="rounded-md border border-app-line bg-app-surface-2 px-3 py-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-xs font-medium text-slate-700">{skill.name}</span>
-                      <span className="shrink-0 tabular-nums text-[11px] text-[#068270]">
+                      <span className="truncate text-xs font-medium text-app-body">{skill.name}</span>
+                      <span className="shrink-0 tabular-nums text-[11px] text-app-accent">
                         {(selfDraft[skill.name] ?? skill.currentProficiency)}/5
                       </span>
                     </div>
@@ -368,7 +368,7 @@ const SkillGapStepPage = () => {
                       onChange={(e) => setSelfDraft((d) => ({ ...d, [skill.name]: Number(e.target.value) }))}
                       className="mt-1.5 w-full accent-[#08A48D]"
                     />
-                    <div className="mt-0.5 text-[10px] text-slate-400">Required {skill.requiredProficiency}/5</div>
+                    <div className="mt-0.5 text-[10px] text-app-subtle">Required {skill.requiredProficiency}/5</div>
                   </div>
                 ))}
               </div>
@@ -398,9 +398,9 @@ const SkillGapStepPage = () => {
                       type="button"
                       onClick={() => setFilter(f.key)}
                       className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                        filter === f.key
-                          ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-[#068270]"
-                          : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+ filter === f.key
+ ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-app-accent"
+                          : "border-app-line bg-app-surface text-app-muted-strong hover:border-app-line-strong"
                       }`}
                     >
                       {f.label}
@@ -417,18 +417,18 @@ const SkillGapStepPage = () => {
               {grouped.map(([category, list]) => (
                 <div key={category}>
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{category}</span>
-                    <span className="text-[10px] text-slate-400">{list.length}</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-app-muted">{category}</span>
+                    <span className="text-[10px] text-app-subtle">{list.length}</span>
                   </div>
                   <div className="mt-2 space-y-1.5">
                     {list.map((skill) => {
                       const rec = skill.resourcePlan || {};
                       const expandable = skill.gap > 0 && rec.topics?.length;
                       return (
-                        <details key={skill.name} className="group rounded-md border border-slate-100 bg-white px-3 py-2 open:bg-slate-50/50">
+                        <details key={skill.name} className="group rounded-md border border-app-line-soft bg-app-surface px-3 py-2 open:bg-app-surface-2">
                           <summary className="flex cursor-pointer flex-wrap items-center gap-2 [&::-webkit-details-marker]:hidden">
                             <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${skill.gap > 0 ? "bg-rose-500" : "bg-emerald-500"}`} />
-                            <span className="min-w-0 flex-1 truncate text-xs font-medium text-slate-800">{skill.name}</span>
+                            <span className="min-w-0 flex-1 truncate text-xs font-medium text-app-body-strong">{skill.name}</span>
                             {skill.isCore ? <Pill tone="slate">required</Pill> : <Pill tone="blue">preferred</Pill>}
                             <SourcePill skill={skill} />
                             <LevelBar current={skill.currentProficiency} required={skill.requiredProficiency} compact />
@@ -438,48 +438,48 @@ const SkillGapStepPage = () => {
                               <Pill tone="green">met</Pill>
                             )}
                           </summary>
-                          <div className="mt-2 grid gap-2 border-t border-slate-100 pt-2 sm:grid-cols-2">
+                          <div className="mt-2 grid gap-2 border-t border-app-line-soft pt-2 sm:grid-cols-2">
                             <div>
-                              <p className="text-[11px] leading-4 text-slate-600">{skill.note}</p>
+                              <p className="text-[11px] leading-4 text-app-muted-strong">{skill.note}</p>
                               {skill.whyItMatters && (
-                                <p className="mt-1 text-[11px] leading-4 text-slate-500">
-                                  <span className="font-medium text-slate-700">Why it matters:</span> {skill.whyItMatters}
+                                <p className="mt-1 text-[11px] leading-4 text-app-muted">
+                                  <span className="font-medium text-app-body">Why it matters:</span> {skill.whyItMatters}
                                 </p>
                               )}
                               {skill.whatYouLack && (
-                                <p className="mt-1 text-[11px] leading-4 text-slate-500">
-                                  <span className="font-medium text-slate-700">What you lack:</span> {skill.whatYouLack}
+                                <p className="mt-1 text-[11px] leading-4 text-app-muted">
+                                  <span className="font-medium text-app-body">What you lack:</span> {skill.whatYouLack}
                                 </p>
                               )}
                             </div>
                             {expandable && (
-                              <div className="rounded-md border border-slate-100 bg-white p-2">
+                              <div className="rounded-md border border-app-line-soft bg-app-surface p-2">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                                  <span className="text-[10px] font-semibold uppercase tracking-wider text-app-muted">
                                     Learning plan
                                   </span>
                                   {!!rec.estimatedHours && (
-                                    <span className="text-[10px] tabular-nums text-slate-400">~{rec.estimatedHours}h</span>
+                                    <span className="text-[10px] tabular-nums text-app-subtle">~{rec.estimatedHours}h</span>
                                   )}
                                 </div>
                                 {!!rec.topics?.length && (
                                   <ul className="mt-1 space-y-0.5">
                                     {rec.topics.slice(0, 5).map((t, i) => (
-                                      <li key={i} className="flex items-start gap-1.5 text-[11px] leading-4 text-slate-600">
+                                      <li key={i} className="flex items-start gap-1.5 text-[11px] leading-4 text-app-muted-strong">
                                         <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#08A48D]" /> {t}
                                       </li>
                                     ))}
                                   </ul>
                                 )}
                                 {rec.miniProject && (
-                                  <p className="mt-1.5 rounded bg-[#08A48D]/[0.06] px-2 py-1 text-[10px] leading-4 text-[#068270]">
+                                  <p className="mt-1.5 rounded bg-[#08A48D]/[0.06] px-2 py-1 text-[10px] leading-4 text-app-accent">
                                     <span className="font-semibold">Mini-project:</span> {rec.miniProject}
                                   </p>
                                 )}
                                 {!!rec.interviewQuestions?.length && (
                                   <ul className="mt-1.5 space-y-0.5">
                                     {rec.interviewQuestions.slice(0, 3).map((q, i) => (
-                                      <li key={i} className="text-[10px] leading-4 text-slate-500">
+                                      <li key={i} className="text-[10px] leading-4 text-app-muted">
                                         • {q}
                                       </li>
                                     ))}
@@ -494,12 +494,12 @@ const SkillGapStepPage = () => {
                   </div>
                 </div>
               ))}
-              {!grouped.length && <p className="text-xs text-slate-400">No skills in this view.</p>}
+              {!grouped.length && <p className="text-xs text-app-subtle">No skills in this view.</p>}
             </div>
           </Panel>
 
           <Panel className="flex flex-wrap items-center gap-3 p-5">
-            <p className="flex-1 text-xs leading-5 text-slate-500">
+            <p className="flex-1 text-xs leading-5 text-app-muted">
               Step 3 saved. Next, we gather company intel — from the JD, your resume's online presence hints and the
               company's public pages, with every claim labelled by source.
             </p>

@@ -62,15 +62,15 @@ export const PageHeader = ({ step, title, subtitle, right = null }) => (
   <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
     <div>
       <div className="flex items-center gap-2">
-        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[#08A48D]/10 px-2 text-[11px] font-bold text-[#068270] ring-1 ring-[#08A48D]/25">
+        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[#08A48D]/10 px-2 text-[11px] font-bold text-app-accent ring-1 ring-[#08A48D]/25">
           STEP {step} / 5
         </span>
-        <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+        <span className="text-[11px] font-medium uppercase tracking-wider text-app-subtle">
           Career Intelligence
         </span>
       </div>
-      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
-      {subtitle && <p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-600">{subtitle}</p>}
+      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-app-heading sm:text-3xl">{title}</h1>
+      {subtitle && <p className="mt-1.5 max-w-2xl text-sm leading-6 text-app-muted-strong">{subtitle}</p>}
     </div>
     {right}
   </div>
@@ -89,20 +89,20 @@ export const Stepper = ({ currentStep = 1, completedSteps = [], onNavigate, flow
             disabled={!reachable}
             onClick={() => reachable && onNavigate?.(step)}
             className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors ${
-              active
-                ? "border-[#08A48D]/40 bg-[#08A48D]/[0.06]"
+ active
+ ? "border-[#08A48D]/40 bg-[#08A48D]/[0.06]"
                 : done
-                  ? "border-slate-200 bg-white hover:border-[#08A48D]/40"
-                  : "border-slate-200 bg-slate-50/60"
+                  ? "border-app-line bg-app-surface hover:border-[#08A48D]/40"
+                  : "border-app-line bg-app-surface-2"
             } ${reachable ? "cursor-pointer" : "cursor-default opacity-70"}`}
           >
             <span
               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
-                done
-                  ? "bg-[#08A48D] text-white"
+ done
+ ? "bg-[#08A48D] text-white"
                   : active
-                    ? "bg-[#08A48D]/15 text-[#068270] ring-1 ring-[#08A48D]/40"
-                    : "bg-slate-200 text-slate-500"
+                    ? "bg-[#08A48D]/15 text-app-accent ring-1 ring-[#08A48D]/40"
+                    : "bg-app-fill text-app-muted"
               }`}
             >
               {done ? <LuCircleCheck className="text-sm" /> : step.id}
@@ -110,12 +110,12 @@ export const Stepper = ({ currentStep = 1, completedSteps = [], onNavigate, flow
             <span className="min-w-0">
               <span
                 className={`block truncate text-xs font-semibold ${
-                  active ? "text-[#068270]" : done ? "text-slate-800" : "text-slate-500"
+ active ? "text-app-accent" : done ? "text-app-body-strong" : "text-app-muted"
                 }`}
               >
                 {step.short}
               </span>
-              <span className="block truncate text-[10px] uppercase tracking-wide text-slate-400">
+              <span className="block truncate text-[10px] uppercase tracking-wide text-app-subtle">
                 {step.label.replace("Current Skill Analyzer", "Skill Analyzer")}
               </span>
             </span>
@@ -131,7 +131,7 @@ export const Stepper = ({ currentStep = 1, completedSteps = [], onNavigate, flow
 // ---------------------------------------------------------------------------
 
 export const Panel = ({ children, className = "", accent = false }) => (
-  <div className={`rounded-lg border border-slate-200 bg-white shadow-sm ${className}`}>
+  <div className={`rounded-lg border border-app-line bg-app-surface shadow-sm ${className}`}>
     {accent && (
       <div className="h-1 w-full rounded-t-lg bg-gradient-to-r from-[#08A48D] via-[#0dc4a8] to-teal-300" />
     )}
@@ -142,8 +142,8 @@ export const Panel = ({ children, className = "", accent = false }) => (
 export const SectionTitle = ({ children, hint = null, right = null }) => (
   <div className="flex flex-wrap items-center justify-between gap-2">
     <div>
-      <h2 className="text-sm font-semibold text-slate-900">{children}</h2>
-      {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
+      <h2 className="text-sm font-semibold text-app-heading">{children}</h2>
+      {hint && <p className="mt-0.5 text-xs text-app-muted">{hint}</p>}
     </div>
     {right}
   </div>
@@ -151,30 +151,30 @@ export const SectionTitle = ({ children, hint = null, right = null }) => (
 
 export const Stat = ({ label, value, sub, tone = "slate" }) => {
   const tones = {
-    slate: "text-slate-900",
-    teal: "text-[#068270]",
-    green: "text-emerald-600",
-    red: "text-rose-600",
-    amber: "text-amber-600",
+    slate: "text-app-heading",
+    teal: "text-app-accent",
+    green: "text-emerald-600 dark:text-emerald-400",
+    red: "text-rose-600 dark:text-rose-400",
+    amber: "text-amber-600 dark:text-amber-400",
   };
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
-      <div className="text-[10px] font-medium uppercase tracking-wider text-slate-500">{label}</div>
+    <div className="rounded-lg border border-app-line bg-app-surface p-4">
+      <div className="text-[10px] font-medium uppercase tracking-wider text-app-muted">{label}</div>
       <div className={`mt-1.5 text-2xl font-semibold tracking-tight ${tones[tone]}`}>{value}</div>
-      {sub && <div className="mt-1 text-[11px] leading-4 text-slate-500">{sub}</div>}
+      {sub && <div className="mt-1 text-[11px] leading-4 text-app-muted">{sub}</div>}
     </div>
   );
 };
 
 export const Pill = ({ children, tone = "slate", className = "" }) => {
   const tones = {
-    slate: "border-slate-200 bg-slate-50 text-slate-600",
-    teal: "border-[#08A48D]/25 bg-[#08A48D]/10 text-[#068270]",
-    green: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    red: "border-rose-200 bg-rose-50 text-rose-700",
-    amber: "border-amber-200 bg-amber-50 text-amber-700",
-    violet: "border-violet-200 bg-violet-50 text-violet-700",
-    blue: "border-sky-200 bg-sky-50 text-sky-700",
+    slate: "border-app-line bg-app-surface-2 text-app-muted-strong",
+    teal: "border-[#08A48D]/25 bg-[#08A48D]/10 text-app-accent",
+    green: "border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/45 text-emerald-700 dark:text-emerald-300",
+    red: "border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/45 text-rose-700 dark:text-rose-300",
+    amber: "border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/45 text-amber-700 dark:text-amber-300",
+    violet: "border-violet-200 dark:border-violet-800/70 bg-violet-50 dark:bg-violet-950/45 text-violet-700 dark:text-violet-300",
+    blue: "border-sky-200 dark:border-sky-800/70 bg-sky-50 dark:bg-sky-950/45 text-sky-700 dark:text-sky-300",
   };
   return (
     <span
@@ -190,9 +190,9 @@ export const Button = ({ children, variant = "primary", className = "", loading 
     primary:
       "bg-[#08A48D] text-white hover:bg-[#068270] disabled:bg-[#08A48D]/50",
     secondary:
-      "border border-slate-200 bg-white text-slate-700 hover:border-[#08A48D]/40 hover:text-[#068270]",
-    ghost: "text-slate-600 hover:bg-slate-100",
-    danger: "border border-rose-200 bg-white text-rose-600 hover:bg-rose-50",
+      "border border-app-line bg-app-surface text-app-body hover:border-[#08A48D]/40 hover:text-app-accent",
+    ghost: "text-app-muted-strong hover:bg-app-surface-3",
+    danger: "border border-rose-200 dark:border-rose-800/70 bg-app-surface text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:bg-rose-950/45",
   };
   return (
     <button
@@ -209,17 +209,17 @@ export const Button = ({ children, variant = "primary", className = "", loading 
 
 export const Field = ({ label, hint, children, className = "" }) => (
   <label className={`block ${className}`}>
-    <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">{label}</span>
+    <span className="block text-[11px] font-medium uppercase tracking-wider text-app-muted">{label}</span>
     {children}
-    {hint && <span className="mt-1 block text-[11px] text-slate-400">{hint}</span>}
+    {hint && <span className="mt-1 block text-[11px] text-app-subtle">{hint}</span>}
   </label>
 );
 
 export const inputClass =
-  "mt-1.5 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15";
+  "mt-1.5 h-10 w-full rounded-md border border-app-line bg-app-surface px-3 text-sm text-app-heading outline-none transition placeholder:text-app-subtle focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15";
 
 export const textareaClass =
-  "mt-1.5 w-full resize-y rounded-md border border-slate-200 bg-white px-3.5 py-3 text-sm leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15";
+  "mt-1.5 w-full resize-y rounded-md border border-app-line bg-app-surface px-3.5 py-3 text-sm leading-6 text-app-heading outline-none transition placeholder:text-app-subtle focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15";
 
 // ---------------------------------------------------------------------------
 // Feedback
@@ -227,11 +227,11 @@ export const textareaClass =
 
 export const Notice = ({ tone = "info", children, title = null }) => {
   const tones = {
-    info: { wrap: "border-sky-200/70 bg-sky-50/70 text-sky-900", icon: LuInfo, iconColor: "text-sky-600" },
-    warn: { wrap: "border-amber-200/70 bg-amber-50/70 text-amber-900", icon: LuTriangleAlert, iconColor: "text-amber-600" },
-    error: { wrap: "border-rose-200/70 bg-rose-50/70 text-rose-900", icon: LuTriangleAlert, iconColor: "text-rose-600" },
-    success: { wrap: "border-emerald-200/70 bg-emerald-50/70 text-emerald-900", icon: LuCircleCheck, iconColor: "text-emerald-600" },
-    neutral: { wrap: "border-violet-200/70 bg-violet-50/60 text-violet-900", icon: LuInfo, iconColor: "text-violet-600" },
+    info: { wrap: "border-sky-200/70 dark:border-sky-800/70 bg-sky-50/70 dark:bg-sky-950/45 text-sky-900", icon: LuInfo, iconColor: "text-sky-600 dark:text-sky-400" },
+    warn: { wrap: "border-amber-200/70 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/45 text-amber-900", icon: LuTriangleAlert, iconColor: "text-amber-600 dark:text-amber-400" },
+    error: { wrap: "border-rose-200/70 dark:border-rose-800/70 bg-rose-50/70 dark:bg-rose-950/45 text-rose-900", icon: LuTriangleAlert, iconColor: "text-rose-600 dark:text-rose-400" },
+    success: { wrap: "border-emerald-200/70 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/45 text-emerald-900", icon: LuCircleCheck, iconColor: "text-emerald-600 dark:text-emerald-400" },
+    neutral: { wrap: "border-violet-200/70 dark:border-violet-800/70 bg-violet-50/60 dark:bg-violet-950/45 text-violet-900", icon: LuInfo, iconColor: "text-violet-600 dark:text-violet-400" },
   };
   const t = tones[tone] || tones.info;
   const Icon = t.icon;
@@ -247,24 +247,24 @@ export const Notice = ({ tone = "info", children, title = null }) => {
 };
 
 export const LoadingBlock = ({ label = "Working…", hint = null, rows = 4 }) => (
-  <div className="rounded-lg border border-slate-200 bg-white p-6">
-    <div className="flex items-center gap-2.5 text-sm font-medium text-slate-800">
+  <div className="rounded-lg border border-app-line bg-app-surface p-6">
+    <div className="flex items-center gap-2.5 text-sm font-medium text-app-body-strong">
       <LuLoaderCircle className="animate-spin text-[#08A48D]" />
       {label}
     </div>
-    {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+    {hint && <p className="mt-1 text-xs text-app-muted">{hint}</p>}
     <div className="mt-4 animate-pulse space-y-2.5">
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="h-3.5 rounded bg-slate-100" style={{ width: `${100 - i * 11}%` }} />
+        <div key={i} className="h-3.5 rounded bg-app-surface-3" style={{ width: `${100 - i * 11}%` }} />
       ))}
     </div>
   </div>
 );
 
 export const EmptyPanel = ({ title, detail, action = null }) => (
-  <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50/60 px-6 py-10 text-center">
-    <h3 className="text-sm font-semibold text-slate-800">{title}</h3>
-    {detail && <p className="mx-auto mt-1.5 max-w-lg text-xs leading-5 text-slate-500">{detail}</p>}
+  <div className="rounded-lg border border-dashed border-app-line-strong bg-app-surface-2 px-6 py-10 text-center">
+    <h3 className="text-sm font-semibold text-app-body-strong">{title}</h3>
+    {detail && <p className="mx-auto mt-1.5 max-w-lg text-xs leading-5 text-app-muted">{detail}</p>}
     {action && <div className="mt-4 flex justify-center">{action}</div>}
   </div>
 );
@@ -309,11 +309,11 @@ export const ReadinessRing = ({ value = 0, size = 116, label = "Readiness", capt
           />
         </svg>
         <div className="absolute text-center">
-          <div className="text-xl font-semibold text-slate-900">{pct}%</div>
-          <div className="text-[9px] font-medium uppercase tracking-wider text-slate-500">{label}</div>
+          <div className="text-xl font-semibold text-app-heading">{pct}%</div>
+          <div className="text-[9px] font-medium uppercase tracking-wider text-app-muted">{label}</div>
         </div>
       </div>
-      {caption && <p className="max-w-xs text-xs leading-5 text-slate-600">{caption}</p>}
+      {caption && <p className="max-w-xs text-xs leading-5 text-app-muted-strong">{caption}</p>}
     </div>
   );
 };
@@ -323,7 +323,7 @@ export const LevelBar = ({ current = 0, required = 0, compact = false }) => {
   const req = Math.min(5, Math.max(0, Number(required) || 0));
   return (
     <div className="flex items-center gap-2">
-      <div className={`relative overflow-hidden rounded-full bg-slate-100 ${compact ? "h-1.5 w-20" : "h-2 w-28"}`}>
+      <div className={`relative overflow-hidden rounded-full bg-app-surface-3 ${compact ? "h-1.5 w-20" : "h-2 w-28"}`}>
         <div
           className="absolute inset-y-0 left-0 rounded-full"
           style={{
@@ -331,10 +331,10 @@ export const LevelBar = ({ current = 0, required = 0, compact = false }) => {
             background: cur >= req ? "#08A48D" : cur >= req - 1 ? "#d97706" : "#e11d48",
           }}
         />
-        <div className="absolute inset-y-0 border-r-2 border-dashed border-slate-500" style={{ left: `${(req / 5) * 100}%` }} />
+        <div className="absolute inset-y-0 border-r-2 border-dashed border-app-line-strong" style={{ left: `${(req / 5) * 100}%` }} />
       </div>
-      <span className="whitespace-nowrap text-[11px] tabular-nums text-slate-500">
-        {cur}/5 <span className="text-slate-400">→</span> {req}/5
+      <span className="whitespace-nowrap text-[11px] tabular-nums text-app-muted">
+        {cur}/5 <span className="text-app-subtle">→</span> {req}/5
       </span>
     </div>
   );
@@ -346,7 +346,7 @@ export const StatusDot = ({ status }) => {
 };
 
 export const ProgressBar = ({ value = 0, className = "" }) => (
-  <div className={`h-2 overflow-hidden rounded-full bg-slate-100 ${className}`}>
+  <div className={`h-2 overflow-hidden rounded-full bg-app-surface-3 ${className}`}>
     <div
       className="h-full rounded-full bg-gradient-to-r from-[#08A48D] via-[#0dc4a8] to-teal-300 transition-all"
       style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
@@ -356,7 +356,7 @@ export const ProgressBar = ({ value = 0, className = "" }) => (
 
 export const Chips = ({ items = [], tone = "slate", max = null }) => {
   const list = max ? items.slice(0, max) : items;
-  if (!list?.length) return <span className="text-xs text-slate-400">None recorded.</span>;
+  if (!list?.length) return <span className="text-xs text-app-subtle">None recorded.</span>;
   return (
     <div className="flex flex-wrap gap-1.5">
       {list.map((item) => (

@@ -209,11 +209,11 @@ const CompanyStepPage = () => {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-3">
+        <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-app-line-soft pt-3">
           <Button variant="ghost" className="text-xs" onClick={knowledgeOnly} loading={mode === "knowledge"}>
             Skip web research — build a JD-only brief
           </Button>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-[11px] text-app-subtle">
             Only public http/https pages are fetched. Private, internal and metadata hosts are blocked.
           </span>
           {company && (
@@ -276,8 +276,8 @@ const CompanyStepPage = () => {
                   <LuBuilding2 />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="truncate text-lg font-semibold tracking-tight text-slate-900">{company.companyName}</h2>
-                  <div className="truncate text-xs text-slate-500">
+                  <h2 className="truncate text-lg font-semibold tracking-tight text-app-heading">{company.companyName}</h2>
+                  <div className="truncate text-xs text-app-muted">
                     {jobTitle || "General research"}
                     {form.location ? ` · ${form.location}` : ""}
                   </div>
@@ -287,21 +287,21 @@ const CompanyStepPage = () => {
                     href={company.website}
                     target="_blank"
                     rel="noreferrer"
-                    className="ml-auto inline-flex items-center gap-1 text-[11px] text-[#068270] hover:underline"
+                    className="ml-auto inline-flex items-center gap-1 text-[11px] text-app-accent hover:underline"
                   >
                     <LuGlobe className="text-xs" /> Website
                   </a>
                 )}
               </div>
-              <p className="mt-3 text-sm leading-6 text-slate-700">{company.overview}</p>
+              <p className="mt-3 text-sm leading-6 text-app-body">{company.overview}</p>
               {company.mission && (
-                <p className="mt-3 rounded-md border border-slate-100 bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-600">
-                  <span className="font-medium text-slate-800">Mission:</span> {company.mission}
+                <p className="mt-3 rounded-md border border-app-line-soft bg-app-surface-2 px-3 py-2 text-xs leading-5 text-app-muted-strong">
+                  <span className="font-medium text-app-body-strong">Mission:</span> {company.mission}
                 </p>
               )}
               {!!company.products?.length && (
                 <div className="mt-3">
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Products & services</div>
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Products & services</div>
                   <div className="mt-1.5">
                     <Chips items={company.products} />
                   </div>
@@ -309,7 +309,7 @@ const CompanyStepPage = () => {
               )}
               {!!company.values?.length && (
                 <div className="mt-3">
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Stated values</div>
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Stated values</div>
                   <div className="mt-1.5">
                     <Chips items={company.values} tone="teal" />
                   </div>
@@ -320,14 +320,14 @@ const CompanyStepPage = () => {
             <div className="space-y-3">
               <Stat label="Sources fetched" value={company.sources?.length ?? 0} sub="Official pages only" />
               <Panel className="p-4">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Culture signals</div>
+                <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Culture signals</div>
                 <ul className="mt-1.5 space-y-1">
                   {(company.cultureSignals || []).slice(0, 5).map((c, i) => (
-                    <li key={i} className="flex items-start gap-1.5 text-[11px] leading-4 text-slate-600">
+                    <li key={i} className="flex items-start gap-1.5 text-[11px] leading-4 text-app-muted-strong">
                       <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#08A48D]" /> {c}
                     </li>
                   ))}
-                  {!(company.cultureSignals || []).length && <li className="text-[11px] text-slate-400">Not enough evidence.</li>}
+                  {!(company.cultureSignals || []).length && <li className="text-[11px] text-app-subtle">Not enough evidence.</li>}
                 </ul>
               </Panel>
             </div>
@@ -338,16 +338,16 @@ const CompanyStepPage = () => {
               <SectionTitle hint="Only labelled verified when traceable to a fetched page">Tech stack</SectionTitle>
               <div className="mt-3 space-y-1.5">
                 {(company.techStack || []).slice(0, 12).map((t) => (
-                  <div key={t.name} className="flex items-start justify-between gap-2 rounded-md border border-slate-100 px-3 py-2">
+                  <div key={t.name} className="flex items-start justify-between gap-2 rounded-md border border-app-line-soft px-3 py-2">
                     <div className="min-w-0">
-                      <div className="text-xs font-medium text-slate-800">{t.name}</div>
-                      <div className="mt-0.5 text-[10px] leading-4 text-slate-500">{t.evidence || "No evidence recorded."}</div>
+                      <div className="text-xs font-medium text-app-body-strong">{t.name}</div>
+                      <div className="mt-0.5 text-[10px] leading-4 text-app-muted">{t.evidence || "No evidence recorded."}</div>
                     </div>
                     <Pill tone={t.verified ? "green" : "slate"}>{t.verified ? "verified" : "unverified"}</Pill>
                   </div>
                 ))}
                 {!(company.techStack || []).length && (
-                  <p className="text-xs text-slate-400">No technologies could be evidenced.</p>
+                  <p className="text-xs text-app-subtle">No technologies could be evidenced.</p>
                 )}
               </div>
             </Panel>
@@ -356,15 +356,15 @@ const CompanyStepPage = () => {
               <SectionTitle hint="Predictions — never confirmed facts">Interview process (likely)</SectionTitle>
               <div className="mt-3 space-y-1.5">
                 {(company.interviewProcess || []).map((r, i) => (
-                  <div key={`${r.round}-${i}`} className="rounded-md border border-slate-100 px-3 py-2">
+                  <div key={`${r.round}-${i}`} className="rounded-md border border-app-line-soft px-3 py-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-slate-800">{r.round}</span>
+                      <span className="text-xs font-medium text-app-body-strong">{r.round}</span>
                       <Pill tone={r.likelihood === "reported" ? "violet" : "slate"}>{r.likelihood}</Pill>
                     </div>
-                    <p className="mt-0.5 text-[10px] leading-4 text-slate-500">{r.rationale}</p>
+                    <p className="mt-0.5 text-[10px] leading-4 text-app-muted">{r.rationale}</p>
                   </div>
                 ))}
-                {!(company.interviewProcess || []).length && <p className="text-xs text-slate-400">No rounds predicted.</p>}
+                {!(company.interviewProcess || []).length && <p className="text-xs text-app-subtle">No rounds predicted.</p>}
               </div>
             </Panel>
           </div>
@@ -374,9 +374,9 @@ const CompanyStepPage = () => {
               <SectionTitle hint="Each likely round mapped to the gaps you actually have">Round-by-round focus for you</SectionTitle>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {company.qaPreparation.map((item, i) => (
-                  <div key={`${item.round}-${i}`} className="rounded-md border border-slate-100 px-3 py-2">
+                  <div key={`${item.round}-${i}`} className="rounded-md border border-app-line-soft px-3 py-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-slate-800">{item.round}</span>
+                      <span className="text-xs font-medium text-app-body-strong">{item.round}</span>
                       <Pill tone={item.likelihood === "reported" ? "violet" : "slate"}>{item.likelihood}</Pill>
                     </div>
                     {!!item.focusSkills?.length && (
@@ -390,7 +390,7 @@ const CompanyStepPage = () => {
                     )}
                     <ul className="mt-1 space-y-0.5">
                       {(item.prepNotes || []).slice(0, 3).map((n, j) => (
-                        <li key={j} className="text-[10px] leading-4 text-slate-500">
+                        <li key={j} className="text-[10px] leading-4 text-app-muted">
                           • {n}
                         </li>
                       ))}
@@ -413,15 +413,15 @@ const CompanyStepPage = () => {
               <SectionTitle hint="Each claim tagged by how it was sourced">What we found</SectionTitle>
               <div className="mt-3 space-y-1.5">
                 {(company.recentSignals || []).slice(0, 8).map((f, i) => (
-                  <div key={i} className="flex items-start justify-between gap-2 rounded-md border border-slate-100 px-3 py-2">
+                  <div key={i} className="flex items-start justify-between gap-2 rounded-md border border-app-line-soft px-3 py-2">
                     <div className="min-w-0">
-                      <p className="text-[11px] leading-4 text-slate-700">{f.claim}</p>
+                      <p className="text-[11px] leading-4 text-app-body">{f.claim}</p>
                       {f.sourceIndex >= 0 && company.sources?.[f.sourceIndex] && (
                         <a
                           href={company.sources[f.sourceIndex].url}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-[#068270] hover:underline"
+                          className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-app-accent hover:underline"
                         >
                           <LuExternalLink className="text-[9px]" /> {company.sources[f.sourceIndex].title || "source"}
                         </a>
@@ -431,7 +431,7 @@ const CompanyStepPage = () => {
                   </div>
                 ))}
                 {!(company.recentSignals || []).length && (
-                  <p className="text-xs text-slate-400">No sourced claims recorded — sources were unavailable.</p>
+                  <p className="text-xs text-app-subtle">No sourced claims recorded — sources were unavailable.</p>
                 )}
               </div>
             </Panel>
@@ -446,25 +446,25 @@ const CompanyStepPage = () => {
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between gap-2 rounded-md border border-slate-100 px-3 py-2 transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/[0.04]"
+                  className="flex items-center justify-between gap-2 rounded-md border border-app-line-soft px-3 py-2 transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/[0.04]"
                 >
                   <div className="min-w-0">
-                    <div className="truncate text-xs font-medium text-slate-800">{s.title || s.url}</div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="truncate text-xs font-medium text-app-body-strong">{s.title || s.url}</div>
+                    <div className="text-[10px] text-app-muted">
                       {s.type} · fetched {s.fetchedAt ? new Date(s.fetchedAt).toLocaleDateString() : "—"}
                     </div>
                   </div>
-                  <LuExternalLink className="shrink-0 text-slate-400" />
+                  <LuExternalLink className="shrink-0 text-app-subtle" />
                 </a>
               ))}
               {!(company.sources || []).length && (
-                <p className="text-xs text-slate-400">No sources — this brief is AI-only.</p>
+                <p className="text-xs text-app-subtle">No sources — this brief is AI-only.</p>
               )}
             </div>
           </Panel>
 
           <Panel className="flex flex-wrap items-center gap-3 p-5">
-            <p className="flex-1 text-xs leading-5 text-slate-500">
+            <p className="flex-1 text-xs leading-5 text-app-muted">
               Step 4 saved. Finally, we turn your gaps and this company brief into a day-by-day plan with a tailored
               question bank.
             </p>

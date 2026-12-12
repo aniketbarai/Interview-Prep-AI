@@ -10,7 +10,7 @@ const Input = ({
     }
   return (
     <div className="">
-        <label className='text-[13px] text-slate-800'>{label}</label>
+        <label className='text-[13px] text-app-body-strong'>{label}</label>
         <div className="input-box">
             <input 
             type={

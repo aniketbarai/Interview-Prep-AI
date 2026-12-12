@@ -39,10 +39,11 @@ import { UserContext } from "../context/userContext";
 import Footer from "../components/layouts/Footer";
 import logo from "../assets/logo.png";
 
+// Numeric so each one can animate 0 → target. `suffix` carries the unit.
 const heroStats = [
-  { value: "10x", label: "Faster prep cycles" },
-  { value: "24/7", label: "AI interview support" },
-  { value: "90%", label: "Answer clarity boost" },
+  { value: 10, suffix: "x", label: "Faster prep cycles" },
+  { value: 24, suffix: "/7", label: "AI interview support" },
+  { value: 90, suffix: "%", label: "Answer clarity boost" },
 ];
 
 const NEW_FEATURES = [
@@ -106,86 +107,159 @@ const PROOF_POINTS = [
 ];
 
 const PROOF_METRICS = [
-  { value: 3, suffix: "s", label: "Feedback latency" },
+  { value: 3, decimals: 1, suffix: "s", label: "Feedback latency" },
   { value: 40, suffix: "+", label: "HR question bank" },
-  { value: 0, suffix: "", label: "Cramming required" },
+  { value: 100, suffix: "%", label: "Feedback coverage" },
 ];
 
-// Count-up that only starts once the section is on screen.
-const CountUp = ({ to, suffix = "", duration = 1400 }) => {
-  const [value, setValue] = useState(0);
-  const box = useRef(null);
+// ---------------------------------------------------------------------------
+// Count-up numbers: every figure on the page runs 0 → target the first time it
+// scrolls into view.
+//
+// Performance notes (the page already carries a lot of scroll motion):
+//   - ONE IntersectionObserver is shared by every counter, not one each.
+//   - Values are written straight to the node's textContent inside rAF, so the
+//     animation never triggers a React re-render — 15+ counters cost one frame
+//     budget, not fifteen component updates.
+//   - Each counter unobserves itself as soon as it has started.
+// ---------------------------------------------------------------------------
+const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+const counterStarters = new Map();
+let sharedCounterObserver = null;
+
+const getCounterObserver = () => {
+  if (typeof IntersectionObserver === "undefined") return null;
+  if (!sharedCounterObserver) {
+    sharedCounterObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const start = counterStarters.get(entry.target);
+          if (start) start();
+          counterStarters.delete(entry.target);
+          sharedCounterObserver.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.35 }
+    );
+  }
+  return sharedCounterObserver;
+};
+
+const CountUp = ({
+  to,
+  from = 0,
+  duration = 1200,
+  decimals = 0,
+  pad = 0,
+  prefix = "",
+  suffix = "",
+  className = "",
+}) => {
+  const numRef = useRef(null);
 
   useEffect(() => {
-    const node = box.current;
+    const node = numRef.current;
     if (!node) return undefined;
-    if (typeof IntersectionObserver === "undefined") {
-      setValue(to);
+
+    const fmt = (v) => {
+      const fixed = Number(v).toFixed(decimals);
+      return pad ? fixed.padStart(pad, "0") : fixed;
+    };
+
+    // Always start at the floor, never at the target.
+    node.textContent = fmt(from);
+
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    const observer = getCounterObserver();
+    if (reduced || !observer) {
+      node.textContent = fmt(to);
       return undefined;
     }
+
     let frame = 0;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-          setValue(to);
-          return;
-        }
-        const start = performance.now();
-        const tick = (now) => {
-          const p = Math.min((now - start) / duration, 1);
-          // easeOutExpo — fast out of the gate, settles gently
-          const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-          setValue(Math.round(eased * to));
-          if (p < 1) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 }
-    );
+    const start = () => {
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / duration, 1);
+        node.textContent = fmt(from + (to - from) * easeOutExpo(p));
+        if (p < 1) frame = requestAnimationFrame(tick);
+        else node.textContent = fmt(to);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    counterStarters.set(node, start);
     observer.observe(node);
+
     return () => {
-      observer.disconnect();
+      counterStarters.delete(node);
+      observer.unobserve(node);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [to, duration]);
+  }, [to, from, duration, decimals, pad]);
+
+  // Render the floor (padded) on the very first pass too, so the markup is
+  // correct without JS and there is no 0 → "00" flash before the effect runs.
+  const initial = pad
+    ? Number(from).toFixed(decimals).padStart(pad, "0")
+    : Number(from).toFixed(decimals);
 
   return (
-    <span ref={box}>
-      {value}
+    <span className={className}>
+      {prefix}
+      <span ref={numRef}>{initial}</span>
       {suffix}
     </span>
   );
 };
 
 // Types the sample answer out, the way the real product fills the box.
+// The text is written straight into the DOM on an interval instead of through
+// state: at one character per 18ms, a re-render per character is pure waste.
 const TypewriterAnswer = ({ text, active }) => {
-  const [shown, setShown] = useState(0);
-  const reduced = useRef(false);
+  const textRef = useRef(null);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    reduced.current =
+    const node = textRef.current;
+    if (!node) return undefined;
+
+    const reduced =
       typeof window !== "undefined" &&
-      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  }, []);
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-  useEffect(() => {
-    if (!active) return undefined;
-    if (reduced.current) {
-      setShown(text.length);
+    if (!active) {
+      node.textContent = "";
       return undefined;
     }
-    if (shown >= text.length) return undefined;
-    const id = setTimeout(() => setShown((n) => n + 1), 18);
-    return () => clearTimeout(id);
-  }, [active, shown, text.length]);
+    if (reduced) {
+      node.textContent = text;
+      setDone(true);
+      return undefined;
+    }
 
-  const done = shown >= text.length;
+    let i = 0;
+    node.textContent = "";
+    setDone(false);
+    const id = setInterval(() => {
+      i += 1;
+      node.textContent = text.slice(0, i);
+      if (i >= text.length) {
+        clearInterval(id);
+        setDone(true);
+      }
+    }, 18);
+    return () => clearInterval(id);
+  }, [active, text]);
 
   return (
     <span>
-      {text.slice(0, shown)}
+      <span ref={textRef} />
       {!done && (
         <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[2px] animate-pulse bg-[#5eead4]" />
       )}
@@ -320,7 +394,7 @@ const MobileShowcase = ({ onStart }) => {
             >
               <motion.div
                 variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#08A48D]/25 bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#068270] shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#08A48D]/25 bg-app-surface px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-app-accent shadow-xs"
               >
                 <LuSmartphone className="text-xs" />
                 Works on the phone
@@ -328,7 +402,7 @@ const MobileShowcase = ({ onStart }) => {
 
               <motion.h2
                 variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
-                className="mt-4 text-2xl font-semibold leading-[1.15] tracking-tight text-slate-950 text-balance sm:text-[2.1rem]"
+                className="mt-4 text-2xl font-semibold leading-[1.15] tracking-tight text-app-heading-strong text-balance sm:text-[2.1rem]"
               >
                 Your whole prep library,{" "}
                 <span className="bg-[linear-gradient(135deg,#08A48D_0%,#0bc2a7_55%,#057a69_100%)] bg-clip-text text-transparent">
@@ -338,7 +412,7 @@ const MobileShowcase = ({ onStart }) => {
 
               <motion.p
                 variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
-                className="mt-3 max-w-lg text-sm leading-6 text-slate-600 sm:text-[15px]"
+                className="mt-3 max-w-lg text-sm leading-6 text-app-muted-strong sm:text-[15px]"
               >
                 Deep answers are long by design — that is where the learning is.
                 So the reading experience is built for a thumb: indexed questions,
@@ -353,12 +427,12 @@ const MobileShowcase = ({ onStart }) => {
                     variants={{ hidden: { opacity: 0, x: -14 }, show: { opacity: 1, x: 0 } }}
                     className="group flex gap-3"
                   >
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#08A48D]/20 bg-white text-[#068270] shadow-xs transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#08A48D]/20 bg-app-surface text-app-accent shadow-xs transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md">
                       <point.icon className="text-sm" />
                     </span>
                     <div>
-                      <p className="text-[13.5px] font-semibold text-slate-900">{point.title}</p>
-                      <p className="mt-0.5 text-[12.5px] leading-5 text-slate-600">{point.body}</p>
+                      <p className="text-[13.5px] font-semibold text-app-heading">{point.title}</p>
+                      <p className="mt-0.5 text-[12.5px] leading-5 text-app-muted-strong">{point.body}</p>
                     </div>
                   </motion.li>
                 ))}
@@ -376,7 +450,7 @@ const MobileShowcase = ({ onStart }) => {
                   Open my workspace
                   <LuArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-app-muted">
                   Mobile, tablet and desktop — same data
                 </span>
               </motion.div>
@@ -448,14 +522,14 @@ const MobileShowcase = ({ onStart }) => {
                 whileInView={{ opacity: 1, x: 0, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 220, damping: 20, delay: 0.5 }}
-                className="absolute -right-4 top-[16%] hidden items-center gap-2 rounded-xl border border-slate-200 bg-white/95 px-2.5 py-2 shadow-lg backdrop-blur sm:flex"
+                className="absolute -right-4 top-[16%] hidden items-center gap-2 rounded-xl border border-app-line bg-app-surface px-2.5 py-2 shadow-lg backdrop-blur sm:flex"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#068270] ring-1 ring-[#08A48D]/25">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-[#08A48D]/25">
                   <LuBookmark className="text-[11px]" />
                 </span>
                 <div className="leading-tight">
-                  <div className="text-[11px] font-semibold text-slate-900">Pinned</div>
-                  <div className="text-[9px] text-slate-500">syncs across devices</div>
+                  <div className="text-[11px] font-semibold text-app-heading">Pinned</div>
+                  <div className="text-[9px] text-app-muted">syncs across devices</div>
                 </div>
               </motion.div>
             </motion.div>
@@ -469,6 +543,9 @@ const MobileShowcase = ({ onStart }) => {
 const HrRoundProof = ({ onStart }) => {
   const sectionRef = useRef(null);
   const [typed, setTyped] = useState(false);
+  // Drives the looping "streaming" pulse: infinite opacity animations keep the
+  // compositor busy forever, so the loop only runs while the band is visible.
+  const [inView, setInView] = useState(false);
 
   // Scroll-linked parallax: the two halves drift in opposite directions.
   const { scrollYProgress } = useScroll({
@@ -490,10 +567,8 @@ const HrRoundProof = ({ onStart }) => {
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setTyped(true);
-          observer.disconnect();
-        }
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) setTyped(true);
       },
       { threshold: 0.25 }
     );
@@ -502,7 +577,7 @@ const HrRoundProof = ({ onStart }) => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#080d13] py-14 sm:py-20">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[#0b1016] py-14 sm:py-20">
       {/* Decorative layers sit on the band itself so they span the viewport,
           not a floating rectangle inside the content container. */}
       <motion.div
@@ -533,7 +608,7 @@ const HrRoundProof = ({ onStart }) => {
         {/* Hard 50/50 from lg up; single column (visual first) below that. */}
         <div className="relative grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
           {/* LEFT — the product, proving it */}
-          <motion.div style={{ y: visualY }} className="relative order-1 xl:pr-6">
+          <motion.div style={{ y: visualY }} className="relative order-1 will-change-transform">
             <motion.div
               initial={{ opacity: 0, y: 36, rotateX: 10, scale: 0.96 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
@@ -550,7 +625,7 @@ const HrRoundProof = ({ onStart }) => {
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80 sm:h-2 sm:w-2" />
                   <div className="ml-1.5 flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-0.5 sm:ml-2">
                     <LuMic className="text-[10px] text-[#5eead4]" />
-                    <span className="text-[9px] font-medium tracking-wide text-slate-400 sm:text-[10px]">
+                    <span className="text-[9px] font-medium tracking-wide text-app-subtle sm:text-[10px]">
                       HR Round · live
                     </span>
                   </div>
@@ -574,13 +649,17 @@ const HrRoundProof = ({ onStart }) => {
                 {/* Explanation layer over the answer box: the product shows its reasoning */}
                 <div className="border-t border-white/[0.07] bg-slate-950/95 px-2.5 py-3 sm:px-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-app-muted">
                       <LuQuote className="text-[#5eead4]" />
                       Your answer
                     </span>
                     <motion.span
-                      animate={{ opacity: [0.55, 1, 0.55] }}
-                      transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                      animate={inView ? { opacity: [0.55, 1, 0.55] } : { opacity: 0.8 }}
+                      transition={
+                        inView
+                          ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
+                          : { duration: 0.2 }
+                      }
                       className="inline-flex items-center gap-1 text-[10px] font-medium text-[#5eead4]"
                     >
                       <LuSparkles className="text-[11px]" />
@@ -601,35 +680,12 @@ const HrRoundProof = ({ onStart }) => {
                         className="flex items-start gap-1.5 rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-1.5"
                       >
                         <LuCircleCheck className="mt-0.5 shrink-0 text-[11px] text-[#5eead4]" />
-                        <span className="text-[10px] leading-[1.45] text-slate-400">{point}</span>
+                        <span className="text-[10px] leading-[1.45] text-app-subtle">{point}</span>
                       </motion.div>
                     ))}
                   </div>
                 </div>
               </div>
-
-              {/* Companion phone on wide screens: the same session in your hand.
-                  Hidden below xl so it never collides with the copy column. */}
-              <motion.div
-                initial={{ opacity: 0, y: 28, rotate: 8, scale: 0.9 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 5, scale: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ type: "spring", stiffness: 140, damping: 20, delay: 0.25 }}
-                className="pointer-events-none absolute -bottom-10 -right-6 hidden w-[118px] xl:block"
-              >
-                <div className="rounded-[1.6rem] border border-white/15 bg-[#0b1016] p-[2px] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)]">
-                  <div className="relative overflow-hidden rounded-[1.45rem] bg-[#05070a]">
-                    <div className="absolute left-1/2 top-[3px] z-10 h-[5px] w-[24px] -translate-x-1/2 rounded-full bg-black" />
-                    <img
-                      src={MOBILE_QA_DEMO}
-                      alt="The same question set on a phone"
-                      loading="lazy"
-                      decoding="async"
-                      className="block w-full"
-                    />
-                  </div>
-                </div>
-              </motion.div>
 
               {/* Floating score chip — breaks the frame for depth */}
               <motion.div
@@ -644,14 +700,14 @@ const HrRoundProof = ({ onStart }) => {
                 </span>
                 <div className="leading-tight">
                   <div className="text-[11px] font-semibold text-white">Structure improving</div>
-                  <div className="text-[9px] text-slate-400">situation → action → result</div>
+                  <div className="text-[9px] text-app-subtle">situation → action → result</div>
                 </div>
               </motion.div>
             </motion.div>
           </motion.div>
 
           {/* RIGHT — the pitch (content is exactly half the row) */}
-          <motion.div style={{ y: copyY }} className="order-2">
+          <motion.div style={{ y: copyY }} className="order-2 will-change-transform">
             <motion.div
               initial="hidden"
               whileInView="show"
@@ -678,7 +734,7 @@ const HrRoundProof = ({ onStart }) => {
 
               <motion.p
                 variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
-                className="mt-3 text-sm leading-6 text-slate-400 sm:text-[15px]"
+                className="mt-3 text-sm leading-6 text-app-subtle sm:text-[15px]"
               >
                 The HR Round reads the answer you actually wrote, not the one it
                 expected. It grades clarity, structure and evidence, then hands
@@ -714,10 +770,14 @@ const HrRoundProof = ({ onStart }) => {
               >
                 {PROOF_METRICS.map((metric) => (
                   <div key={metric.label} className="px-3 py-3 text-center">
-                    <div className="text-lg font-semibold tracking-tight text-white sm:text-xl">
-                      <CountUp to={metric.value} suffix={metric.suffix} />
+                    <div className="text-lg font-semibold tracking-tight text-white tabular-nums sm:text-xl">
+                      <CountUp
+                        to={metric.value}
+                        decimals={metric.decimals || 0}
+                        suffix={metric.suffix}
+                      />
                     </div>
-                    <div className="mt-0.5 text-[10px] leading-tight text-slate-500">
+                    <div className="mt-0.5 text-[10px] leading-tight text-app-muted">
                       {metric.label}
                     </div>
                   </div>
@@ -736,7 +796,7 @@ const HrRoundProof = ({ onStart }) => {
                   Try an HR round
                   <LuArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500">
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-app-muted">
                   <LuClock className="text-xs" />
                   First question takes 90 seconds
                 </span>
@@ -811,7 +871,7 @@ const FeatureCard = ({
         transformPerspective: 950,
       }}
       whileHover={{ y: -5 }}
-      className="group relative overflow-hidden rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs transition-colors duration-300 hover:border-[#08A48D]/50 hover:shadow-[0_18px_40px_-14px_rgba(8,164,141,0.22)]"
+      className="group relative overflow-hidden rounded-xl border border-app-line bg-app-surface p-4 shadow-xs transition-colors duration-300 hover:border-[#08A48D]/50 hover:shadow-[0_18px_40px_-14px_rgba(8,164,141,0.22)]"
     >
       {/* Dynamic cursor spotlight overlay */}
       <motion.div
@@ -821,7 +881,7 @@ const FeatureCard = ({
       />
 
       {/* Sweeping top laser accent bar */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] overflow-hidden bg-slate-100">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] overflow-hidden bg-app-surface-3">
         <div className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#08A48D] via-[#0dc4a8] to-teal-400 transition-transform duration-500 ease-out group-hover:scale-x-100" />
       </div>
 
@@ -840,8 +900,8 @@ const FeatureCard = ({
           className="absolute right-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm shadow-red-600/30"
         >
           <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-80" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-app-surface opacity-80" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-app-surface" />
           </span>
           New
         </motion.span>
@@ -853,36 +913,36 @@ const FeatureCard = ({
           <motion.div
             whileHover={{ scale: 1.12, rotate: -6 }}
             transition={{ type: "spring", stiffness: 400, damping: 16 }}
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#08A48D]/10 font-mono text-xs font-bold text-[#08A48D] ring-1 ring-[#08A48D]/25 transition-colors duration-300 group-hover:bg-[#08A48D] group-hover:text-white group-hover:ring-[#08A48D]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#08A48D]/10 font-mono text-xs font-bold tabular-nums text-[#08A48D] ring-1 ring-[#08A48D]/25 transition-colors duration-300 group-hover:bg-[#08A48D] group-hover:text-white group-hover:ring-[#08A48D]"
           >
-            {badgeText}
+            <CountUp to={Number(badgeText) || 0} pad={2} duration={800} />
           </motion.div>
 
           {tag && (
-            <span className="rounded-md border border-[#08A48D]/25 bg-[#08A48D]/10 px-2 py-0.5 text-[11px] font-semibold text-[#068270] transition-colors duration-300 group-hover:border-[#08A48D]/40 group-hover:bg-[#08A48D]/15">
+            <span className="rounded-md border border-[#08A48D]/25 bg-[#08A48D]/10 px-2 py-0.5 text-[11px] font-semibold text-app-accent transition-colors duration-300 group-hover:border-[#08A48D]/40 group-hover:bg-[#08A48D]/15">
               {tag}
             </span>
           )}
         </div>
 
-        <h3 className="text-base font-semibold text-slate-950 transition-colors duration-200 group-hover:text-[#066d5e]">
+        <h3 className="text-base font-semibold text-app-heading-strong transition-colors duration-200 group-hover:text-[#066d5e]">
           {title}
         </h3>
 
-        <p className="mt-1.5 text-sm leading-5 text-slate-600">
+        <p className="mt-1.5 text-sm leading-5 text-app-muted-strong">
           {description}
         </p>
 
         {previewQ && (
-          <div className="mt-3 rounded-lg border border-slate-200/80 bg-slate-50/90 px-3 py-2 text-xs transition-all duration-300 group-hover:border-[#08A48D]/30 group-hover:bg-[#08A48D]/[0.04]">
-            <p className="font-medium text-slate-800">
-              <span className="mr-1.5 inline-block rounded bg-[#08A48D]/15 px-1 py-0.5 font-mono text-[11px] font-bold text-[#068270]">
+          <div className="mt-3 rounded-lg border border-app-line bg-app-surface-2 px-3 py-2 text-xs transition-all duration-300 group-hover:border-[#08A48D]/30 group-hover:bg-[#08A48D]/[0.04]">
+            <p className="font-medium text-app-body-strong">
+              <span className="mr-1.5 inline-block rounded bg-[#08A48D]/15 px-1 py-0.5 font-mono text-[11px] font-bold text-app-accent">
                 Q
               </span>
               {previewQ}
             </p>
-            <p className="mt-1 text-slate-500">
-              <span className="mr-1.5 inline-block rounded bg-slate-200/80 px-1 py-0.5 font-mono text-[11px] font-bold text-slate-700">
+            <p className="mt-1 text-app-muted">
+              <span className="mr-1.5 inline-block rounded bg-app-fill px-1 py-0.5 font-mono text-[11px] font-bold text-app-body">
                 A
               </span>
               {previewA}
@@ -894,6 +954,8 @@ const FeatureCard = ({
   );
 };
 
+/* The marketing page is light by design and carries its own dark bands, so it
+   pins the light palette: it looks the same whichever app theme is active. */
 const LandingPage = () => {
   const { user, clearUser } = useContext(UserContext);
   const navigate = useNavigate();
@@ -1002,7 +1064,7 @@ const LandingPage = () => {
         )}
       </AnimatePresence>
 
-      <div className="relative min-h-screen overflow-x-hidden bg-white">
+      <div className="theme-light relative min-h-screen overflow-x-hidden bg-app-surface">
         {/* Subtle grid + teal top wash */}
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[560px]"
@@ -1022,7 +1084,7 @@ const LandingPage = () => {
         />
 
         {/* Compact Unified Navbar */}
-        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-app-line bg-app-surface backdrop-blur-md">
           <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between px-4 sm:px-6">
             {/* Brand Logo */}
             <a
@@ -1041,7 +1103,7 @@ const LandingPage = () => {
             <nav className="hidden items-center gap-6 md:flex">
               <a
                 href="#features"
-                className="group relative py-1 text-sm font-medium text-slate-600 transition-colors hover:text-slate-950"
+                className="group relative py-1 text-sm font-medium text-app-muted-strong transition-colors hover:text-app-heading-strong"
               >
                 <span>Features</span>
                 <span className="absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#08A48D] transition-transform duration-300 ease-out group-hover:scale-x-100" />
@@ -1056,7 +1118,7 @@ const LandingPage = () => {
                   }
                   navigate("/career-assistant");
                 }}
-                className="group relative py-1 text-sm font-medium text-slate-600 transition-colors hover:text-slate-950"
+                className="group relative py-1 text-sm font-medium text-app-muted-strong transition-colors hover:text-app-heading-strong"
               >
                 <span>Career Assistant</span>
                 <span className="absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#08A48D] transition-transform duration-300 ease-out group-hover:scale-x-100" />
@@ -1091,7 +1153,7 @@ const LandingPage = () => {
                     onClick={handleLogout}
                     title="Logout"
                     aria-label="Logout"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-app-line bg-app-surface text-app-muted-strong transition-colors hover:border-red-200 dark:border-red-800/70 hover:bg-red-50 dark:bg-red-950/45 hover:text-red-600 dark:text-red-400"
                   >
                     <LuLogOut className="text-base" />
                   </button>
@@ -1104,7 +1166,7 @@ const LandingPage = () => {
                       setCurrentPage("login");
                       setOpenAuthModal(true);
                     }}
-                    className="inline-flex h-8 items-center rounded-lg px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950"
+                    className="inline-flex h-8 items-center rounded-lg px-3 text-sm font-medium text-app-body transition-colors hover:bg-app-surface-3 hover:text-app-heading-strong"
                   >
                     Log in
                   </button>
@@ -1133,12 +1195,12 @@ const LandingPage = () => {
               transition={{ duration: 0.45, ease: "easeOut" }}
               className="max-w-2xl"
             >
-              <div className="mb-3 inline-flex items-center gap-1.5 rounded-md border border-[#08A48D]/25 bg-[#08A48D]/10 px-2.5 py-0.5 text-xs font-semibold text-[#068270]">
+              <div className="mb-3 inline-flex items-center gap-1.5 rounded-md border border-[#08A48D]/25 bg-[#08A48D]/10 px-2.5 py-0.5 text-xs font-semibold text-app-accent">
                 <LuSparkles />
                 <span>AI-powered interview prep</span>
               </div>
 
-              <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-slate-950 text-balance sm:text-5xl lg:text-[3.4rem]">
+              <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-app-heading-strong text-balance sm:text-5xl lg:text-[3.4rem]">
                 A Smarter Way to Build Your{" "}
                 <span className="bg-[linear-gradient(135deg,#08A48D_0%,#0bc2a7_50%,#057a69_100%)] bg-clip-text text-transparent animate-text-shine">
                   Career Advantage
@@ -1146,13 +1208,13 @@ const LandingPage = () => {
                 .
               </h1>
 
-              <p className="mt-3.5 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
+              <p className="mt-3.5 max-w-xl text-sm leading-6 text-app-muted-strong sm:text-base">
                 Discover your strengths, bridge your skill gaps, explore
                 opportunities, and prepare for the future of work — all in one
                 intelligent workspace.
               </p>
 
-              <p className="mt-2.5 max-w-xl text-sm font-medium leading-6 text-slate-800 sm:text-base">
+              <p className="mt-2.5 max-w-xl text-sm font-medium leading-6 text-app-body-strong sm:text-base">
                 Your ambition deserves a strategy.
               </p>
 
@@ -1176,7 +1238,7 @@ const LandingPage = () => {
                     }
                     navigate("/career-assistant");
                   }}
-                  className="group inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 transition-colors hover:border-[#08A48D] hover:text-[#068270]"
+                  className="group inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-app-line-strong bg-app-surface px-4 text-sm font-medium text-app-body-strong transition-colors hover:border-[#08A48D] hover:text-app-accent"
                 >
                   AI Career Assistant Hub
                   <LuArrowRight className="transition-transform group-hover:translate-x-0.5" />
@@ -1184,20 +1246,20 @@ const LandingPage = () => {
 
                 <a
                   href="#features"
-                  className="inline-flex h-10 items-center justify-center rounded-lg px-3 text-sm font-medium text-slate-600 transition-colors hover:text-[#08A48D]"
+                  className="inline-flex h-10 items-center justify-center rounded-lg px-3 text-sm font-medium text-app-muted-strong transition-colors hover:text-[#08A48D]"
                 >
                   Explore features
                 </a>
               </div>
 
               {/* Trust row */}
-              <ul className="mt-6 grid gap-x-4 gap-y-2.5 border-t border-slate-200 pt-4 sm:grid-cols-3">
+              <ul className="mt-6 grid gap-x-4 gap-y-2.5 border-t border-app-line pt-4 sm:grid-cols-3">
                 {featuredStats.map(({ icon: Icon, text }) => (
                   <li key={text} className="flex items-center gap-2">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D]">
                       <Icon className="text-sm" />
                     </span>
-                    <span className="text-xs font-medium leading-4 text-slate-700">
+                    <span className="text-xs font-medium leading-4 text-app-body">
                       {text}
                     </span>
                   </li>
@@ -1280,14 +1342,14 @@ const LandingPage = () => {
 
             {/* Scroll-scrubbed progress rail */}
             <div className="mb-5 flex items-center gap-3">
-              <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-slate-100">
+              <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-app-surface-3">
                 <motion.div
                   style={{ scaleX: clampedScale, transformOrigin: "0% 50%" }}
                   className="h-full w-full bg-gradient-to-r from-[#08A48D] via-[#0dc4a8] to-teal-400"
                 />
               </div>
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-                {allFeatures.length} Modules
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-app-subtle">
+                <CountUp to={allFeatures.length} pad={2} duration={900} /> Modules
               </span>
             </div>
 
@@ -1298,12 +1360,12 @@ const LandingPage = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.45, ease: "easeOut" }}
-              className="mb-6 flex flex-col gap-3 border-b border-slate-200 pb-5 lg:flex-row lg:items-end lg:justify-between"
+              className="mb-6 flex flex-col gap-3 border-b border-app-line pb-5 lg:flex-row lg:items-end lg:justify-between"
             >
               <div className="max-w-2xl">
                 <motion.div
                   whileHover={{ scale: 1.03 }}
-                  className="mb-2 inline-flex items-center gap-1.5 rounded-md border border-[#08A48D]/25 bg-[#08A48D]/10 px-2.5 py-0.5 text-xs font-semibold text-[#068270] shadow-2xs"
+                  className="mb-2 inline-flex items-center gap-1.5 rounded-md border border-[#08A48D]/25 bg-[#08A48D]/10 px-2.5 py-0.5 text-xs font-semibold text-app-accent shadow-2xs"
                 >
                   <motion.span
                     animate={{ rotate: [0, -12, 12, 0] }}
@@ -1320,7 +1382,7 @@ const LandingPage = () => {
                   <span>Core Platform Capabilities</span>
                 </motion.div>
 
-                <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+                <h2 className="text-2xl font-semibold tracking-tight text-app-heading-strong sm:text-3xl">
                   A polished prep system,{" "}
                   <span className="bg-gradient-to-r from-slate-950 via-[#08A48D] to-[#067a68] bg-clip-text text-transparent">
                     not just a question generator
@@ -1328,7 +1390,7 @@ const LandingPage = () => {
                 </h2>
               </div>
 
-              <p className="max-w-md text-sm leading-5 text-slate-600">
+              <p className="max-w-md text-sm leading-5 text-app-muted-strong">
                 Built to feel like a modern SaaS product with clean hierarchy,
                 focused prep tools, subtle motion, and strong visual feedback.
               </p>
@@ -1366,7 +1428,7 @@ const LandingPage = () => {
 
           {/* Closing band — full-bleed, mirrors the band above so the page
               closes on the same edge-to-edge rhythm it built up. */}
-          <section className="relative overflow-hidden bg-slate-950 py-12 sm:py-16">
+          <section className="relative overflow-hidden bg-[#0b1016] py-14 sm:py-20">
             <div
               className="pointer-events-none absolute -right-32 -top-32 h-[26rem] w-[26rem] rounded-full blur-[120px]"
               style={{ backgroundColor: "rgba(8, 164, 141, 0.34)" }}
@@ -1397,7 +1459,7 @@ const LandingPage = () => {
                   <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                     Built to feel calm, premium, and ready for production.
                   </h2>
-                  <p className="mt-2 max-w-2xl text-sm leading-5 text-slate-400">
+                  <p className="mt-2 max-w-2xl text-sm leading-5 text-app-subtle">
                     The interface now uses consistent cards, soft surfaces, glass
                     effects where appropriate, stronger spacing, and motion that
                     guides attention without overwhelming the user.
@@ -1420,10 +1482,10 @@ const LandingPage = () => {
                       className="flex items-center justify-between px-4 py-3"
                     >
                       <div>
-                        <div className="text-lg font-semibold text-white">
-                          {stat.value}
+                        <div className="text-lg font-semibold tabular-nums text-white">
+                          <CountUp to={stat.value} suffix={stat.suffix} duration={1100} />
                         </div>
-                        <div className="text-xs text-slate-400">
+                        <div className="text-xs text-app-subtle">
                           {stat.label}
                         </div>
                       </div>

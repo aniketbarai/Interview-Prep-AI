@@ -80,10 +80,10 @@ const CreateSessionForm = ({ onClose }) => {
         </div>
 
         <div className="min-w-0">
-          <h3 className="text-2xl font-semibold tracking-tight text-slate-950">
+          <h3 className="text-2xl font-semibold tracking-tight text-app-heading-strong">
             Start a new interview session
           </h3>
-          <p className="mt-2 text-sm leading-6 text-slate-500">
+          <p className="mt-2 text-sm leading-6 text-app-muted">
             Generate tailored questions and answers based on your target role, experience, and focus areas.
           </p>
         </div>
@@ -125,13 +125,13 @@ const CreateSessionForm = ({ onClose }) => {
             value={formData.description}
             onChange={({ target }) => handleChange("description", target.value)}
             placeholder="Add goals, target companies, or preferences..."
-            className="min-h-[112px] w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-sm text-slate-900 shadow-[0_12px_30px_-22px_rgba(15,23,42,0.25)] outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-[#0dc4a8] focus:ring-4 focus:ring-[#08A48D]/15"
+            className="min-h-[112px] w-full rounded-2xl border border-app-line bg-app-surface px-4 py-3 text-sm text-app-heading shadow-[0_12px_30px_-22px_rgba(15,23,42,0.25)] outline-none transition-all duration-200 placeholder:text-app-subtle focus:border-[#0dc4a8] focus:ring-4 focus:ring-[#08A48D]/15"
           />
         </div>
 
         {/* Error Notification Block */}
         {error && (
-          <p className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          <p className="rounded-2xl border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/45 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
             {error}
           </p>
         )}

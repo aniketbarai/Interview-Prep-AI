@@ -9,7 +9,7 @@ import CareerAssistantPageLayout from "../../../components/layouts/CareerAssista
 
 const ErrorBox = ({ message }) =>
   message ? (
-    <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-3 text-xs font-medium text-rose-700 flex items-center gap-2">
+    <div className="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/45 p-3 text-xs font-medium text-rose-700 dark:text-rose-300 flex items-center gap-2">
       <LuInfo className="shrink-0" />
       <span className="break-words">{message}</span>
     </div>
@@ -18,27 +18,27 @@ const ErrorBox = ({ message }) =>
 const ContextInputs = ({ role, setRole, experience, setExperience, subject, setSubject, subjectLabel = "Focus Area" }) => (
   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
     <div>
-      <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Target Role</label>
+      <label className="block text-[10px] font-bold text-app-subtle uppercase tracking-wider mb-1">Target Role</label>
       <input
-        className="w-full text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 transition-colors"
+        className="w-full text-xs text-app-heading bg-app-surface-2 border border-app-line rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 transition-colors"
         value={role}
         onChange={(e) => setRole(e.target.value)}
         placeholder="e.g., HR Generalist"
       />
     </div>
     <div>
-      <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Experience (yrs)</label>
+      <label className="block text-[10px] font-bold text-app-subtle uppercase tracking-wider mb-1">Experience (yrs)</label>
       <input
-        className="w-full text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 transition-colors"
+        className="w-full text-xs text-app-heading bg-app-surface-2 border border-app-line rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 transition-colors"
         value={experience}
         onChange={(e) => setExperience(e.target.value)}
         placeholder="e.g., 3"
       />
     </div>
     <div>
-      <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">{subjectLabel}</label>
+      <label className="block text-[10px] font-bold text-app-subtle uppercase tracking-wider mb-1">{subjectLabel}</label>
       <input
-        className="w-full text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 transition-colors"
+        className="w-full text-xs text-app-heading bg-app-surface-2 border border-app-line rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 transition-colors"
         value={subject}
         onChange={(e) => setSubject(e.target.value)}
         placeholder="e.g., Behavioral / Leadership"
@@ -52,7 +52,7 @@ const FunLoader = ({ text }) => (
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     exit={{ opacity: 0 }}
-    className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm text-center py-10"
+    className="bg-app-surface border border-app-line rounded-2xl p-6 shadow-sm text-center py-10"
   >
     <span className="inline-block animate-pulse bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent font-semibold text-sm">
       {text}
@@ -135,7 +135,7 @@ const HRInterviewerPage = () => {
       <CareerAssistantPageLayout title="HR Round" subtitle="Answer real HR questions one by one and get instant, honest feedback.">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+            <div className="bg-app-surface border border-app-line rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
               {!question ? (
                 <>
                   <button
@@ -152,20 +152,20 @@ const HRInterviewerPage = () => {
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Question {currentIndex + 1}</span>
-                    <span className="px-2 py-0.5 bg-slate-100 text-slate-700 font-bold text-[10px] rounded border border-slate-200 uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-app-subtle uppercase tracking-widest">Question {currentIndex + 1}</span>
+                    <span className="px-2 py-0.5 bg-app-surface-3 text-app-body font-bold text-[10px] rounded border border-app-line uppercase tracking-wider">
                       {question.category}
                     </span>
                   </div>
-                  <h4 className="text-base font-bold text-slate-900 bg-slate-50 border border-slate-100 p-4 rounded-xl leading-6 break-words whitespace-normal">
+                  <h4 className="text-base font-bold text-app-heading bg-app-surface-2 border border-app-line-soft p-4 rounded-xl leading-6 break-words whitespace-normal">
                     {question.text}
                   </h4>
                   {technicalRequirements?.length > 0 && (
                     <div className="space-y-1 pt-2">
-                      <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Keep in Mind</h5>
+                      <h5 className="text-[10px] font-bold text-app-subtle uppercase tracking-wider">Keep in Mind</h5>
                       <ul className="space-y-1">
                         {technicalRequirements.map((r, i) => (
-                          <li key={i} className="text-xs text-slate-600 flex items-start gap-1">
+                          <li key={i} className="text-xs text-app-muted-strong flex items-start gap-1">
                             <span>•</span>
                             <span className="break-words">{r}</span>
                           </li>
@@ -181,15 +181,15 @@ const HRInterviewerPage = () => {
           </div>
 
           <div className="lg:col-span-7 min-w-0">
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
+            <div className="bg-app-surface border border-app-line rounded-2xl p-4 sm:p-5 shadow-sm">
               {question ? (
                 <form onSubmit={submit} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Your Answer</label>
+                    <label className="block text-xs font-semibold text-app-body uppercase tracking-wider mb-2">Your Answer</label>
                     <textarea
                       value={answer}
                       onChange={(e) => setAnswer(e.target.value)}
-                      className="w-full text-sm text-slate-900 bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 min-h-[140px] resize-none transition-all break-words"
+                      className="w-full text-sm text-app-heading bg-app-surface-2 border border-app-line rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 min-h-[140px] resize-none transition-all break-words"
                       placeholder="Type your answer as you would say it in an interview..."
                     />
                   </div>
@@ -202,7 +202,7 @@ const HRInterviewerPage = () => {
                   </button>
                 </form>
               ) : (
-                <p className="text-sm text-slate-400 text-center py-6 border-2 border-dashed border-slate-100 rounded-xl">
+                <p className="text-sm text-app-subtle text-center py-6 border-2 border-dashed border-app-line-soft rounded-xl">
                   Start the round on the left to get your first question.
                 </p>
               )}
@@ -217,8 +217,8 @@ const HRInterviewerPage = () => {
 
               {!loading && evaluation && (
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="mt-5 space-y-4">
-                  <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-4">
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Feedback</h4>
+                  <div className="bg-app-surface border border-app-line rounded-2xl p-5 shadow-sm space-y-4">
+                    <h4 className="text-xs font-bold text-app-subtle uppercase tracking-wider">Feedback</h4>
 
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                       {[
@@ -228,25 +228,25 @@ const HRInterviewerPage = () => {
                         ["communication", "Comms"],
                         ["overallImpression", "Overall"],
                       ].map(([k, label]) => (
-                        <div key={k} className="rounded-xl border border-slate-200/60 bg-slate-50/50 p-2.5 text-center">
-                          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">{label}</div>
-                          <div className="mt-1 text-base font-bold text-slate-900">
+                        <div key={k} className="rounded-xl border border-app-line bg-app-surface-2 p-2.5 text-center">
+                          <div className="text-[10px] font-bold text-app-subtle uppercase tracking-wider truncate">{label}</div>
+                          <div className="mt-1 text-base font-bold text-app-heading">
                             {evaluation?.scores?.[k] ?? 0}
-                            <span className="text-[10px] text-slate-400 font-medium">/10</span>
+                            <span className="text-[10px] text-app-subtle font-medium">/10</span>
                           </div>
                         </div>
                       ))}
                     </div>
 
-                    <div className="bg-slate-50 border border-slate-200/60 rounded-xl p-4">
-                      <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">What we noticed</h5>
-                      <p className="text-sm text-slate-700 leading-6 break-words">{evaluation?.feedback}</p>
+                    <div className="bg-app-surface-2 border border-app-line rounded-xl p-4">
+                      <h5 className="text-xs font-bold text-app-muted uppercase tracking-wider mb-1">What we noticed</h5>
+                      <p className="text-sm text-app-body leading-6 break-words">{evaluation?.feedback}</p>
                     </div>
 
                     {improvedAnswerExample && (
                       <div className="space-y-1.5">
-                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider">A Stronger Answer</h5>
-                        <div className="text-xs leading-6 text-slate-800 bg-white border border-slate-100 p-4 rounded-xl whitespace-pre-wrap break-words shadow-inner">
+                        <h5 className="text-xs font-bold text-app-subtle uppercase tracking-wider">A Stronger Answer</h5>
+                        <div className="text-xs leading-6 text-app-body-strong bg-app-surface border border-app-line-soft p-4 rounded-xl whitespace-pre-wrap break-words shadow-inner">
                           {improvedAnswerExample}
                         </div>
                       </div>

@@ -44,24 +44,24 @@ const Modal = ({
         exit={{ opacity: 0, scale: 0.98, y: 6 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         className={`
-          relative
-          w-full
-          ${maxWidth}
-          max-h-[85svh]
-          sm:max-h-[85dvh]
-          bg-white
-          border border-slate-200/60
-          shadow-[0_32px_90px_-20px_rgba(15,23,42,0.35)]
-          rounded-[24px]
-          overflow-hidden
-          overflow-x-hidden
-          flex flex-col
-        `}
+ relative
+ w-full
+ ${maxWidth}
+ max-h-[85svh]
+ sm:max-h-[85dvh]
+ bg-app-surface
+ border border-app-line
+ shadow-[0_32px_90px_-20px_rgba(15,23,42,0.35)]
+ rounded-[24px]
+ overflow-hidden
+ overflow-x-hidden
+ flex flex-col
+ `}
         onClick={(e) => e.stopPropagation()} 
       >
         {!hideHeader && (
-          <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-slate-100">
-            <h3 className="text-base md:text-lg font-semibold text-slate-900 tracking-tight">
+          <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-app-line-soft">
+            <h3 className="text-base md:text-lg font-semibold text-app-heading tracking-tight">
               {title}
             </h3>
           </div>
@@ -70,15 +70,15 @@ const Modal = ({
         <button
           type="button"
           className="
-            absolute top-4 right-4 z-20
-            text-slate-400 
-            hover:bg-slate-100 
-            hover:text-slate-800 
-            rounded-full 
-            w-8 h-8 
-            flex items-center justify-center
-            transition-colors duration-200
-          "
+ absolute top-4 right-4 z-20
+ text-app-subtle 
+ hover:bg-app-surface-3 
+ hover:text-app-body-strong 
+ rounded-full 
+ w-8 h-8 
+ flex items-center justify-center
+ transition-colors duration-200
+ "
           onClick={onClose}
           aria-label="Close modal"
         >

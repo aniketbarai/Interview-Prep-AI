@@ -155,9 +155,9 @@ const SkillAnalyzerPage = () => {
                 type="button"
                 onClick={() => setTab("upload")}
                 className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-                  tab === "upload"
-                    ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-[#068270]"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+ tab === "upload"
+                    ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-app-accent"
+                    : "border-app-line bg-app-surface text-app-muted-strong hover:border-app-line-strong"
                 }`}
               >
                 <LuUpload className="text-xs" /> Upload
@@ -166,9 +166,9 @@ const SkillAnalyzerPage = () => {
                 type="button"
                 onClick={() => setTab("paste")}
                 className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-                  tab === "paste"
-                    ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-[#068270]"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+ tab === "paste"
+                    ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-app-accent"
+                    : "border-app-line bg-app-surface text-app-muted-strong hover:border-app-line-strong"
                 }`}
               >
                 <LuPencil className="text-xs" /> Paste text
@@ -187,15 +187,15 @@ const SkillAnalyzerPage = () => {
               const dropped = e.dataTransfer.files?.[0];
               if (dropped) setFile(dropped);
             }}
-            className="mt-4 flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50/60 px-6 py-8 text-center"
+            className="mt-4 flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-app-line-strong bg-app-surface-2 px-6 py-8 text-center"
           >
             <div className="flex h-11 w-11 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
               <LuFileText className="text-lg" />
             </div>
-            <p className="mt-3 text-sm font-medium text-slate-800">
+            <p className="mt-3 text-sm font-medium text-app-body-strong">
               {file ? file.name : "Drag your resume here, or choose a file"}
             </p>
-            <p className="mt-1 text-xs text-slate-500">PDF or DOC / DOCX · max 8 MB · text-based files only</p>
+            <p className="mt-1 text-xs text-app-muted">PDF or DOC / DOCX · max 8 MB · text-based files only</p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
               <input
                 ref={fileInput}
@@ -224,7 +224,7 @@ const SkillAnalyzerPage = () => {
               />
             </Field>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <span className="text-[11px] tabular-nums text-slate-400">
+              <span className="text-[11px] tabular-nums text-app-subtle">
                 {pasteText.trim().split(/\s+/).filter(Boolean).length} words
               </span>
               <Button className="ml-auto" onClick={handleAnalyse} loading={analysing}>
@@ -235,8 +235,8 @@ const SkillAnalyzerPage = () => {
         )}
 
         {!!previousResumes.length && (
-          <div className="mt-5 border-t border-slate-100 pt-4">
-            <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+          <div className="mt-5 border-t border-app-line-soft pt-4">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">
               Or reuse a resume you already analysed
             </div>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -246,18 +246,18 @@ const SkillAnalyzerPage = () => {
                   type="button"
                   onClick={() => usePrevious(item)}
                   disabled={analysing}
-                  className="flex items-center justify-between gap-3 rounded-md border border-slate-200 px-3 py-2.5 text-left transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/[0.04] disabled:opacity-60"
+                  className="flex items-center justify-between gap-3 rounded-md border border-app-line px-3 py-2.5 text-left transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/[0.04] disabled:opacity-60"
                 >
                   <div className="min-w-0">
-                    <div className="truncate text-xs font-medium text-slate-800">
+                    <div className="truncate text-xs font-medium text-app-body-strong">
                       {item.profile?.name || item.fileName || "Resume"}
                     </div>
-                    <div className="truncate text-[11px] text-slate-500">
+                    <div className="truncate text-[11px] text-app-muted">
                       {item.profile?.headline || item.profile?.seniority || "—"} · {item.profile?.years ?? 0}y · ATS{" "}
                       {item.ats?.score ?? 0}
                     </div>
                   </div>
-                  <LuArrowRight className="shrink-0 text-slate-400" />
+                  <LuArrowRight className="shrink-0 text-app-subtle" />
                 </button>
               ))}
             </div>
@@ -288,7 +288,7 @@ const SkillAnalyzerPage = () => {
           <div className="grid gap-4 lg:grid-cols-3">
             <Panel className="p-5 lg:col-span-2">
               <SectionTitle hint="Who you are, as the market reads it">Profile summary</SectionTitle>
-              <p className="mt-3 text-sm leading-6 text-slate-700">
+              <p className="mt-3 text-sm leading-6 text-app-body">
                 {analysis?.summary || "Run the analysis to generate a summary."}
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -303,16 +303,16 @@ const SkillAnalyzerPage = () => {
               </div>
 
               {profile?.experience?.length > 0 && (
-                <div className="mt-4 border-t border-slate-100 pt-3">
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Experience timeline</div>
+                <div className="mt-4 border-t border-app-line-soft pt-3">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Experience timeline</div>
                   <div className="mt-2 space-y-1.5">
                     {profile.experience.slice(0, 4).map((exp, i) => (
                       <div key={`${exp.role}-${i}`} className="flex items-baseline justify-between gap-3 text-xs">
-                        <span className="min-w-0 truncate font-medium text-slate-800">
+                        <span className="min-w-0 truncate font-medium text-app-body-strong">
                           {exp.role}
-                          {exp.company ? <span className="font-normal text-slate-500"> · {exp.company}</span> : null}
+                          {exp.company ? <span className="font-normal text-app-muted"> · {exp.company}</span> : null}
                         </span>
-                        <span className="shrink-0 tabular-nums text-slate-400">{exp.dates || "—"}</span>
+                        <span className="shrink-0 tabular-nums text-app-subtle">{exp.dates || "—"}</span>
                       </div>
                     ))}
                   </div>
@@ -321,7 +321,7 @@ const SkillAnalyzerPage = () => {
             </Panel>
 
             <Panel className="flex flex-col justify-center p-5">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Profile strength</div>
+              <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Profile strength</div>
               <div className="mt-3">
                 <ReadinessRing
                   value={strength?.value ?? 0}
@@ -329,12 +329,12 @@ const SkillAnalyzerPage = () => {
                   caption={analysis?.careerTrajectory || "Weighted mix of breadth, evidence, ATS hygiene and online presence."}
                 />
               </div>
-              <div className="mt-3 space-y-1.5 border-t border-slate-100 pt-3">
+              <div className="mt-3 space-y-1.5 border-t border-app-line-soft pt-3">
                 {(strength?.factors || []).slice(0, 4).map((f) => (
                   <div key={f.label}>
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-slate-600">{f.label}</span>
-                      <span className="tabular-nums text-slate-500">{Math.round(f.value)}</span>
+                      <span className="text-app-muted-strong">{f.label}</span>
+                      <span className="tabular-nums text-app-muted">{Math.round(f.value)}</span>
                     </div>
                     <ProgressBar value={f.value} className="mt-1 h-1" />
                   </div>
@@ -353,23 +353,23 @@ const SkillAnalyzerPage = () => {
               <div className="mt-3">
                 <Chips items={analysis?.standoutSkills || profile?.skills?.slice(0, 6).map((s) => s.name) || []} tone="green" />
               </div>
-              <div className="mt-4 border-t border-slate-100 pt-3">
+              <div className="mt-4 border-t border-app-line-soft pt-3">
                 <SectionTitle hint="What is missing that recruiters look for">Improvement areas</SectionTitle>
                 <ul className="mt-2 space-y-1.5">
                   {(analysis?.improvementAreas || []).map((area, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs leading-5 text-slate-600">
+                    <li key={i} className="flex items-start gap-2 text-xs leading-5 text-app-muted-strong">
                       <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-amber-500" /> {area}
                     </li>
                   ))}
                   {!(analysis?.improvementAreas || []).length && (
-                    <li className="text-xs text-slate-400">No major issues detected.</li>
+                    <li className="text-xs text-app-subtle">No major issues detected.</li>
                   )}
                 </ul>
               </div>
               {!!analysis?.suggestedRoles?.length && (
-                <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3">
+                <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-app-line-soft pt-3">
                   <LuTarget className="text-xs text-[#08A48D]" />
-                  <span className="mr-1 text-[11px] font-medium uppercase tracking-wider text-slate-500">Realistic next roles</span>
+                  <span className="mr-1 text-[11px] font-medium uppercase tracking-wider text-app-muted">Realistic next roles</span>
                   {analysis.suggestedRoles.map((role) => (
                     <Pill key={role} tone="teal">
                       {role}
@@ -383,18 +383,18 @@ const SkillAnalyzerPage = () => {
               <SectionTitle hint="Each check is deterministic and explainable">Resume / ATS health</SectionTitle>
               <div className="mt-3 space-y-2">
                 {(ats?.checks || []).map((check) => (
-                  <div key={check.label} className="flex items-start gap-2.5 rounded-md border border-slate-100 px-3 py-2">
+                  <div key={check.label} className="flex items-start gap-2.5 rounded-md border border-app-line-soft px-3 py-2">
                     <span className="mt-1.5">
                       <StatusDot status={check.status} />
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-medium text-slate-800">{check.label}</span>
+                        <span className="text-xs font-medium text-app-body-strong">{check.label}</span>
                         <Pill tone={check.status === "pass" ? "green" : check.status === "warn" ? "amber" : "red"}>
                           {check.status}
                         </Pill>
                       </div>
-                      <p className="mt-0.5 text-[11px] leading-4 text-slate-500">{check.detail}</p>
+                      <p className="mt-0.5 text-[11px] leading-4 text-app-muted">{check.detail}</p>
                     </div>
                   </div>
                 ))}
@@ -419,17 +419,17 @@ const SkillAnalyzerPage = () => {
             </SectionTitle>
             <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {skillGroups.map(([category, skills]) => (
-                <div key={category} className="rounded-lg border border-slate-100 bg-slate-50/50 p-3">
+                <div key={category} className="rounded-lg border border-app-line-soft bg-app-surface-2 p-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-600">{category}</span>
-                    <span className="text-[10px] tabular-nums text-slate-400">{skills.length}</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wide text-app-muted-strong">{category}</span>
+                    <span className="text-[10px] tabular-nums text-app-subtle">{skills.length}</span>
                   </div>
                   <div className="mt-2 space-y-1.5">
                     {skills.map((skill) => {
                       const depth = depthFor(skill.name);
                       return (
                         <div key={skill.name} className="flex items-center justify-between gap-2">
-                          <span className="truncate text-xs text-slate-700">{skill.name}</span>
+                          <span className="truncate text-xs text-app-body">{skill.name}</span>
                           <span className="flex shrink-0 items-center gap-1">
                             {skill.inExperience && <Pill tone="teal">job</Pill>}
                             {skill.inProjects && <Pill tone="blue">project</Pill>}
@@ -453,32 +453,32 @@ const SkillAnalyzerPage = () => {
                   </div>
                 </div>
               ))}
-              {!skillGroups.length && <p className="text-xs text-slate-400">No skills recognised in this resume.</p>}
+              {!skillGroups.length && <p className="text-xs text-app-subtle">No skills recognised in this resume.</p>}
             </div>
 
-            <div className="mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3">
+            <div className="mt-4 grid gap-3 border-t border-app-line-soft pt-4 sm:grid-cols-3">
               <div>
-                <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-app-muted">
                   <LuGraduationCap /> Education
                 </div>
-                <p className="mt-1 text-xs leading-5 text-slate-600">
+                <p className="mt-1 text-xs leading-5 text-app-muted-strong">
                   {(profile?.education?.degrees || []).map((d) => d.degree).join(", ") || "Not detected"}
                   {profile?.education?.institution ? ` — ${profile.education.institution}` : ""}
                 </p>
               </div>
               <div>
-                <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-app-muted">
                   <LuAward /> Certifications
                 </div>
-                <p className="mt-1 text-xs leading-5 text-slate-600">
+                <p className="mt-1 text-xs leading-5 text-app-muted-strong">
                   {(profile?.certifications || []).join(", ") || "None detected"}
                 </p>
               </div>
               <div>
-                <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-app-muted">
                   <LuGitBranch /> Links
                 </div>
-                <p className="mt-1 truncate text-xs leading-5 text-slate-600">
+                <p className="mt-1 truncate text-xs leading-5 text-app-muted-strong">
                   {[profile?.github, profile?.linkedin, profile?.portfolio].filter(Boolean).join(" · ") || "None detected"}
                 </p>
               </div>
@@ -486,7 +486,7 @@ const SkillAnalyzerPage = () => {
           </Panel>
 
           <Panel className="flex flex-wrap items-center gap-3 p-5">
-            <p className="flex-1 text-xs leading-5 text-slate-500">
+            <p className="flex-1 text-xs leading-5 text-app-muted">
               Step 1 saved. Next, decode the job description you are targeting — the same resume is used automatically for
               the gap analysis.
             </p>

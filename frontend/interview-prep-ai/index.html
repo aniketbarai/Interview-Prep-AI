@@ -64,6 +64,22 @@
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="preload" href="/hero-home.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" />
+    <!-- Apply the saved theme before the first paint so there is no flash of
+         the wrong background. Mirrors src/context/themeContext.jsx. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("intervyo-theme") || "system";
+          var dark =
+            stored === "dark" ||
+            (stored === "system" &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

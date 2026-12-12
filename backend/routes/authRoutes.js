@@ -3,6 +3,7 @@ const {
   registerUser,
   loginUser,
   getUserProfile,
+  updateUserProfile,
   googleAuth,
   deleteUploadedImage,
 } = require("../controllers/authController");
@@ -27,6 +28,9 @@ router.post("/google", googleAuth);
 
 // Get logged-in user profile (protected)
 router.get("/profile", protect, getUserProfile);
+
+// Update the logged-in user's own profile (protected)
+router.patch("/profile", protect, updateUserProfile);
 
 /* =========================
    IMAGE UPLOAD ROUTE

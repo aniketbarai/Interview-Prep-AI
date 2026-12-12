@@ -166,9 +166,9 @@ const JDStepPage = () => {
                     type="button"
                     onClick={() => setTab(t.key)}
                     className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-                      tab === t.key
-                        ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-[#068270]"
-                        : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+ tab === t.key
+ ? "border-[#08A48D]/40 bg-[#08A48D]/10 text-app-accent"
+                        : "border-app-line bg-app-surface text-app-muted-strong hover:border-app-line-strong"
                     }`}
                   >
                     <Icon className="text-xs" /> {t.label}
@@ -199,7 +199,7 @@ const JDStepPage = () => {
               type="file"
               accept=".pdf,.docx,.doc"
               onChange={(e) => setFile(e.target.files?.[0] || null)}
-              className="text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-[#08A48D]/10 file:px-3 file:py-2 file:text-xs file:font-medium file:text-[#068270]"
+              className="text-xs text-app-muted file:mr-3 file:rounded-md file:border-0 file:bg-[#08A48D]/10 file:px-3 file:py-2 file:text-xs file:font-medium file:text-app-accent"
             />
             <Button variant="secondary" onClick={extractFile} loading={busy === "extract"}>
               {busy !== "extract" && <LuFileText />} Extract text
@@ -218,7 +218,7 @@ const JDStepPage = () => {
             <Button variant="secondary" onClick={importUrl} loading={busy === "extract"}>
               {busy !== "extract" && <LuLink2 />} Import
             </Button>
-            <p className="w-full text-[11px] text-slate-400">
+            <p className="w-full text-[11px] text-app-subtle">
               Only public http/https pages are fetched; private and internal addresses are blocked.
             </p>
           </div>
@@ -235,8 +235,8 @@ const JDStepPage = () => {
             />
           </Field>
           <div className="mt-1 flex items-center justify-between">
-            <span className="text-[11px] tabular-nums text-slate-400">{jdText.length} characters</span>
-            <span className="text-[11px] text-slate-400">Minimum 40 characters</span>
+            <span className="text-[11px] tabular-nums text-app-subtle">{jdText.length} characters</span>
+            <span className="text-[11px] text-app-subtle">Minimum 40 characters</span>
           </div>
         </div>
 
@@ -286,25 +286,25 @@ const JDStepPage = () => {
               </SectionTitle>
               <ul className="mt-3 space-y-2">
                 {(shown.keyRequirements || analysis?.mostImportantRequirements?.map((r) => r.text) || []).map((req, i) => (
-                  <li key={i} className="flex items-start gap-2.5 rounded-md border border-slate-100 px-3 py-2 text-xs leading-5 text-slate-700">
-                    <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#08A48D]/10 text-[9px] font-bold text-[#068270]">
+                  <li key={i} className="flex items-start gap-2.5 rounded-md border border-app-line-soft px-3 py-2 text-xs leading-5 text-app-body">
+                    <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#08A48D]/10 text-[9px] font-bold text-app-accent">
                       {i + 1}
                     </span>
                     {typeof req === "string" ? req : req.text}
                   </li>
                 ))}
                 {!(shown.keyRequirements || []).length && !analysis?.mostImportantRequirements?.length && (
-                  <li className="text-xs text-slate-400">No requirements extracted.</li>
+                  <li className="text-xs text-app-subtle">No requirements extracted.</li>
                 )}
               </ul>
 
               {analysis?.mostImportantRequirements?.length > 0 && (
-                <div className="mt-4 border-t border-slate-100 pt-3">
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Why these matter</div>
+                <div className="mt-4 border-t border-app-line-soft pt-3">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Why these matter</div>
                   <ul className="mt-2 space-y-1.5">
                     {analysis.mostImportantRequirements.slice(0, 5).map((r, i) => (
-                      <li key={i} className="text-[11px] leading-4 text-slate-500">
-                        <span className="font-medium text-slate-700">{r.text}</span> — {r.reason}
+                      <li key={i} className="text-[11px] leading-4 text-app-muted">
+                        <span className="font-medium text-app-body">{r.text}</span> — {r.reason}
                       </li>
                     ))}
                   </ul>
@@ -318,16 +318,16 @@ const JDStepPage = () => {
                 {(analysis?.complexityScore?.factors || []).map((f) => (
                   <div key={f.label}>
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-slate-600">{f.label}</span>
-                      <span className="tabular-nums text-slate-500">{f.value}</span>
+                      <span className="text-app-muted-strong">{f.label}</span>
+                      <span className="tabular-nums text-app-muted">{f.value}</span>
                     </div>
-                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-slate-100">
+                    <div className="mt-1 h-1 overflow-hidden rounded-full bg-app-surface-3">
                       <div className="h-full rounded-full bg-[#08A48D]" style={{ width: `${Math.min(100, (f.value / 12) * 100)}%` }} />
                     </div>
                   </div>
                 ))}
                 {!analysis?.complexityScore?.factors?.length && (
-                  <p className="text-[11px] leading-5 text-slate-500">
+                  <p className="text-[11px] leading-5 text-app-muted">
                     {analysis?.complexityScore?.explanation || "Re-decode to see the factor breakdown."}
                   </p>
                 )}
@@ -340,8 +340,8 @@ const JDStepPage = () => {
               <SectionTitle hint="Explicitly asked for">Required skills</SectionTitle>
               <div className="mt-3 space-y-1.5">
                 {(analysis?.requiredSkills || []).map((s) => (
-                  <div key={s.name} className="flex items-center justify-between gap-2 rounded-md border border-slate-100 px-3 py-1.5">
-                    <span className="truncate text-xs text-slate-700">{s.name}</span>
+                  <div key={s.name} className="flex items-center justify-between gap-2 rounded-md border border-app-line-soft px-3 py-1.5">
+                    <span className="truncate text-xs text-app-body">{s.name}</span>
                     <span className="flex shrink-0 items-center gap-1.5">
                       <Pill>{s.category}</Pill>
                       <Pill tone="teal">needs {s.requiredProficiency}/5</Pill>
@@ -349,7 +349,7 @@ const JDStepPage = () => {
                   </div>
                 ))}
                 {!(analysis?.requiredSkills || []).length && (
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-app-subtle">
                     {jdDoc ? "Required skills are stored with the analysis — open Step 3 to see them compared." : "Decode to extract skills."}
                   </p>
                 )}
@@ -359,26 +359,26 @@ const JDStepPage = () => {
             <Panel className="p-5">
               <SectionTitle hint="Explicit vs implied">Preferred & hidden expectations</SectionTitle>
               <div className="mt-3">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Preferred</div>
+                <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Preferred</div>
                 <div className="mt-1.5">
                   <Chips items={analysis?.preferredSkills?.map((s) => s.name) || []} />
                 </div>
               </div>
               <div className="mt-4">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Hidden / implied</div>
+                <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Hidden / implied</div>
                 <ul className="mt-1.5 space-y-1.5">
                   {(shown.hiddenRequirements || []).slice(0, 5).map((h, i) => (
-                    <li key={i} className="rounded-md border border-violet-100 bg-violet-50/50 px-3 py-2 text-[11px] leading-4 text-violet-900">
+                    <li key={i} className="rounded-md border border-violet-100 bg-violet-50/50 dark:bg-violet-950/45 px-3 py-2 text-[11px] leading-4 text-violet-900">
                       <span className="font-medium">{h.text}</span>
                       {h.explanation ? ` — ${h.explanation}` : ""}
                     </li>
                   ))}
-                  {!(shown.hiddenRequirements || []).length && <li className="text-xs text-slate-400">None identified.</li>}
+                  {!(shown.hiddenRequirements || []).length && <li className="text-xs text-app-subtle">None identified.</li>}
                 </ul>
               </div>
               {!!skillDistribution.length && (
-                <div className="mt-4 border-t border-slate-100 pt-3">
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Requirement mix</div>
+                <div className="mt-4 border-t border-app-line-soft pt-3">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Requirement mix</div>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {skillDistribution.map(([category, count]) => (
                       <Pill key={category}>
@@ -397,22 +397,22 @@ const JDStepPage = () => {
             </SectionTitle>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {(analysis?.interviewRounds || []).map((r, i) => (
-                <div key={`${r.round}-${i}`} className="rounded-md border border-slate-100 px-3 py-2">
+                <div key={`${r.round}-${i}`} className="rounded-md border border-app-line-soft px-3 py-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-slate-800">{r.round}</span>
+                    <span className="text-xs font-medium text-app-body-strong">{r.round}</span>
                     <Pill tone={r.likelihood === "reported" ? "violet" : "slate"}>{r.likelihood}</Pill>
                   </div>
-                  <p className="mt-1 text-[11px] leading-4 text-slate-500">{r.rationale}</p>
+                  <p className="mt-1 text-[11px] leading-4 text-app-muted">{r.rationale}</p>
                 </div>
               ))}
               {!(analysis?.interviewRounds || []).length && (
-                <p className="text-xs text-slate-400">Decode the JD to see predicted rounds.</p>
+                <p className="text-xs text-app-subtle">Decode the JD to see predicted rounds.</p>
               )}
             </div>
           </Panel>
 
           <Panel className="flex flex-wrap items-center gap-3 p-5">
-            <p className="flex-1 text-xs leading-5 text-slate-500">
+            <p className="flex-1 text-xs leading-5 text-app-muted">
               Step 2 saved. Next, match this JD against your resume — every skill gets a required level, your evidenced
               level and an explained gap.
             </p>

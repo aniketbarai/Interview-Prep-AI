@@ -2,6 +2,11 @@
 
 @import "tailwindcss";
 
+/* Class-based dark mode instead of following the OS: the user chooses Light or
+   Dark in their profile and the choice persists, so `dark:` utilities must key
+   off a class on <html> rather than prefers-color-scheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Urbanist", "sans-serif";
   --breakpoint-3xl: 1920px;
@@ -12,15 +17,155 @@
   --color-surface: #ffffff;
   --color-surface-muted: #f8fafc;
   --color-border: rgba(15, 23, 42, 0.08);
+
+  /* ---------------------------------------------------------------------
+     Semantic tokens.
+
+     Every value below is resolved from a CSS variable so that a single
+     `.dark` block can re-point an entire page. The light values are exactly
+     the slate/white colours the app already used, so light mode renders
+     pixel-identically to before.
+
+     Components use these instead of raw `bg-white` / `text-slate-500` etc.
+     e.g. `bg-app-surface`, `text-app-muted`, `border-app-line`.
+
+     `fg-*` tokens are the dark-theme counterparts for the few surfaces that
+     stay dark in both themes (dark overlays, solid dark buttons); they flip
+     to light text so nothing disappears.
+     --------------------------------------------------------------------- */
+  --color-app-bg: var(--app-bg);
+  --color-app-surface: var(--app-surface);
+  --color-app-surface-2: var(--app-surface-2);
+  --color-app-surface-3: var(--app-surface-3);
+  --color-app-fill: var(--app-fill);
+  --color-app-line-soft: var(--app-line-soft);
+  --color-app-line: var(--app-line);
+  --color-app-line-strong: var(--app-line-strong);
+  --color-app-heading-strong: var(--app-heading-strong);
+  --color-app-heading: var(--app-heading);
+  --color-app-body-strong: var(--app-body-strong);
+  --color-app-body: var(--app-body);
+  --color-app-muted-strong: var(--app-muted-strong);
+  --color-app-muted: var(--app-muted);
+  --color-app-subtle: var(--app-subtle);
+  --color-app-inverse: var(--app-inverse);
+  --color-app-fg: var(--app-fg);
+  --color-app-fg-muted: var(--app-fg-muted);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-soft: var(--app-accent-soft);
 }
 
 /* =========================
    BASE LAYER
 ========================= */
 
+
+/* Scoped islands for surfaces that must keep one palette regardless of the
+   app-level choice — the marketing page is light by design. */
+.theme-light {
+  --app-bg: #f8fafc;       /* slate-50  */
+  --app-surface: #ffffff;    /* white   */
+  --app-surface-2: #f8fafc;    /* slate-50  */
+  --app-surface-3: #f1f5f9;    /* slate-100 */
+  --app-fill: #e2e8f0;       /* slate-200 */
+  --app-line-soft: #f1f5f9;    /* slate-100 */
+  --app-line: #e2e8f0;       /* slate-200 */
+  --app-line-strong: #cbd5e1;  /* slate-300 */
+  --app-heading-strong: #020617; /* slate-950 */
+  --app-heading: #0f172a;    /* slate-900 */
+  --app-body-strong: #1e293b;  /* slate-800 */
+  --app-body: #334155;       /* slate-700 */
+  --app-muted-strong: #475569;   /* slate-600 */
+  --app-muted: #64748b;      /* slate-500 */
+  --app-subtle: #94a3b8;     /* slate-400 */
+  --app-inverse: #0f172a;
+  --app-fg: #ffffff;
+  --app-fg-muted: #cbd5e1;
+  --app-accent: #068270;
+  --app-accent-soft: #5eead4;
+  color-scheme: light;
+}
+
+.theme-dark {
+  --app-bg: #080c12;
+  --app-surface: #0f151d;
+  --app-surface-2: #131b25;
+  --app-surface-3: #1a232f;
+  --app-fill: #1e2836;
+  --app-line-soft: #1b2431;
+  --app-line: #232e3c;
+  --app-line-strong: #334155;
+  --app-heading-strong: #f4f8fd;
+  --app-heading: #e8eef6;
+  --app-body-strong: #dbe4ef;
+  --app-body: #c7d3e1;
+  --app-muted-strong: #a9b9cb;
+  --app-muted: #93a4b8;
+  --app-subtle: #7d90a6;
+  /* Surfaces that are dark in light mode flip light here, so anything drawn
+     on them keeps its contrast. */
+  --app-inverse: #e8eef6;
+  --app-fg: #080c12;
+  --app-fg-muted: #334155;
+  --app-accent: #0dc4a8;
+  --app-accent-soft: #5eead4;
+  color-scheme: dark;
+}
+
 @layer base {
   :root {
     color-scheme: light;
+
+    /* Mirror of the slate scale the app was written against. */
+    --app-bg: #f8fafc;             /* slate-50  */
+    --app-surface: #ffffff;        /* white     */
+    --app-surface-2: #f8fafc;      /* slate-50  */
+    --app-surface-3: #f1f5f9;      /* slate-100 */
+    --app-fill: #e2e8f0;           /* slate-200 */
+    --app-line-soft: #f1f5f9;      /* slate-100 */
+    --app-line: #e2e8f0;           /* slate-200 */
+    --app-line-strong: #cbd5e1;    /* slate-300 */
+    --app-heading-strong: #020617; /* slate-950 */
+    --app-heading: #0f172a;        /* slate-900 */
+    --app-body-strong: #1e293b;    /* slate-800 */
+    --app-body: #334155;           /* slate-700 */
+    --app-muted-strong: #475569;   /* slate-600 */
+    --app-muted: #64748b;          /* slate-500 */
+    --app-subtle: #94a3b8;         /* slate-400 */
+    --app-inverse: #0f172a;
+    --app-fg: #ffffff;
+    --app-fg-muted: #cbd5e1;
+    --app-accent: #068270;        /* readable brand teal on white */
+    --app-accent-soft: #5eead4;
+  }
+
+  /* Dark theme. Deliberately not pure black: a slightly lifted slate keeps
+     cards and borders readable without the harsh edges of #000. */
+  .dark {
+    color-scheme: dark;
+
+    --app-bg: #080c12;
+    --app-surface: #0f151d;
+    --app-surface-2: #131b25;
+    --app-surface-3: #1a232f;
+    --app-fill: #1e2836;
+    --app-line-soft: #1b2431;
+    --app-line: #232e3c;
+    --app-line-strong: #334155;
+    --app-heading-strong: #f4f8fd;
+    --app-heading: #e8eef6;
+    --app-body-strong: #dbe4ef;
+    --app-body: #c7d3e1;
+    --app-muted-strong: #a9b9cb;
+    --app-muted: #93a4b8;
+    --app-subtle: #7d90a6;
+    /* Surfaces that are dark in light mode flip light here, so anything drawn
+       on them keeps its contrast. */
+    --app-inverse: #e8eef6;
+    --app-fg: #080c12;
+    --app-fg-muted: #334155;
+    --app-accent: #0dc4a8;        /* lifted so it clears AA on dark cards */
+    --app-accent-soft: #5eead4;
   }
 
   html {
@@ -52,6 +197,29 @@
         #f8fafc 40%,
         #eef2ff 100%
       );
+  }
+
+  .dark body {
+    color: #e2e8f0;
+    background:
+      radial-gradient(circle at top left,
+        rgba(8, 164, 141, 0.14),
+        transparent 30%),
+      radial-gradient(circle at top right,
+        rgba(15, 118, 110, 0.10),
+        transparent 26%),
+      linear-gradient(
+        180deg,
+        #060b11 0%,
+        #0a1119 45%,
+        #0b1220 100%
+      );
+    background-attachment: fixed;
+  }
+
+  .dark ::selection {
+    background: rgba(94, 234, 212, 0.24);
+    color: #e6fffb;
   }
 
   ::selection {
@@ -114,7 +282,7 @@
   /* Glass Surface */
 
   .glass-surface {
-    @apply border border-white/50 bg-white/70 backdrop-blur-xl;
+    @apply border border-app-line bg-app-surface/70 backdrop-blur-xl;
 
     box-shadow:
       0 20px 60px -30px rgba(15, 23, 42, 0.25);
@@ -124,8 +292,8 @@
 
   .premium-card {
     @apply rounded-[24px]
-    border border-slate-200/70
-    bg-white/80
+    border border-app-line
+    bg-app-surface/85
     backdrop-blur-sm;
 
     box-shadow:
@@ -137,8 +305,8 @@
   .premium-section {
     @apply relative overflow-hidden
     rounded-[28px]
-    border border-white/60
-    bg-white/70
+    border border-app-line
+    bg-app-surface/75
     backdrop-blur-xl;
 
     box-shadow:
@@ -175,9 +343,9 @@
 
   .premium-button-secondary {
     @apply inline-flex items-center justify-center gap-2
-    rounded-full border border-slate-200/80
-    bg-white/80 px-5 py-3
-    text-sm font-semibold text-slate-900
+    rounded-full border border-app-line
+    bg-app-surface/80 px-5 py-3
+    text-sm font-semibold text-app-heading
     transition-all duration-300 ease-out;
 
     box-shadow:
@@ -185,15 +353,15 @@
   }
 
   .premium-button-secondary:hover {
-    @apply border-slate-300 bg-white;
+    @apply border-app-line-strong bg-app-surface;
   }
 
   /* Premium Input */
 
   .premium-input-shell {
     @apply w-full rounded-2xl
-    border border-slate-200/80
-    bg-white/80
+    border border-app-line
+    bg-app-surface/80
     px-4 py-3
     backdrop-blur-sm
     outline-none

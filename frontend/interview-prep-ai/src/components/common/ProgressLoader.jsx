@@ -78,7 +78,7 @@ const ProgressLoader = ({
         return {
           bar: "from-[#08A48D] via-[#0dc4a8] to-teal-300",
           ring: "ring-[#08A48D]/20",
-          badge: "bg-[#08A48D]/10 border-[#08A48D]/25 text-[#068270] dark:bg-[#08A48D]/10 dark:border-[#08A48D]/30 dark:text-[#0dc4a8]",
+          badge: "bg-[#08A48D]/10 border-[#08A48D]/25 text-app-accent dark:bg-[#08A48D]/10 dark:border-[#08A48D]/30 dark:text-[#0dc4a8]",
         };
       case "project":
         return {
@@ -126,7 +126,7 @@ const ProgressLoader = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-lg rounded-3xl border border-white/40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_32px_90px_-20px_rgba(15,23,42,0.25)] dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.6)] overflow-hidden relative"
+            className="w-full max-w-lg rounded-3xl border border-white/40 bg-app-surface dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_32px_90px_-20px_rgba(15,23,42,0.25)] dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.6)] overflow-hidden relative"
           >
             <div className="p-6 space-y-5">
               
@@ -138,7 +138,7 @@ const ProgressLoader = ({
                     <span className="truncate">{title}</span>
                   </div>
                   <div className="mt-3 min-h-[40px] flex items-center">
-                    <p className="text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
+                    <p className="text-sm text-app-body font-medium leading-relaxed">
                       {!error && <span className="inline-block w-2 h-2 rounded-full bg-current motion-safe:animate-ping mr-2 vertical-middle align-middle" />}
                       {status}
                     </p>
@@ -146,9 +146,9 @@ const ProgressLoader = ({
                 </div>
 
                 {/* Percentage Ticker Card */}
-                <div className={`shrink-0 rounded-2xl border border-slate-200/50 bg-white/90 dark:bg-slate-800/90 px-4 py-2.5 text-right shadow-sm ring-4 ${theme.ring}`}>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Progress</div>
-                  <div className="text-2xl font-black tracking-tight text-slate-900 dark:text-white tabular-nums">
+                <div className={`shrink-0 rounded-2xl border border-app-line bg-app-surface dark:bg-slate-800/90 px-4 py-2.5 text-right shadow-sm ring-4 ${theme.ring}`}>
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-app-subtle ">Progress</div>
+                  <div className="text-2xl font-black tracking-tight text-app-heading dark:text-white tabular-nums">
                     {success ? 100 : Math.round(displayProgress)}%
                   </div>
                 </div>
@@ -156,7 +156,7 @@ const ProgressLoader = ({
 
               {/* Progress Track & Details */}
               <div className="space-y-2">
-                <div className="h-3 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/40 dark:border-slate-700/50 overflow-hidden p-[2px]">
+                <div className="h-3 rounded-full bg-app-surface-3 dark:bg-slate-800 border border-app-line dark:border-slate-700/50 overflow-hidden p-[2px]">
                   <motion.div
                     className={`h-full rounded-full bg-gradient-to-r ${theme.bar}`}
                     initial={{ width: "0%" }}
@@ -165,27 +165,27 @@ const ProgressLoader = ({
                   />
                 </div>
                 <div className="flex items-center justify-between text-xs font-medium px-0.5">
-                  <span className="text-slate-400 dark:text-slate-500">
+                  <span className="text-app-subtle ">
                     {safeProgress < 100 && !success ? `${Math.round(safeProgress)}% configured` : "Completed"}
                   </span>
-                  <span className="text-slate-600 dark:text-slate-300">
+                  <span className="text-app-muted-strong dark:text-slate-300">
                     {estimatedTime ? (
                       <span>
-                        Est. remaining: <strong className="font-semibold text-slate-800 dark:text-white">{typeof estimatedTime === "number" ? `${estimatedTime}s` : estimatedTime}</strong>
+                        Est. remaining: <strong className="font-semibold text-app-body-strong dark:text-white">{typeof estimatedTime === "number" ? `${estimatedTime}s` : estimatedTime}</strong>
                       </span>
                     ) : (
-                      <span className="text-slate-400 dark:text-slate-500 font-normal">{success ? "Done" : "Processing"}</span>
+                      <span className="text-app-subtle font-normal">{success ? "Done" : "Processing"}</span>
                     )}
                   </span>
                 </div>
               </div>
 
               {/* Sub-status contextual bar */}
-              <div className="rounded-xl bg-slate-50/60 dark:bg-slate-800/40 border border-slate-200/40 dark:border-slate-700/40 flex items-center justify-between px-4 py-2.5 transition-all duration-300">
-                <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <div className="rounded-xl bg-app-surface-2 dark:bg-slate-800/40 border border-app-line dark:border-slate-700/40 flex items-center justify-between px-4 py-2.5 transition-all duration-300">
+                <div className="text-xs font-semibold text-app-muted ">
                   {safeProgress < 100 && !success ? "Current Step" : "Status"}
                 </div>
-                <div className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-wide">
+                <div className="text-xs font-bold text-app-body-strong tracking-wide">
                   {subStatusText}
                 </div>
               </div>

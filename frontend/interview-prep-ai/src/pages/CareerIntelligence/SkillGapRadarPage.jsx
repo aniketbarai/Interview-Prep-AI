@@ -123,8 +123,8 @@ const SkillGapRadarPage = () => {
     <FadeIn className="space-y-6">
       {/* ---------- Input ---------- */}
       <Card accent className="p-6">
-        <h2 className="text-lg font-semibold tracking-tight text-slate-900">Compare your profile to a JD</h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <h2 className="text-lg font-semibold tracking-tight text-app-heading">Compare your profile to a JD</h2>
+        <p className="mt-1 text-sm text-app-muted-strong">
           Uses your resume text, manually added skills and self-assessments. A skill is never assumed
           mastered just because it appears on your resume — every estimate carries its evidence.
         </p>
@@ -135,7 +135,7 @@ const SkillGapRadarPage = () => {
             <select
               value={selectedJd}
               onChange={(e) => setSelectedJd(e.target.value)}
-              className="mt-1.5 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
+              className="mt-1.5 h-10 w-full rounded-md border border-app-line bg-app-surface px-3 text-sm text-app-heading outline-none transition focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
             >
               <option value="">Select a saved JD…</option>
               {jdList.map((jd) => (
@@ -145,9 +145,9 @@ const SkillGapRadarPage = () => {
               ))}
             </select>
             {!jdList.length && (
-              <p className="mt-2 text-[11px] text-slate-400">
+              <p className="mt-2 text-[11px] text-app-subtle">
                 No saved JDs yet — decode one first.{" "}
-                <button type="button" onClick={() => navigate("/career-intelligence/jd-decoder")} className="text-[#068270] underline">
+                <button type="button" onClick={() => navigate("/career-intelligence/jd-decoder")} className="text-app-accent underline">
                   Go to JD Decoder
                 </button>
               </p>
@@ -159,7 +159,7 @@ const SkillGapRadarPage = () => {
               type="file"
               accept=".pdf,.docx,.doc"
               onChange={(e) => setFile(e.target.files?.[0] || null)}
-              className="mt-1.5 w-full text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-[#08A48D]/10 file:px-3 file:py-2 file:text-xs file:font-medium file:text-[#068270]"
+              className="mt-1.5 w-full text-xs text-app-muted file:mr-3 file:rounded-md file:border-0 file:bg-[#08A48D]/10 file:px-3 file:py-2 file:text-xs file:font-medium file:text-app-accent"
             />
           </div>
         </div>
@@ -171,7 +171,7 @@ const SkillGapRadarPage = () => {
             onChange={(e) => setResumeText(e.target.value)}
             rows={5}
             placeholder="Paste your resume text or list your skills and projects…"
-            className="mt-1.5 w-full resize-y rounded-md border border-slate-200 bg-white px-3.5 py-3 text-sm leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
+            className="mt-1.5 w-full resize-y rounded-md border border-app-line bg-app-surface px-3.5 py-3 text-sm leading-6 text-app-heading outline-none transition placeholder:text-app-subtle focus:border-[#08A48D] focus:ring-2 focus:ring-[#08A48D]/15"
           />
         </div>
 
@@ -198,14 +198,14 @@ const SkillGapRadarPage = () => {
         </div>
 
         {showSelfForm && assessment && (
-          <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-5">
+          <div className="mt-5 rounded-lg border border-app-line bg-app-surface-2 p-5">
             <Label>Rate your own proficiency (0–5) — these are treated as verified</Label>
             <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {assessment.skills.map((s) => (
-                <div key={s.name} className="rounded-md border border-slate-200 bg-white px-3 py-2.5">
-                  <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                <div key={s.name} className="rounded-md border border-app-line bg-app-surface px-3 py-2.5">
+                  <div className="flex items-center justify-between text-xs font-medium text-app-body">
                     <span className="truncate">{s.name}</span>
-                    <span className="tabular-nums text-[#068270]">
+                    <span className="tabular-nums text-app-accent">
                       {selfDraft[s.name] ?? s.currentProficiency}/5
                     </span>
                   </div>
@@ -252,10 +252,10 @@ const SkillGapRadarPage = () => {
           <div className="grid gap-4 lg:grid-cols-3">
             <Card className="flex flex-col items-center justify-center p-6">
               <Label>Overall job readiness</Label>
-              <div className="mt-3 text-5xl font-semibold tracking-tight text-slate-900">
+              <div className="mt-3 text-5xl font-semibold tracking-tight text-app-heading">
                 {assessment.readinessScore?.value ?? 0}%
               </div>
-              <p className="mt-2 max-w-xs text-center text-xs leading-5 text-slate-500">
+              <p className="mt-2 max-w-xs text-center text-xs leading-5 text-app-muted">
                 {assessment.readinessScore?.explanation}
               </p>
             </Card>
@@ -293,7 +293,7 @@ const SkillGapRadarPage = () => {
                   <Badge key={s} tone="green">{s}</Badge>
                 ))}
                 {!(assessment.strengths || []).length && (
-                  <span className="text-xs text-slate-400">Add your resume or self-assessments to surface strengths.</span>
+                  <span className="text-xs text-app-subtle">Add your resume or self-assessments to surface strengths.</span>
                 )}
               </div>
             </Card>
@@ -307,7 +307,7 @@ const SkillGapRadarPage = () => {
                   <Badge key={s} tone="red">{s}</Badge>
                 ))}
                 {!(assessment.weaknesses || []).length && (
-                  <span className="text-xs text-slate-400">No gaps detected — nice.</span>
+                  <span className="text-xs text-app-subtle">No gaps detected — nice.</span>
                 )}
               </div>
             </Card>
@@ -320,15 +320,15 @@ const SkillGapRadarPage = () => {
           >
             <div className="space-y-3">
               {(assessment.skills || []).map((s) => (
-                <details key={s.name} className="group rounded-lg border border-slate-200 bg-white">
+                <details key={s.name} className="group rounded-lg border border-app-line bg-app-surface">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5">
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#08A48D]/10 text-xs font-bold text-[#068270]">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#08A48D]/10 text-xs font-bold text-app-accent">
                         {s.learningPriority}
                       </div>
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-medium text-slate-900">{s.name}</div>
-                        <div className="text-[11px] text-slate-500">{s.category}</div>
+                        <div className="truncate text-sm font-medium text-app-heading">{s.name}</div>
+                        <div className="text-[11px] text-app-muted">{s.category}</div>
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2.5">
@@ -336,21 +336,21 @@ const SkillGapRadarPage = () => {
                       <VerifiedTag verified={s.verified} />
                     </div>
                   </summary>
-                  <div className="space-y-3 border-t border-slate-100 px-4 py-4">
+                  <div className="space-y-3 border-t border-app-line-soft px-4 py-4">
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
                         <Label>Evidence & confidence ({s.confidence}%)</Label>
-                        <p className="mt-1 text-xs leading-5 text-slate-600">{s.evidence}</p>
+                        <p className="mt-1 text-xs leading-5 text-app-muted-strong">{s.evidence}</p>
                       </div>
                       <div>
                         <Label>Why it's required</Label>
-                        <p className="mt-1 text-xs leading-5 text-slate-600">{s.recommendation?.whyRequired}</p>
+                        <p className="mt-1 text-xs leading-5 text-app-muted-strong">{s.recommendation?.whyRequired}</p>
                       </div>
                     </div>
                     {s.recommendation?.whatYouLack && (
                       <div>
                         <Label>What you're missing</Label>
-                        <p className="mt-1 text-xs leading-5 text-slate-600">{s.recommendation.whatYouLack}</p>
+                        <p className="mt-1 text-xs leading-5 text-app-muted-strong">{s.recommendation.whatYouLack}</p>
                       </div>
                     )}
                     <div className="grid gap-3 sm:grid-cols-2">
@@ -366,7 +366,7 @@ const SkillGapRadarPage = () => {
                         <Label>Practice exercises</Label>
                         <ul className="mt-1 space-y-1">
                           {(s.recommendation?.exercises || []).map((e) => (
-                            <li key={e} className="text-xs leading-5 text-slate-600">• {e}</li>
+                            <li key={e} className="text-xs leading-5 text-app-muted-strong">• {e}</li>
                           ))}
                         </ul>
                       </div>
@@ -374,7 +374,7 @@ const SkillGapRadarPage = () => {
                     {s.recommendation?.miniProject && (
                       <div className="rounded-md border border-[#08A48D]/25 bg-[#08A48D]/[0.06] px-4 py-3">
                         <Label>Mini-project idea</Label>
-                        <p className="mt-1 text-xs leading-5 text-slate-700">{s.recommendation.miniProject}</p>
+                        <p className="mt-1 text-xs leading-5 text-app-body">{s.recommendation.miniProject}</p>
                       </div>
                     )}
                     {(s.recommendation?.interviewQuestions || []).length > 0 && (
@@ -382,7 +382,7 @@ const SkillGapRadarPage = () => {
                         <Label>Interview questions to practice</Label>
                         <ul className="mt-1 space-y-1">
                           {s.recommendation.interviewQuestions.map((q) => (
-                            <li key={q} className="text-xs leading-5 text-slate-600">• {q}</li>
+                            <li key={q} className="text-xs leading-5 text-app-muted-strong">• {q}</li>
                           ))}
                         </ul>
                       </div>
@@ -402,7 +402,7 @@ const SkillGapRadarPage = () => {
           </Section>
 
           <Card className="flex flex-wrap items-center gap-3 p-5">
-            <p className="flex-1 text-xs leading-5 text-slate-500">
+            <p className="flex-1 text-xs leading-5 text-app-muted">
               Self-assessment changes update your gaps immediately — reports built on older numbers get
               flagged as stale instead of silently disappearing.
             </p>

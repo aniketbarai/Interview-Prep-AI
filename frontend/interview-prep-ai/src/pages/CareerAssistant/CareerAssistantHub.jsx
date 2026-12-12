@@ -80,14 +80,14 @@ const modeCards = [
 // Decorative sample shown only on the featured card
 const SamplePreview = ({ accent }) => (
   <div className="mt-6 hidden flex-1 flex-col justify-end gap-2 lg:flex">
-    <div className="max-w-[80%] rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+    <div className="max-w-[80%] rounded-md border border-app-line bg-app-surface-2 px-3 py-2 text-xs text-app-muted-strong">
       <span className="mr-1.5 font-semibold" style={{ color: accent }}>
         Q
       </span>
       Explain how the event loop works in Node.js.
     </div>
-    <div className="ml-auto max-w-[80%] rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 shadow-sm">
-      <span className="mr-1.5 font-semibold text-emerald-600">A</span>
+    <div className="ml-auto max-w-[80%] rounded-md border border-app-line bg-app-surface px-3 py-2 text-xs text-app-body shadow-sm">
+      <span className="mr-1.5 font-semibold text-emerald-600 dark:text-emerald-400">A</span>
       Model answer, key points and how to improve yours…
     </div>
     <div className="flex items-center gap-1.5 pl-1 pt-1">
@@ -123,7 +123,7 @@ const ToolCard = ({ index, card, onClick }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: 0.05 + index * 0.06, ease: "easeOut" }}
       whileTap={{ scale: 0.99 }}
-      className={`group relative flex min-h-[170px] flex-col overflow-hidden rounded-lg border border-slate-200 bg-white p-5 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/10 ${card.layout}`}
+      className={`group relative flex min-h-[170px] flex-col overflow-hidden rounded-lg border border-app-line bg-app-surface p-5 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-app-line-strong hover:shadow-lg hover:shadow-slate-900/10 ${card.layout}`}
       style={{ "--x": "50%", "--y": "50%" }}
     >
       {/* spotlight */}
@@ -146,14 +146,14 @@ const ToolCard = ({ index, card, onClick }) => {
         >
           <Icon className="text-lg" />
         </div>
-        <span className="font-mono text-xs text-slate-400">0{index + 1}</span>
+        <span className="font-mono text-xs text-app-subtle">0{index + 1}</span>
       </div>
 
       <div className="relative mt-5">
         <div className="flex flex-wrap items-center gap-2">
           <h3
-            className={`font-semibold tracking-tight text-slate-900 ${
-              card.featured ? "text-2xl" : "text-lg"
+            className={`font-semibold tracking-tight text-app-heading ${
+ card.featured ? "text-2xl" : "text-lg"
             }`}
           >
             {card.title}
@@ -166,8 +166,8 @@ const ToolCard = ({ index, card, onClick }) => {
           </span>
         </div>
         <p
-          className={`mt-2 leading-6 text-slate-500 ${
-            card.featured ? "max-w-md text-sm" : "text-[13px]"
+          className={`mt-2 leading-6 text-app-muted ${
+ card.featured ? "max-w-md text-sm" : "text-[13px]"
           }`}
         >
           {card.description}
@@ -176,7 +176,7 @@ const ToolCard = ({ index, card, onClick }) => {
 
       {card.featured && <SamplePreview accent={card.accent} />}
 
-      <div className="relative mt-auto flex items-center gap-1.5 pt-5 text-xs font-semibold text-slate-400 transition-colors group-hover:text-slate-900">
+      <div className="relative mt-auto flex items-center gap-1.5 pt-5 text-xs font-semibold text-app-subtle transition-colors group-hover:text-app-heading">
         <span>Open</span>
         <LuArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
       </div>
@@ -195,22 +195,22 @@ const CareerAssistantHub = () => {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="mb-5 flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between"
+          className="mb-5 flex flex-col gap-3 border-b border-app-line pb-5 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-md border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-violet-200 dark:border-violet-800/70 bg-violet-50 dark:bg-violet-950/45 px-2.5 py-1 text-xs font-semibold text-violet-700 dark:text-violet-300">
               <LuSparkles />
               <span>AI Career Assistant</span>
             </div>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-app-heading sm:text-3xl">
               What do you want to work on today?
             </h1>
-            <p className="mt-1.5 text-sm leading-6 text-slate-500">
+            <p className="mt-1.5 text-sm leading-6 text-app-muted">
               Pick a tool below — it opens in its own page so you can focus.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-start rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 sm:self-auto">
+          <div className="flex items-center gap-2 self-start rounded-md border border-app-line bg-app-surface px-3 py-1.5 text-xs font-medium text-app-muted-strong sm:self-auto">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -226,7 +226,7 @@ const CareerAssistantHub = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.05 }}
           onClick={() => navigate("/career-intelligence")}
-          className="group mb-5 w-full overflow-hidden rounded-lg border border-slate-200 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#08A48D]/40 hover:shadow-lg hover:shadow-slate-900/10"
+          className="group mb-5 w-full overflow-hidden rounded-lg border border-app-line bg-app-surface text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#08A48D]/40 hover:shadow-lg hover:shadow-slate-900/10"
         >
           <div className="h-1 w-full bg-gradient-to-r from-[#08A48D] via-[#0dc4a8] to-teal-300" />
           <div className="flex flex-wrap items-center justify-between gap-4 p-5">
@@ -235,13 +235,13 @@ const CareerAssistantHub = () => {
                 <LuSparkles className="text-lg" />
               </div>
               <div>
-                <div className="text-[11px] font-medium uppercase tracking-wider text-[#068270]">
+                <div className="text-[11px] font-medium uppercase tracking-wider text-app-accent">
                   New · Connected workflow
                 </div>
-                <h2 className="mt-1 text-base font-semibold tracking-tight text-slate-900">
+                <h2 className="mt-1 text-base font-semibold tracking-tight text-app-heading">
                   Career Intelligence Suite
                 </h2>
-                <p className="mt-1 max-w-xl text-xs leading-5 text-slate-500">
+                <p className="mt-1 max-w-xl text-xs leading-5 text-app-muted">
                   JD Decoder → Skill Gap Radar → Company Interview Intelligence — plus a personalised
                   preparation roadmap and a unified report that ties it all together.
                 </p>

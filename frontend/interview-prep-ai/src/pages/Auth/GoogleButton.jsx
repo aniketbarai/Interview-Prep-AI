@@ -87,19 +87,19 @@ const GoogleButton = () => {
       disabled={isLoading}
       onClick={handleGoogleLogin}
       className="
-        w-full h-12 mt-4 px-4
-        rounded-xl border border-gray-200
-        bg-white flex items-center justify-center gap-3
-        text-sm font-medium text-gray-700
-        shadow-sm
-        hover:bg-gray-50 hover:border-gray-300
-        transition-all
-        disabled:opacity-60 disabled:cursor-not-allowed
-      "
+ w-full h-12 mt-4 px-4
+ rounded-xl border border-app-line
+ bg-app-surface flex items-center justify-center gap-3
+ text-sm font-medium text-app-body
+ shadow-sm
+ hover:bg-app-surface-2 hover:border-app-line-strong
+ transition-all
+ disabled:opacity-60 disabled:cursor-not-allowed
+ "
     >
       {isLoading ? (
         <>
-          <div className="w-4 h-4 border-2 border-gray-300 border-t-black rounded-full animate-spin" />
+          <div className="w-4 h-4 border-2 border-app-line-strong border-t-black rounded-full animate-spin" />
           <span>Signing you in...</span>
         </>
       ) : (

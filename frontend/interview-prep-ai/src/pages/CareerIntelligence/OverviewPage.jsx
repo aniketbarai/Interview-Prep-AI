@@ -77,7 +77,7 @@ const OverviewPage = () => {
       )}
 
       {error && (
-        <Card className="border-rose-200 bg-rose-50/60 p-5 text-sm text-rose-700">{error}</Card>
+        <Card className="border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/45 p-5 text-sm text-rose-700 dark:text-rose-300">{error}</Card>
       )}
 
       {stats && (
@@ -102,10 +102,10 @@ const OverviewPage = () => {
           <div className="grid gap-4 lg:grid-cols-3">
             <Card accent className="p-6 lg:col-span-2">
               <Label>Recommended next action</Label>
-              <h2 className="mt-2 text-lg font-semibold tracking-tight text-slate-900">
+              <h2 className="mt-2 text-lg font-semibold tracking-tight text-app-heading">
                 {stats.recommendedNextAction?.step}
               </h2>
-              <p className="mt-1 text-sm leading-6 text-slate-600">
+              <p className="mt-1 text-sm leading-6 text-app-muted-strong">
                 {stats.recommendedNextAction?.detail}
               </p>
               <PrimaryButton className="mt-4" onClick={() => navigate(stats.recommendedNextAction?.route || "/career-intelligence/jd-decoder")}>
@@ -122,30 +122,30 @@ const OverviewPage = () => {
                       <LuCalendarClock />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-slate-900">
+                      <div className="text-sm font-semibold text-app-heading">
                         {stats.upcomingInterview.companyName}
                       </div>
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-app-muted">
                         {new Date(stats.upcomingInterview.date).toLocaleDateString()} · {stats.upcomingInterview.jobTitle || "—"}
                       </div>
                     </div>
                   </div>
                 </div>
               ) : (
-                <p className="mt-3 text-xs leading-5 text-slate-500">
+                <p className="mt-3 text-xs leading-5 text-app-muted">
                   No interview date scheduled yet. Set one when you run Company Intelligence and
                   the roadmap will adapt to it.
                 </p>
               )}
-              <div className="mt-4 border-t border-slate-100 pt-4">
+              <div className="mt-4 border-t border-app-line-soft pt-4">
                 <Label>Roadmap progress</Label>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-app-surface-3">
                   <div
                     className="h-full rounded-full bg-[#08A48D] transition-all"
                     style={{ width: `${stats.roadmapProgress}%` }}
                   />
                 </div>
-                <div className="mt-1.5 text-xs tabular-nums text-slate-500">
+                <div className="mt-1.5 text-xs tabular-nums text-app-muted">
                   {stats.roadmapProgress}% complete · {stats.totalReports} report{stats.totalReports === 1 ? "" : "s"} saved
                 </div>
               </div>
@@ -160,8 +160,8 @@ const OverviewPage = () => {
               </div>
               <ol className="mt-4 space-y-2.5">
                 {workflowSteps.map((step, i) => (
-                  <li key={step} className="flex items-start gap-2.5 text-xs leading-5 text-slate-600">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#08A48D]/10 text-[10px] font-bold text-[#068270]">
+                  <li key={step} className="flex items-start gap-2.5 text-xs leading-5 text-app-muted-strong">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#08A48D]/10 text-[10px] font-bold text-app-accent">
                       {i + 1}
                     </span>
                     {step}
@@ -186,24 +186,24 @@ const OverviewPage = () => {
                   }
                 />
               ) : (
-                <div className="mt-3 divide-y divide-slate-100">
+                <div className="mt-3 divide-y divide-app-line-soft">
                   {recent.map((item) => (
                     <button
                       key={item._id}
                       type="button"
                       onClick={() => navigate(`/career-intelligence/jd-decoder?job=${item._id}`)}
-                      className="flex w-full items-center justify-between gap-3 py-3 text-left transition-colors hover:bg-slate-50"
+                      className="flex w-full items-center justify-between gap-3 py-3 text-left transition-colors hover:bg-app-surface-2"
                     >
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-medium text-slate-900">
+                        <div className="truncate text-sm font-medium text-app-heading">
                           {item.jobTitle || "Untitled role"}
                         </div>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-app-muted">
                           {item.companyName || "Unknown company"} ·{" "}
                           {new Date(item.createdAt).toLocaleDateString()}
                         </div>
                       </div>
-                      <div className="shrink-0 rounded-md border border-[#08A48D]/25 bg-[#08A48D]/10 px-2 py-1 text-xs font-medium text-[#068270]">
+                      <div className="shrink-0 rounded-md border border-[#08A48D]/25 bg-[#08A48D]/10 px-2 py-1 text-xs font-medium text-app-accent">
                         {item.complexityScore?.score ?? "—"} complexity
                       </div>
                     </button>

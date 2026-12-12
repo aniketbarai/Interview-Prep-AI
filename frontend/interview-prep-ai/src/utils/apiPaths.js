@@ -17,6 +17,7 @@ export const API_PATHS = {
     LOGIN: "/api/auth/login", // Authenticate user & return JWT token
     GOOGLE: "/api/auth/google", // Firebase Google ID token exchange
     GET_PROFILE: "/api/auth/profile", // Get logged-in user details
+    UPDATE_PROFILE: "/api/auth/profile", // PATCH — update the signed-in user's name
   },
 
   IMAGE: {
