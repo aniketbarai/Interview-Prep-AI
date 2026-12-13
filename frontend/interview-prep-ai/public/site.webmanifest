@@ -1,0 +1,23 @@
+{
+  "name": "IntervyoPrep",
+  "short_name": "IntervyoPrep",
+  "description": "AI interview preparation workspace — tailored questions, model answers and instant feedback.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080c12",
+  "theme_color": "#080c12",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

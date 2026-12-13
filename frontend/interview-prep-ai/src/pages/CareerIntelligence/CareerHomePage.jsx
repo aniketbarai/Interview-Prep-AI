@@ -156,7 +156,7 @@ const CareerHomePage = () => {
               className="group flex h-full flex-col rounded-lg border border-app-line bg-app-surface p-4 text-left shadow-sm transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/[0.03]"
             >
               <div className="flex items-center justify-between">
-                <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
+                <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-app-accent/25">
                   <Icon className="text-sm" />
                 </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-app-subtle">Step {step.id}</span>

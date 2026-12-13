@@ -364,7 +364,7 @@ const SavedReportsPage = () => {
                   <button
                     type="button"
                     onClick={() => handleDeleteJd(item)}
-                    className="flex h-8 w-8 items-center justify-center rounded-md border border-app-line text-app-subtle transition-colors hover:border-rose-200 dark:border-rose-800/70 hover:text-rose-600 dark:text-rose-400"
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-app-line text-app-subtle transition-colors hover:border-rose-200 dark:border-rose-500/30 hover:text-rose-600 dark:text-rose-400"
                     aria-label="Delete analysis"
                   >
                     <LuTrash2 className="text-xs" />

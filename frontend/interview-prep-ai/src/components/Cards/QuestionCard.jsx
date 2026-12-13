@@ -62,9 +62,9 @@ const QuestionCard = ({
  text-xs font-medium
  px-2 sm:px-3 py-1
  rounded
- text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/45
- border border-indigo-100
- hover:border-indigo-300
+ text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/10
+ border border-indigo-200 dark:border-indigo-500/30
+ hover:border-indigo-300 dark:hover:border-indigo-500/50
  transition
  "
           >
@@ -86,9 +86,9 @@ const QuestionCard = ({
  text-xs font-medium
  px-2 sm:px-3 py-1
  rounded
- text-cyan-700 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/45
- border border-cyan-100
- hover:border-cyan-300
+ text-cyan-700 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-500/10
+ border border-cyan-200 dark:border-cyan-500/30
+ hover:border-cyan-300 dark:hover:border-cyan-500/50
  transition
  "
           >

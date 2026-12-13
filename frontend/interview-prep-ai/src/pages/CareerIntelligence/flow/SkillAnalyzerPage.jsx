@@ -189,7 +189,7 @@ const SkillAnalyzerPage = () => {
             }}
             className="mt-4 flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-app-line-strong bg-app-surface-2 px-6 py-8 text-center"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
+            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-app-accent/25">
               <LuFileText className="text-lg" />
             </div>
             <p className="mt-3 text-sm font-medium text-app-body-strong">
@@ -347,7 +347,7 @@ const SkillAnalyzerPage = () => {
             <Panel className="p-5">
               <SectionTitle hint="Genuinely evidenced — not just listed">
                 <span className="inline-flex items-center gap-1.5">
-                  <LuAward className="text-[#08A48D]" /> Standout skills
+                  <LuAward className="text-app-accent" /> Standout skills
                 </span>
               </SectionTitle>
               <div className="mt-3">
@@ -368,7 +368,7 @@ const SkillAnalyzerPage = () => {
               </div>
               {!!analysis?.suggestedRoles?.length && (
                 <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-app-line-soft pt-3">
-                  <LuTarget className="text-xs text-[#08A48D]" />
+                  <LuTarget className="text-xs text-app-accent" />
                   <span className="mr-1 text-[11px] font-medium uppercase tracking-wider text-app-muted">Realistic next roles</span>
                   {analysis.suggestedRoles.map((role) => (
                     <Pill key={role} tone="teal">

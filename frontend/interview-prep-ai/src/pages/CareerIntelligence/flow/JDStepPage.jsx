@@ -368,7 +368,7 @@ const JDStepPage = () => {
                 <div className="text-[11px] font-medium uppercase tracking-wider text-app-muted">Hidden / implied</div>
                 <ul className="mt-1.5 space-y-1.5">
                   {(shown.hiddenRequirements || []).slice(0, 5).map((h, i) => (
-                    <li key={i} className="rounded-md border border-violet-100 bg-violet-50/50 dark:bg-violet-950/45 px-3 py-2 text-[11px] leading-4 text-violet-900">
+                    <li key={i} className="rounded-md border border-violet-100 bg-violet-50/50 px-3 py-2 text-[11px] leading-4 text-violet-900 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-200">
                       <span className="font-medium">{h.text}</span>
                       {h.explanation ? ` — ${h.explanation}` : ""}
                     </li>

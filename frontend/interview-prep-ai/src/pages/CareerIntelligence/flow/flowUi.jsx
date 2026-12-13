@@ -62,7 +62,7 @@ export const PageHeader = ({ step, title, subtitle, right = null }) => (
   <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
     <div>
       <div className="flex items-center gap-2">
-        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[#08A48D]/10 px-2 text-[11px] font-bold text-app-accent ring-1 ring-[#08A48D]/25">
+        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[#08A48D]/10 px-2 text-[11px] font-bold text-app-accent ring-1 ring-app-accent/25">
           STEP {step} / 5
         </span>
         <span className="text-[11px] font-medium uppercase tracking-wider text-app-subtle">
@@ -170,11 +170,11 @@ export const Pill = ({ children, tone = "slate", className = "" }) => {
   const tones = {
     slate: "border-app-line bg-app-surface-2 text-app-muted-strong",
     teal: "border-[#08A48D]/25 bg-[#08A48D]/10 text-app-accent",
-    green: "border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/45 text-emerald-700 dark:text-emerald-300",
-    red: "border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/45 text-rose-700 dark:text-rose-300",
-    amber: "border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/45 text-amber-700 dark:text-amber-300",
-    violet: "border-violet-200 dark:border-violet-800/70 bg-violet-50 dark:bg-violet-950/45 text-violet-700 dark:text-violet-300",
-    blue: "border-sky-200 dark:border-sky-800/70 bg-sky-50 dark:bg-sky-950/45 text-sky-700 dark:text-sky-300",
+    green: "border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    red: "border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300",
+    amber: "border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    violet: "border-violet-200 dark:border-violet-500/30 bg-violet-50 dark:bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    blue: "border-sky-200 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-300",
   };
   return (
     <span
@@ -192,7 +192,7 @@ export const Button = ({ children, variant = "primary", className = "", loading 
     secondary:
       "border border-app-line bg-app-surface text-app-body hover:border-[#08A48D]/40 hover:text-app-accent",
     ghost: "text-app-muted-strong hover:bg-app-surface-3",
-    danger: "border border-rose-200 dark:border-rose-800/70 bg-app-surface text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:bg-rose-950/45",
+    danger: "border border-rose-200 bg-app-surface text-rose-600 hover:bg-app-danger-soft dark:border-rose-500/30 dark:text-rose-400",
   };
   return (
     <button
@@ -227,11 +227,11 @@ export const textareaClass =
 
 export const Notice = ({ tone = "info", children, title = null }) => {
   const tones = {
-    info: { wrap: "border-sky-200/70 dark:border-sky-800/70 bg-sky-50/70 dark:bg-sky-950/45 text-sky-900", icon: LuInfo, iconColor: "text-sky-600 dark:text-sky-400" },
-    warn: { wrap: "border-amber-200/70 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/45 text-amber-900", icon: LuTriangleAlert, iconColor: "text-amber-600 dark:text-amber-400" },
-    error: { wrap: "border-rose-200/70 dark:border-rose-800/70 bg-rose-50/70 dark:bg-rose-950/45 text-rose-900", icon: LuTriangleAlert, iconColor: "text-rose-600 dark:text-rose-400" },
-    success: { wrap: "border-emerald-200/70 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/45 text-emerald-900", icon: LuCircleCheck, iconColor: "text-emerald-600 dark:text-emerald-400" },
-    neutral: { wrap: "border-violet-200/70 dark:border-violet-800/70 bg-violet-50/60 dark:bg-violet-950/45 text-violet-900", icon: LuInfo, iconColor: "text-violet-600 dark:text-violet-400" },
+    info: { wrap: "border-sky-200/70 dark:border-sky-500/30 bg-sky-50/70 dark:bg-sky-500/10 text-sky-900 dark:text-sky-200", icon: LuInfo, iconColor: "text-sky-600 dark:text-sky-400" },
+    warn: { wrap: "border-amber-200/70 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-500/10 text-amber-900 dark:text-amber-200", icon: LuTriangleAlert, iconColor: "text-amber-600 dark:text-amber-400" },
+    error: { wrap: "border-rose-200/70 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 text-rose-900 dark:text-rose-200", icon: LuTriangleAlert, iconColor: "text-rose-600 dark:text-rose-400" },
+    success: { wrap: "border-emerald-200/70 dark:border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-500/10 text-emerald-900 dark:text-emerald-200", icon: LuCircleCheck, iconColor: "text-emerald-600 dark:text-emerald-400" },
+    neutral: { wrap: "border-violet-200/70 dark:border-violet-500/30 bg-violet-50/60 dark:bg-violet-500/10 text-violet-900 dark:text-violet-200", icon: LuInfo, iconColor: "text-violet-600 dark:text-violet-400" },
   };
   const t = tones[tone] || tones.info;
   const Icon = t.icon;
@@ -249,7 +249,7 @@ export const Notice = ({ tone = "info", children, title = null }) => {
 export const LoadingBlock = ({ label = "Working…", hint = null, rows = 4 }) => (
   <div className="rounded-lg border border-app-line bg-app-surface p-6">
     <div className="flex items-center gap-2.5 text-sm font-medium text-app-body-strong">
-      <LuLoaderCircle className="animate-spin text-[#08A48D]" />
+      <LuLoaderCircle className="animate-spin text-app-accent" />
       {label}
     </div>
     {hint && <p className="mt-1 text-xs text-app-muted">{hint}</p>}
@@ -294,7 +294,7 @@ export const ReadinessRing = ({ value = 0, size = 116, label = "Readiness", capt
     <div className="flex items-center gap-4">
       <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
         <svg width={size} height={size} className="-rotate-90">
-          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e2e8f0" strokeWidth={stroke} />
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-app-line-strong" />
           <circle
             cx={size / 2}
             cy={size / 2}
@@ -342,7 +342,7 @@ export const LevelBar = ({ current = 0, required = 0, compact = false }) => {
 
 export const StatusDot = ({ status }) => {
   const colors = { pass: "bg-emerald-500", warn: "bg-amber-500", fail: "bg-rose-500" };
-  return <span className={`inline-block h-2 w-2 shrink-0 rounded-full ${colors[status] || "bg-slate-300"}`} />;
+  return <span className={`inline-block h-2 w-2 shrink-0 rounded-full ${colors[status] || "bg-app-line-strong"}`} />;
 };
 
 export const ProgressBar = ({ value = 0, className = "" }) => (

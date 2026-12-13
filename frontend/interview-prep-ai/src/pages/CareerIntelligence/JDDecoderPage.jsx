@@ -461,7 +461,7 @@ const JDDecoderPage = () => {
           </Section>
 
           <Card className="flex flex-wrap items-center gap-3 p-5">
-            <LuRefreshCw className="text-[#08A48D]" />
+            <LuRefreshCw className="text-app-accent" />
             <p className="flex-1 text-xs leading-5 text-app-muted">
               Every analysis is saved to your account — revisit it any time from Saved Reports. Edit the
               text above and hit “Re-analyze” to create a new version.

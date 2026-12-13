@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Icons generated from the brand lockup: a rounded dark tile with the
+         teal monogram, plus a transparent mark for tabs on light chrome. -->
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" type="image/png" href="/favicon-mark.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IntervyoPrep — A Smarter Way to Build Your Career Advantage</title>
@@ -21,8 +24,13 @@
     <link rel="canonical" href="https://interview-prep-ai-rho.vercel.app" />
 
     <!-- Theme / Browser -->
-    <meta name="theme-color" content="#0f172a" />
+    <!-- theme-color follows the active theme so mobile browser chrome matches
+         the page instead of always showing a light one. -->
     <meta name="color-scheme" content="light dark" />
+    <!-- One tag only: media-based theme-color pairs cannot be updated at
+         runtime, so the boot script below re-writes this single value once the
+         saved theme is known. The default matches the dark brand tile. -->
+    <meta name="theme-color" content="#080c12" />
     <meta name="application-name" content="IntervyoPrep" />
     <meta name="format-detection" content="telephone=no" />
 
@@ -35,6 +43,7 @@
       content="Discover your strengths, bridge your skill gaps, explore opportunities, and prepare for the future of work — all in one intelligent workspace."
     />
     <meta property="og:image" content="https://interviewprepai.com/og-image.png" />
+    <meta property="og:image:alt" content="IntervyoPrep — AI interview preparation workspace" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="IntervyoPrep" />
@@ -49,6 +58,7 @@
       content="Discover your strengths, bridge your skill gaps, explore opportunities, and prepare for the future of work — all in one intelligent workspace."
     />
     <meta name="twitter:image" content="https://interviewprepai.com/og-image.png" />
+    <meta name="twitter:image:alt" content="IntervyoPrep — AI interview preparation workspace" />
     <meta name="twitter:creator" content="@interviewprepai" />
 
     <!-- PWA / Manifest -->
@@ -77,6 +87,8 @@
               window.matchMedia("(prefers-color-scheme: dark)").matches);
           if (dark) document.documentElement.classList.add("dark");
           document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#080c12" : "#f8fafc");
         } catch (e) {}
       })();
     </script>

@@ -39,15 +39,15 @@ const RoleInfoHeader = ({
           {/* Badges */}
           <div className="flex flex-wrap gap-2 md:gap-3 mt-6">
 
-            <div className="text-[11px] md:text-xs font-semibold text-white bg-black px-3 md:px-4 py-1.5 rounded-full">
+            <div className="rounded-full bg-app-inverse px-3 py-1.5 text-[11px] font-semibold text-app-fg md:px-4 md:text-xs">
               Experience: {experience} {exp === 1 ? "Year" : "Years"}
             </div>
 
-            <div className="text-[11px] md:text-xs font-semibold text-white bg-black px-3 md:px-4 py-1.5 rounded-full">
+            <div className="rounded-full bg-app-inverse px-3 py-1.5 text-[11px] font-semibold text-app-fg md:px-4 md:text-xs">
               {questions} Q&A
             </div>
 
-            <div className="text-[11px] md:text-xs font-semibold text-white bg-black px-3 md:px-4 py-1.5 rounded-full">
+            <div className="rounded-full bg-app-inverse px-3 py-1.5 text-[11px] font-semibold text-app-fg md:px-4 md:text-xs">
               Updated: {lastUpdated}
             </div>
 
@@ -55,12 +55,12 @@ const RoleInfoHeader = ({
         </div>
 
         {/* Background blobs (hidden on small screens to avoid overlap) */}
-        <div className="hidden md:flex w-[30vw] h-[200px] absolute top-0 right-0 items-center justify-center opacity-70">
+        <div className="pointer-events-none absolute right-0 top-0 hidden h-[200px] w-[30vw] items-center justify-center opacity-40 dark:opacity-25 md:flex">
 
-          <div className="w-16 h-16 bg-lime-400 blur-[70px] animate-blob1"></div>
-          <div className="w-16 h-16 bg-teal-400 blur-[70px] animate-blob2"></div>
-          <div className="w-16 h-16 bg-cyan-300 blur-[60px] animate-blob3"></div>
-          <div className="w-16 h-16 bg-fuchsia-400 blur-[60px] animate-blob1"></div>
+          <div className="h-16 w-16 animate-blob1 rounded-full bg-teal-400/80 blur-[70px]"></div>
+          <div className="h-16 w-16 animate-blob2 rounded-full bg-teal-400/70 blur-[70px]"></div>
+          <div className="h-16 w-16 animate-blob3 rounded-full bg-cyan-300/60 blur-[60px] dark:bg-cyan-500/40"></div>
+          <div className="h-16 w-16 animate-blob1 rounded-full bg-emerald-300/50 blur-[60px] dark:bg-emerald-500/25"></div>
 
         </div>
 

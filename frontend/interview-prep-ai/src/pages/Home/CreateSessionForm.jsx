@@ -75,7 +75,7 @@ const CreateSessionForm = ({ onClose }) => {
     <div className="w-full">
       {/* Header Info Banner Section */}
       <div className="mb-6 flex items-start gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#e9faf6_0%,#d2f2ea_100%)] text-[#08A48D] shadow-sm">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#e9faf6_0%,#d2f2ea_100%)] text-app-accent shadow-sm ring-1 ring-inset ring-[#08A48D]/10 dark:bg-[linear-gradient(135deg,rgba(13,196,168,0.16)_0%,rgba(15,21,29,0.9)_100%)] dark:ring-white/10">
           <LuSparkles className="text-xl" />
         </div>
 
@@ -125,13 +125,13 @@ const CreateSessionForm = ({ onClose }) => {
             value={formData.description}
             onChange={({ target }) => handleChange("description", target.value)}
             placeholder="Add goals, target companies, or preferences..."
-            className="min-h-[112px] w-full rounded-2xl border border-app-line bg-app-surface px-4 py-3 text-sm text-app-heading shadow-[0_12px_30px_-22px_rgba(15,23,42,0.25)] outline-none transition-all duration-200 placeholder:text-app-subtle focus:border-[#0dc4a8] focus:ring-4 focus:ring-[#08A48D]/15"
+            className="min-h-[112px] w-full rounded-2xl border border-app-line bg-app-surface px-4 py-3 text-sm text-app-heading shadow-[0_12px_30px_-22px_rgba(15,23,42,0.25)] outline-none dark:shadow-none transition-all duration-200 placeholder:text-app-subtle focus:border-[#0dc4a8] focus:ring-4 focus:ring-[#08A48D]/15"
           />
         </div>
 
         {/* Error Notification Block */}
         {error && (
-          <p className="rounded-2xl border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/45 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
+          <p className="rounded-2xl border border-rose-200 bg-app-danger-soft px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:text-rose-300">
             {error}
           </p>
         )}

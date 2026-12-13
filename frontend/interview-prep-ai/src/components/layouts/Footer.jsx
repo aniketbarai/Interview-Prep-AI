@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { LuArrowRight, LuGithub, LuLinkedin } from "react-icons/lu";
 
-import logo from "../../assets/logo.png";
+import BrandLogo from "../BrandLogo";
 
 const productLinks = [
   { label: "Home", to: "/" },
@@ -36,7 +36,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="max-w-sm sm:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <img src={logo} alt="IntervyoPrep" className="h-7 w-auto sm:h-8" />
+              <BrandLogo className="h-6 w-auto sm:h-7" />
             </Link>
             <p className="mt-3 text-sm leading-5 text-app-muted-strong">
               Discover your strengths, bridge your skill gaps, explore
@@ -131,7 +131,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-app-line bg-app-surface text-app-muted transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/10 hover:text-[#08A48D]"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-app-line bg-app-surface text-app-muted transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/10 hover:text-app-accent"
                 >
                   <LuGithub />
                 </a>
@@ -140,7 +140,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-app-line bg-app-surface text-app-muted transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/10 hover:text-[#08A48D]"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-app-line bg-app-surface text-app-muted transition-colors hover:border-[#08A48D]/40 hover:bg-[#08A48D]/10 hover:text-app-accent"
                 >
                   <LuLinkedin />
                 </a>

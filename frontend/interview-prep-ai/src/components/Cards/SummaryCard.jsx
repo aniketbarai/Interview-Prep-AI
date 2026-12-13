@@ -30,23 +30,23 @@ const SummaryCard = ({
     >
       {/* TOP SECTION */}
       <div
-        className="relative rounded-t-xl p-4 sm:p-5 flex items-start gap-3 sm:gap-4"
-        style={{ background: colors.bgcolor }}
+        className="relative flex items-start gap-3 rounded-t-xl bg-[image:var(--card-bg)] p-4 sm:p-5 sm:gap-4 dark:bg-[image:var(--card-bg-dark)]"
+        style={{ "--card-bg": colors.bgcolor, "--card-bg-dark": "linear-gradient(135deg, rgba(13,196,168,0.16) 0%, rgba(15,21,29,0.92) 100%)" }}
       >
         {/* INITIALS */}
-        <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-app-surface rounded-md flex items-center justify-center">
-          <span className="text-base sm:text-lg font-semibold text-black">
+        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-app-surface shadow-sm ring-1 ring-app-line sm:h-12 sm:w-12">
+          <span className="text-base font-semibold text-app-heading-strong sm:text-lg">
             {getInitials(role)}
           </span>
         </div>
 
         {/* CONTENT */}
         <div className="flex-grow min-w-0">
-          <h2 className="text-base sm:text-lg font-semibold text-black truncate">
+          <h2 className="truncate text-base font-semibold text-app-heading-strong sm:text-lg">
             {role}
           </h2>
 
-          <p className="text-xs sm:text-sm text-app-body-strong mt-1 line-clamp-2">
+          <p className="mt-1 line-clamp-2 text-xs text-app-body-strong sm:text-sm">
             {topicsToFocus}
           </p>
         </div>
@@ -62,11 +62,11 @@ const SummaryCard = ({
  flex items-center gap-1 
  text-xs font-medium 
  text-rose-600 dark:text-rose-400 
- bg-rose-50 dark:bg-rose-950/45 
+ bg-rose-50 dark:bg-rose-500/10 
  px-2 py-1 
  rounded 
- border border-rose-200 dark:border-rose-800/70 
- hover:border-rose-300 
+ border border-rose-200 dark:border-rose-500/30 
+ hover:border-rose-300 dark:hover:border-rose-500/50 
  transition
  "
         >

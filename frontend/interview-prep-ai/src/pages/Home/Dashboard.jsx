@@ -41,7 +41,7 @@ const Dashboard = () => {
             count + (session?.questions?.filter((q) => q?.isPinned)?.length || 0),
           0
         ),
-        bar: "bg-sky-500",
+        bar: "bg-sky-500 dark:bg-sky-400",
       },
       {
         label: "Practice depth",
@@ -49,7 +49,7 @@ const Dashboard = () => {
           (count, session) => count + (session?.questions?.length || 0),
           0
         )} Qs`,
-        bar: "bg-emerald-500",
+        bar: "bg-emerald-500 dark:bg-emerald-400",
       },
     ],
     [sessions]
@@ -113,7 +113,7 @@ const Dashboard = () => {
           <div className="flex flex-col gap-6 px-5 py-6 sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <div className="max-w-2xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-app-line bg-app-surface-2 px-2.5 py-1 text-xs font-medium text-app-muted-strong">
-                <LuLayoutGrid className="text-[#08A48D]" />
+                <LuLayoutGrid className="text-app-accent" />
                 <span>Interview session dashboard</span>
               </div>
 
@@ -185,7 +185,7 @@ const Dashboard = () => {
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="mx-auto max-w-2xl rounded-lg border border-app-line bg-app-surface px-6 py-10 text-center shadow-sm sm:px-10"
           >
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-app-accent/25">
               <LuPlus className="text-2xl" />
             </div>
 
@@ -228,7 +228,7 @@ const Dashboard = () => {
                   exit={{ opacity: 0, scale: 0.97 }}
                   whileHover={{ y: -3 }}
                   transition={{ duration: 0.25, delay: index * 0.03, ease: "easeOut" }}
-                  className="rounded-lg transition-shadow duration-200 hover:shadow-lg hover:shadow-slate-900/10"
+                  className="rounded-lg transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-black/40"
                 >
                   <SummaryCard
                     colors={CARD_BG[index % CARD_BG.length]}
@@ -259,7 +259,7 @@ const Dashboard = () => {
         <button
           type="button"
           onClick={() => setOpenCreateModal(true)}
-          className="fixed bottom-5 right-5 z-20 inline-flex h-11 items-center gap-2 rounded-md bg-app-inverse px-4 text-sm font-medium text-app-fg shadow-lg shadow-slate-900/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#08A48D] sm:right-8"
+          className="fixed bottom-5 right-5 z-20 inline-flex h-11 items-center gap-2 rounded-md bg-app-inverse px-4 text-sm font-medium text-app-fg shadow-lg shadow-black/10 dark:shadow-black/50 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#08A48D] sm:right-8"
         >
           <LuPlus className="text-lg" />
           <span className="hidden sm:inline">Add new</span>

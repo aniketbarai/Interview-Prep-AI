@@ -15,9 +15,9 @@ export const Badge = ({ children, tone = "slate" }) => {
   const tones = {
     slate: "border-app-line bg-app-surface-2 text-app-muted-strong",
     teal: "border-[#08A48D]/25 bg-[#08A48D]/10 text-app-accent",
-    green: "border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/45 text-emerald-700 dark:text-emerald-300",
-    violet: "border-violet-200 dark:border-violet-800/70 bg-violet-50 dark:bg-violet-950/45 text-violet-700 dark:text-violet-300",
-    red: "border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/45 text-rose-700 dark:text-rose-300",
+    green: "border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    violet: "border-violet-200 dark:border-violet-500/30 bg-violet-50 dark:bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    red: "border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300",
   };
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${tones[tone] || tones.slate}`}>
@@ -43,7 +43,7 @@ export const Section = ({ title, children, defaultOpen = true, right = null }) =
         className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-app-surface-2"
       >
         <div className="flex items-center gap-2.5">
-          <span className={`text-[#08A48D] transition-transform duration-200 ${open ? "rotate-90" : ""}`}>▶</span>
+          <span className={`text-app-accent transition-transform duration-200 ${open ? "rotate-90" : ""}`}>▶</span>
           <h3 className="text-sm font-semibold text-app-heading">{title}</h3>
         </div>
         {right}
@@ -62,7 +62,7 @@ export const StatCard = ({ label, value, sub, icon: Icon }) => (
         {sub && <div className="mt-1 text-xs text-app-muted">{sub}</div>}
       </div>
       {Icon && (
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-app-accent/25">
           <Icon className="text-base" />
         </div>
       )}
@@ -77,13 +77,14 @@ export const ProgressRing = ({ value = 0, size = 96, stroke = 9, label }) => {
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e2e8f0" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-app-line-strong" />
         <circle
           cx={size / 2}
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="#08A48D"
+          stroke="currentColor"
+          className="text-app-accent"
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={circumference}
@@ -110,7 +111,7 @@ export const SkillMeter = ({ current = 0, required = 0 }) => (
 );
 
 export const Disclaimer = ({ children }) => (
-  <div className="flex items-start gap-2.5 rounded-lg border border-violet-200/70 dark:border-violet-800/70 bg-violet-50/60 dark:bg-violet-950/45 px-4 py-3 text-xs leading-5 text-violet-800 dark:text-violet-300">
+  <div className="flex items-start gap-2.5 rounded-lg border border-violet-200/70 dark:border-violet-500/30 bg-violet-50/60 dark:bg-violet-500/10 px-4 py-3 text-xs leading-5 text-violet-800 dark:text-violet-300">
     <LuTriangleAlert className="mt-0.5 shrink-0 text-violet-600 dark:text-violet-400" />
     <div>{children}</div>
   </div>
@@ -125,7 +126,7 @@ export const VerifiedTag = ({ verified }) =>
 
 export const EmptyState = ({ title, detail, action }) => (
   <Card className="p-10 text-center">
-    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
+    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-app-accent/25">
       <LuSearch className="text-xl" />
     </div>
     <h3 className="mt-4 text-sm font-semibold text-app-heading">{title}</h3>

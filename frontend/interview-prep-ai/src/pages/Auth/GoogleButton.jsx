@@ -99,7 +99,7 @@ const GoogleButton = () => {
     >
       {isLoading ? (
         <>
-          <div className="w-4 h-4 border-2 border-app-line-strong border-t-black rounded-full animate-spin" />
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-app-line-strong border-t-app-accent" />
           <span>Signing you in...</span>
         </>
       ) : (

@@ -77,7 +77,7 @@ const OverviewPage = () => {
       )}
 
       {error && (
-        <Card className="border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/45 p-5 text-sm text-rose-700 dark:text-rose-300">{error}</Card>
+        <Card className="border-rose-200 dark:border-rose-500/30 bg-app-danger-soft dark:bg-rose-500/10 p-5 text-sm text-rose-700 dark:text-rose-300">{error}</Card>
       )}
 
       {stats && (
@@ -118,7 +118,7 @@ const OverviewPage = () => {
               {stats.upcomingInterview ? (
                 <div className="mt-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-app-accent/25">
                       <LuCalendarClock />
                     </div>
                     <div>
@@ -156,7 +156,7 @@ const OverviewPage = () => {
             <Card className="p-6">
               <div className="flex items-center justify-between">
                 <Label>The connected workflow</Label>
-                <LuRoute className="text-[#08A48D]" />
+                <LuRoute className="text-app-accent" />
               </div>
               <ol className="mt-4 space-y-2.5">
                 {workflowSteps.map((step, i) => (
@@ -173,7 +173,7 @@ const OverviewPage = () => {
             <Card className="p-6">
               <div className="flex items-center justify-between">
                 <Label>Recent JD analyses</Label>
-                <LuTarget className="text-[#08A48D]" />
+                <LuTarget className="text-app-accent" />
               </div>
               {recent.length === 0 ? (
                 <EmptyState

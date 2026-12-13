@@ -41,12 +41,19 @@ export const readStoredTheme = () => {
 
 // Applies the resolved theme to <html>. Called from the provider effect and
 // from an inline script in index.html so there is no flash of the wrong theme.
+// Matches --app-bg for each palette (see index.css) so the mobile browser
+// chrome and the page never disagree.
+const THEME_COLOR = { light: "#f8fafc", dark: "#080c12" };
+
 export const applyTheme = (theme) => {
   if (typeof document === "undefined") return;
   const resolved = resolveTheme(theme);
   const root = document.documentElement;
   root.classList.toggle("dark", resolved === "dark");
   root.style.colorScheme = resolved;
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", THEME_COLOR[resolved] || THEME_COLOR.light);
 };
 
 export const ThemeProvider = ({ children, initialTheme }) => {

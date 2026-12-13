@@ -214,7 +214,7 @@ const InterviewPrep = () => {
                     {f.id === "pinned" && <LuPin className="text-[11px]" />}
                     {f.label}
                     {f.id === "pinned" && pinnedCount > 0 && (
-                      <span className="text-[#08A48D]">{pinnedCount}</span>
+                      <span className="text-app-accent">{pinnedCount}</span>
                     )}
                   </button>
                 ))}
@@ -333,7 +333,7 @@ const InterviewPrep = () => {
 
               <div className="rounded-lg border border-app-line bg-app-surface p-4 shadow-sm">
                 <h3 className="flex items-center gap-2 text-sm font-semibold text-app-heading">
-                  <LuSparkles className="text-[#08A48D]" />
+                  <LuSparkles className="text-app-accent" />
                   Quick tips
                 </h3>
                 <ul className="mt-2.5 space-y-2 text-sm leading-6 text-app-muted-strong">

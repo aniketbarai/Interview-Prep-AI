@@ -12,7 +12,7 @@ import useSimulatedProgress from "../../../hooks/useSimulatedProgress";
 
 const ErrorBox = ({ message }) =>
   message ? (
-    <div className="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/45 p-3 text-xs font-medium text-rose-700 dark:text-rose-300 flex items-center gap-2">
+    <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-app-danger-soft dark:bg-rose-500/10 p-3 text-xs font-medium text-rose-700 dark:text-rose-300 flex items-center gap-2">
       <LuInfo className="shrink-0" />
       <span className="break-words">{message}</span>
     </div>
@@ -193,7 +193,7 @@ const CareerAdvisorPage = () => {
                     <div className="relative border-l border-app-line ml-4 pl-6 space-y-6">
                       {timeline.map((ph, idx) => (
                         <div key={idx} className="relative">
-                          <div className="absolute -left-[35px] top-0 h-6 w-6 rounded-full bg-gradient-to-br from-[#08A48D] to-[#068270] border-4 border-white shadow-sm" />
+                          <div className="absolute -left-[35px] top-0 h-6 w-6 rounded-full border-4 border-app-surface bg-gradient-to-br from-[#08A48D] to-[#068270] shadow-sm" />
                           <div className="bg-app-surface-2 border border-app-line p-4 rounded-xl space-y-3">
                             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-app-line pb-2">
                               <h5 className="font-bold text-app-heading text-sm break-words">{ph.phase}</h5>

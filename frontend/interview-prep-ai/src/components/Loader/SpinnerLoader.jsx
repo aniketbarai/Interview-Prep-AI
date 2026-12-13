@@ -49,7 +49,7 @@ const SpinnerLoader = ({
  ? `
               fixed inset-0 z-50
               flex items-center justify-center
-              bg-black/30 backdrop-blur-sm
+              bg-slate-950/25 backdrop-blur-sm dark:bg-black/60
             `
 
             : `
@@ -80,9 +80,11 @@ const SpinnerLoader = ({
 
           className="
  animate-spin
- text-teal-200
+ text-teal-200/70
  fill-[#08A48D]
  drop-shadow-sm
+ dark:text-teal-900/60
+ dark:fill-[#0dc4a8]
  "
 
           viewBox="0 0 100 101"
