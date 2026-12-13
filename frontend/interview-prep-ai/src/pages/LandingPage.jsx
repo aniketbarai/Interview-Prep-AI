@@ -26,6 +26,8 @@ import {
   LuSmartphone,
   LuLayers,
   LuSearch,
+  LuMoon,
+  LuSun,
 } from "react-icons/lu";
 
 import HERO_IMG from "../assets/HERO_IMG.webp";
@@ -37,7 +39,8 @@ import SignUp from "./Auth/SignUp";
 import Modal from "../components/Modal";
 import { UserContext } from "../context/userContext";
 import Footer from "../components/layouts/Footer";
-import logo from "../assets/logo.png";
+import BrandLogo from "../components/BrandLogo";
+import { useTheme } from "../context/themeContext";
 
 // Numeric so each one can animate 0 → target. `suffix` carries the unit.
 const heroStats = [
@@ -261,14 +264,14 @@ const TypewriterAnswer = ({ text, active }) => {
     <span>
       <span ref={textRef} />
       {!done && (
-        <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[2px] animate-pulse bg-[#5eead4]" />
+        <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[2px] animate-pulse bg-app-accent" />
       )}
       {done && (
         <motion.span
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="ml-1.5 inline-flex items-center gap-1 rounded-full bg-[#08A48D]/15 px-2 py-0.5 align-middle text-[10px] font-semibold text-[#5eead4] ring-1 ring-[#08A48D]/40"
+          className="ml-1.5 inline-flex items-center gap-1 rounded-full bg-[#08A48D]/15 px-2 py-0.5 align-middle text-[10px] font-semibold text-app-accent ring-1 ring-[#08A48D]/40"
         >
           <LuCircleCheck className="text-[11px]" />
           scored
@@ -319,9 +322,9 @@ const PhoneFrame = ({ children, className = "" }) => (
     className={`relative rounded-[2.75rem] border border-slate-700/60 bg-[#0b1016] p-[3px] shadow-[0_50px_120px_-40px_rgba(2,6,23,0.95),0_0_0_1px_rgba(255,255,255,0.06)_inset] ${className}`}
   >
     {/* side buttons */}
-    <span aria-hidden="true" className="absolute -left-[2px] top-[22%] h-10 w-[2px] rounded-l bg-slate-600/70" />
-    <span aria-hidden="true" className="absolute -left-[2px] top-[34%] h-14 w-[2px] rounded-l bg-slate-600/70" />
-    <span aria-hidden="true" className="absolute -right-[2px] top-[28%] h-16 w-[2px] rounded-r bg-slate-600/70" />
+    <span aria-hidden="true" className="absolute -left-[2px] top-[22%] h-10 w-[2px] rounded-l bg-slate-400/70 dark:bg-slate-600/70" />
+    <span aria-hidden="true" className="absolute -left-[2px] top-[34%] h-14 w-[2px] rounded-l bg-slate-400/70 dark:bg-slate-600/70" />
+    <span aria-hidden="true" className="absolute -right-[2px] top-[28%] h-16 w-[2px] rounded-r bg-slate-400/70 dark:bg-slate-600/70" />
 
     <div className="relative overflow-hidden rounded-[2.6rem] bg-[#05070a] ring-1 ring-black/60">
       {/* status bar */}
@@ -371,11 +374,11 @@ const MobileShowcase = ({ onStart }) => {
       {/* full-bleed backdrop — spans the viewport, not just the container */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#f6f9f9_0%,#eef5f4_45%,#ffffff_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--landing-band-soft)_0%,var(--landing-band)_45%,var(--app-surface)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.5]"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-50 dark:opacity-30"
         style={{
           backgroundImage:
             "radial-gradient(circle at 18% 28%, rgba(8,164,141,0.10) 0%, transparent 42%), radial-gradient(circle at 82% 66%, rgba(8,164,141,0.08) 0%, transparent 46%)",
@@ -402,10 +405,10 @@ const MobileShowcase = ({ onStart }) => {
 
               <motion.h2
                 variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
-                className="mt-4 text-2xl font-semibold leading-[1.15] tracking-tight text-app-heading-strong text-balance sm:text-[2.1rem]"
+                className="mt-4 text-2xl font-semibold leading-[1.15] tracking-tight text-white text-balance sm:text-[2.1rem]"
               >
                 Your whole prep library,{" "}
-                <span className="bg-[linear-gradient(135deg,#08A48D_0%,#0bc2a7_55%,#057a69_100%)] bg-clip-text text-transparent">
+                <span className="bg-[linear-gradient(135deg,#08A48D_0%,#0bc2a7_55%,#057a69_100%)] bg-clip-text text-transparent dark:bg-[linear-gradient(135deg,#5eead4_0%,#0dc4a8_55%,#2dd4bf_100%)]">
                   readable on a bus.
                 </span>
               </motion.h2>
@@ -524,7 +527,7 @@ const MobileShowcase = ({ onStart }) => {
                 transition={{ type: "spring", stiffness: 220, damping: 20, delay: 0.5 }}
                 className="absolute -right-4 top-[16%] hidden items-center gap-2 rounded-xl border border-app-line bg-app-surface px-2.5 py-2 shadow-lg backdrop-blur sm:flex"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-[#08A48D]/25">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-app-accent/25">
                   <LuBookmark className="text-[11px]" />
                 </span>
                 <div className="leading-tight">
@@ -577,7 +580,10 @@ const HrRoundProof = ({ onStart }) => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#0b1016] py-14 sm:py-20">
+    <section
+      ref={sectionRef}
+      className="dark relative overflow-hidden bg-[#0b1016] py-14 ring-1 ring-inset ring-white/[0.06] sm:py-20"
+    >
       {/* Decorative layers sit on the band itself so they span the viewport,
           not a floating rectangle inside the content container. */}
       <motion.div
@@ -594,7 +600,7 @@ const HrRoundProof = ({ onStart }) => {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.05]"
+        className="pointer-events-none absolute inset-0 opacity-[0.05] dark:opacity-[0.10]"
         style={{
           backgroundImage:
             "linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px)",
@@ -618,14 +624,14 @@ const HrRoundProof = ({ onStart }) => {
               style={{ transformPerspective: 1100 }}
             >
               {/* Frame chrome, so it reads as a live window not a flat screenshot */}
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-slate-950/80 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/5">
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0b1016]/80 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/5">
                 <div className="flex items-center gap-2 border-b border-white/[0.07] bg-white/[0.03] px-2.5 py-2 sm:px-3.5 sm:py-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-rose-400/80 sm:h-2 sm:w-2" />
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-300/80 sm:h-2 sm:w-2" />
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80 sm:h-2 sm:w-2" />
                   <div className="ml-1.5 flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-0.5 sm:ml-2">
                     <LuMic className="text-[10px] text-[#5eead4]" />
-                    <span className="text-[9px] font-medium tracking-wide text-app-subtle sm:text-[10px]">
+                    <span className="text-[9px] font-medium tracking-wide text-slate-400 sm:text-[10px]">
                       HR Round · live
                     </span>
                   </div>
@@ -647,9 +653,9 @@ const HrRoundProof = ({ onStart }) => {
                 />
 
                 {/* Explanation layer over the answer box: the product shows its reasoning */}
-                <div className="border-t border-white/[0.07] bg-slate-950/95 px-2.5 py-3 sm:px-4">
+                <div className="border-t border-white/[0.07] bg-[#0b1016]/95 px-2.5 py-3 sm:px-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-app-muted">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                       <LuQuote className="text-[#5eead4]" />
                       Your answer
                     </span>
@@ -680,7 +686,7 @@ const HrRoundProof = ({ onStart }) => {
                         className="flex items-start gap-1.5 rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-1.5"
                       >
                         <LuCircleCheck className="mt-0.5 shrink-0 text-[11px] text-[#5eead4]" />
-                        <span className="text-[10px] leading-[1.45] text-app-subtle">{point}</span>
+                        <span className="text-[10px] leading-[1.45] text-slate-400">{point}</span>
                       </motion.div>
                     ))}
                   </div>
@@ -693,14 +699,14 @@ const HrRoundProof = ({ onStart }) => {
                 whileInView={{ opacity: 1, x: 0, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 220, damping: 20, delay: 0.45 }}
-                className="absolute -left-2 top-[36%] hidden items-center gap-2 rounded-lg border border-white/10 bg-slate-900/95 px-2.5 py-1.5 shadow-lg backdrop-blur sm:flex lg:-left-3"
+                className="absolute -left-2 top-[36%] hidden items-center gap-2 rounded-lg border border-white/10 bg-[#0f151d]/95 px-2.5 py-1.5 shadow-lg backdrop-blur sm:flex lg:-left-3"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#08A48D]/15 text-[#5eead4] ring-1 ring-[#08A48D]/30">
                   <LuTrendingUp className="text-xs" />
                 </span>
                 <div className="leading-tight">
                   <div className="text-[11px] font-semibold text-white">Structure improving</div>
-                  <div className="text-[9px] text-app-subtle">situation → action → result</div>
+                  <div className="text-[9px] text-slate-400">situation → action → result</div>
                 </div>
               </motion.div>
             </motion.div>
@@ -734,7 +740,7 @@ const HrRoundProof = ({ onStart }) => {
 
               <motion.p
                 variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
-                className="mt-3 text-sm leading-6 text-app-subtle sm:text-[15px]"
+                className="mt-3 text-sm leading-6 text-slate-400 sm:text-[15px]"
               >
                 The HR Round reads the answer you actually wrote, not the one it
                 expected. It grades clarity, structure and evidence, then hands
@@ -777,7 +783,7 @@ const HrRoundProof = ({ onStart }) => {
                         suffix={metric.suffix}
                       />
                     </div>
-                    <div className="mt-0.5 text-[10px] leading-tight text-app-muted">
+                    <div className="mt-0.5 text-[10px] leading-tight text-slate-400">
                       {metric.label}
                     </div>
                   </div>
@@ -796,7 +802,7 @@ const HrRoundProof = ({ onStart }) => {
                   Try an HR round
                   <LuArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-app-muted">
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
                   <LuClock className="text-xs" />
                   First question takes 90 seconds
                 </span>
@@ -913,7 +919,7 @@ const FeatureCard = ({
           <motion.div
             whileHover={{ scale: 1.12, rotate: -6 }}
             transition={{ type: "spring", stiffness: 400, damping: 16 }}
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#08A48D]/10 font-mono text-xs font-bold tabular-nums text-[#08A48D] ring-1 ring-[#08A48D]/25 transition-colors duration-300 group-hover:bg-[#08A48D] group-hover:text-white group-hover:ring-[#08A48D]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#08A48D]/10 font-mono text-xs font-bold tabular-nums text-app-accent ring-1 ring-app-accent/25 transition-colors duration-300 group-hover:bg-[#08A48D] group-hover:text-white group-hover:ring-[#08A48D]"
           >
             <CountUp to={Number(badgeText) || 0} pad={2} duration={800} />
           </motion.div>
@@ -925,7 +931,7 @@ const FeatureCard = ({
           )}
         </div>
 
-        <h3 className="text-base font-semibold text-app-heading-strong transition-colors duration-200 group-hover:text-[#066d5e]">
+        <h3 className="text-base font-semibold text-app-heading-strong transition-colors duration-200 group-hover:text-app-accent">
           {title}
         </h3>
 
@@ -954,9 +960,11 @@ const FeatureCard = ({
   );
 };
 
-/* The marketing page is light by design and carries its own dark bands, so it
-   pins the light palette: it looks the same whichever app theme is active. */
+/* The marketing page follows the visitor's theme, just like the app: the grid,
+   cards and bands all read from the semantic tokens, while the two full-bleed
+   "device" bands stay intentionally dark in both themes. */
 const LandingPage = () => {
+  const { isDark, toggleTheme } = useTheme();
   const { user, clearUser } = useContext(UserContext);
   const navigate = useNavigate();
   const [openAuthModal, setOpenAuthModal] = useState(false);
@@ -1064,14 +1072,11 @@ const LandingPage = () => {
         )}
       </AnimatePresence>
 
-      <div className="theme-light relative min-h-screen overflow-x-hidden bg-app-surface">
+      <div className="relative min-h-screen overflow-x-hidden bg-app-surface">
         {/* Subtle grid + teal top wash */}
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[560px]"
+          className="blueprint-grid pointer-events-none absolute inset-x-0 top-0 h-[560px]"
           style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(15,23,42,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.045) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
             maskImage:
               "radial-gradient(ellipse 70% 100% at 50% 0%, black 30%, transparent 75%)",
             WebkitMaskImage:
@@ -1080,11 +1085,11 @@ const LandingPage = () => {
         />
         <div
           className="pointer-events-none absolute left-1/2 top-0 h-56 w-[680px] -translate-x-1/2 rounded-full blur-[110px]"
-          style={{ backgroundColor: "rgba(8, 164, 141, 0.22)" }}
+          style={{ backgroundColor: isDark ? "rgba(13, 196, 168, 0.12)" : "rgba(8, 164, 141, 0.22)" }}
         />
 
         {/* Compact Unified Navbar */}
-        <header className="sticky top-0 z-30 border-b border-app-line bg-app-surface backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-app-line bg-app-surface/90 backdrop-blur-md">
           <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between px-4 sm:px-6">
             {/* Brand Logo */}
             <a
@@ -1092,11 +1097,7 @@ const LandingPage = () => {
               className="flex items-center gap-2 focus:outline-none"
               aria-label="IntervyoPrep Home"
             >
-              <img
-                src={logo}
-                alt="IntervyoPrep"
-                className="h-7 w-auto sm:h-8"
-              />
+              <BrandLogo className="h-6 w-auto sm:h-7" />
             </a>
 
             {/* Center Navigation Links with left-to-right underline */}
@@ -1125,15 +1126,31 @@ const LandingPage = () => {
               </button>
             </nav>
 
-            {/* Right Actions: Only PFP + Logout Icon when logged in */}
-            <div className="flex items-center gap-2.5">
+            {/* Right Actions: theme switch, then PFP + Logout when logged in */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={
+                  isDark ? "Switch to light theme" : "Switch to dark theme"
+                }
+                title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-app-line bg-app-surface text-app-body-strong transition-colors hover:bg-app-ghost hover:text-app-heading"
+              >
+                {isDark ? (
+                  <LuSun className="text-base" />
+                ) : (
+                  <LuMoon className="text-base" />
+                )}
+              </button>
+
               {user ? (
                 <>
                   <button
                     type="button"
                     onClick={() => navigate("/dashboard")}
                     title="Go to Dashboard"
-                    className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-[#08A48D]/30 bg-[#08A48D]/10 text-xs font-semibold text-[#08A48D] transition-transform hover:scale-105 focus:outline-none"
+                    className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-[#08A48D]/30 bg-[#08A48D]/10 text-xs font-semibold text-app-accent transition-transform hover:scale-105 focus:outline-none"
                   >
                     {user?.profileImageUrl ? (
                       <img
@@ -1153,7 +1170,7 @@ const LandingPage = () => {
                     onClick={handleLogout}
                     title="Logout"
                     aria-label="Logout"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-app-line bg-app-surface text-app-muted-strong transition-colors hover:border-red-200 dark:border-red-800/70 hover:bg-red-50 dark:bg-red-950/45 hover:text-red-600 dark:text-red-400"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-app-line bg-app-surface text-app-muted-strong transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600 dark:border-red-500/30 dark:hover:border-red-500/50 dark:hover:bg-red-500/10 dark:hover:text-red-400"
                   >
                     <LuLogOut className="text-base" />
                   </button>
@@ -1202,7 +1219,7 @@ const LandingPage = () => {
 
               <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-app-heading-strong text-balance sm:text-5xl lg:text-[3.4rem]">
                 A Smarter Way to Build Your{" "}
-                <span className="bg-[linear-gradient(135deg,#08A48D_0%,#0bc2a7_50%,#057a69_100%)] bg-clip-text text-transparent animate-text-shine">
+                <span className="bg-[linear-gradient(135deg,#08A48D_0%,#0bc2a7_50%,#057a69_100%)] bg-clip-text text-transparent animate-text-shine dark:bg-[linear-gradient(135deg,#5eead4_0%,#0dc4a8_50%,#2dd4bf_100%)]">
                   Career Advantage
                 </span>
                 .
@@ -1246,7 +1263,7 @@ const LandingPage = () => {
 
                 <a
                   href="#features"
-                  className="inline-flex h-10 items-center justify-center rounded-lg px-3 text-sm font-medium text-app-muted-strong transition-colors hover:text-[#08A48D]"
+                  className="inline-flex h-10 items-center justify-center rounded-lg px-3 text-sm font-medium text-app-muted-strong transition-colors hover:text-app-accent"
                 >
                   Explore features
                 </a>
@@ -1256,7 +1273,7 @@ const LandingPage = () => {
               <ul className="mt-6 grid gap-x-4 gap-y-2.5 border-t border-app-line pt-4 sm:grid-cols-3">
                 {featuredStats.map(({ icon: Icon, text }) => (
                   <li key={text} className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent">
                       <Icon className="text-sm" />
                     </span>
                     <span className="text-xs font-medium leading-4 text-app-body">
@@ -1377,14 +1394,14 @@ const LandingPage = () => {
                     }}
                     className="inline-flex"
                   >
-                    <LuBadgeCheck className="text-[#08A48D]" />
+                    <LuBadgeCheck className="text-app-accent" />
                   </motion.span>
                   <span>Core Platform Capabilities</span>
                 </motion.div>
 
                 <h2 className="text-2xl font-semibold tracking-tight text-app-heading-strong sm:text-3xl">
                   A polished prep system,{" "}
-                  <span className="bg-gradient-to-r from-slate-950 via-[#08A48D] to-[#067a68] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-app-heading via-[#08A48D] to-[#067a68] bg-clip-text text-transparent dark:via-[#0dc4a8] dark:to-[#5eead4]">
                     not just a question generator
                   </span>
                 </h2>
@@ -1428,7 +1445,7 @@ const LandingPage = () => {
 
           {/* Closing band — full-bleed, mirrors the band above so the page
               closes on the same edge-to-edge rhythm it built up. */}
-          <section className="relative overflow-hidden bg-[#0b1016] py-14 sm:py-20">
+          <section className="dark relative overflow-hidden bg-[#0f151d] py-14 ring-1 ring-inset ring-white/5 sm:py-20">
             <div
               className="pointer-events-none absolute -right-32 -top-32 h-[26rem] w-[26rem] rounded-full blur-[120px]"
               style={{ backgroundColor: "rgba(8, 164, 141, 0.34)" }}
@@ -1439,7 +1456,7 @@ const LandingPage = () => {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-[0.05]"
+              className="pointer-events-none absolute inset-0 opacity-[0.05] dark:opacity-[0.10]"
               style={{
                 backgroundImage:
                   "linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px)",
@@ -1452,14 +1469,14 @@ const LandingPage = () => {
             <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="relative grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
                 <div>
-                  <div className="mb-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 py-0.5 text-xs font-semibold text-slate-300">
+                  <div className="mb-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 py-0.5 text-xs font-semibold text-slate-200">
                     <LuShieldCheck className="text-[#0dc4a8]" />
                     <span>Accessible, fast, and responsive</span>
                   </div>
                   <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                     Built to feel calm, premium, and ready for production.
                   </h2>
-                  <p className="mt-2 max-w-2xl text-sm leading-5 text-app-subtle">
+                  <p className="mt-2 max-w-2xl text-sm leading-5 text-slate-400">
                     The interface now uses consistent cards, soft surfaces, glass
                     effects where appropriate, stronger spacing, and motion that
                     guides attention without overwhelming the user.
@@ -1485,7 +1502,7 @@ const LandingPage = () => {
                         <div className="text-lg font-semibold tabular-nums text-white">
                           <CountUp to={stat.value} suffix={stat.suffix} duration={1100} />
                         </div>
-                        <div className="text-xs text-app-subtle">
+                        <div className="text-xs text-slate-400">
                           {stat.label}
                         </div>
                       </div>

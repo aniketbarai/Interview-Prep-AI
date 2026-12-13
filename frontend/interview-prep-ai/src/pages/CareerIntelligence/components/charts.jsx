@@ -1,12 +1,45 @@
 import React from "react";
 
+import { useTheme } from "../../../context/themeContext";
+
 // Hand-rolled SVG charts — no chart dependency, styled to the brand theme.
+//
+// SVG presentation attributes cannot use Tailwind's `dark:` variant, so the
+// grid / axis colours come from this small palette that flips with the theme:
+// strokes and fills are picked once here instead of being hard-coded per chart.
+const useChartColors = () => {
+  const { isDark } = useTheme();
+  return isDark
+    ? {
+        grid: "#26303c",
+        axis: "#334155",
+        axisDash: "#3b4a5c",
+        plot: "#131b25",
+        requiredFill: "rgba(148,163,184,0.07)",
+        requiredStroke: "#94a3b8",
+        currentFill: "rgba(13,196,168,0.16)",
+        currentStroke: "#0dc4a8",
+        mutedDot: "#7d90a6",
+      }
+    : {
+        grid: "#e2e8f0",
+        axis: "#cbd5e1",
+        axisDash: "#cbd5e1",
+        plot: "#f8fafc",
+        requiredFill: "rgba(100,116,139,0.07)",
+        requiredStroke: "#64748b",
+        currentFill: "rgba(8,164,141,0.18)",
+        currentStroke: "#08A48D",
+        mutedDot: "#94a3b8",
+      };
+};
 
 /**
  * Radar chart: current vs required proficiency across skill categories.
  * @param {Array<{name:string,currentAvg:number,requiredAvg:number}>} data
  */
 export const RadarChart = ({ data = [], size = 320 }) => {
+  const c = useChartColors();
   const cx = size / 2;
   const cy = size / 2;
   const radius = size / 2 - 56;
@@ -41,7 +74,7 @@ export const RadarChart = ({ data = [], size = 320 }) => {
             key={ring}
             points={Array.from({ length: n }, (_, i) => pointFor(i, ring).map((v) => v.toFixed(1)).join(",")).join(" ")}
             fill="none"
-            stroke="#e2e8f0"
+            stroke={c.grid}
             strokeWidth={ring === 5 ? 1.2 : 0.7}
           />
         ))}
@@ -51,7 +84,7 @@ export const RadarChart = ({ data = [], size = 320 }) => {
           const [lx, ly] = pointFor(i, 5.9);
           return (
             <g key={d.name}>
-              <line x1={cx} y1={cy} x2={x} y2={y} stroke="#e2e8f0" strokeWidth="0.7" />
+              <line x1={cx} y1={cy} x2={x} y2={y} stroke={c.grid} strokeWidth="0.7" />
               <text
                 x={lx}
                 y={ly}
@@ -66,9 +99,9 @@ export const RadarChart = ({ data = [], size = 320 }) => {
           );
         })}
         {/* required (dashed slate) */}
-        <polygon points={polygon("requiredAvg")} fill="rgba(100,116,139,0.07)" stroke="#64748b" strokeWidth="1.4" strokeDasharray="5 4" />
+        <polygon points={polygon("requiredAvg")} fill={c.requiredFill} stroke={c.requiredStroke} strokeWidth="1.4" strokeDasharray="5 4" />
         {/* current (brand teal) */}
-        <polygon points={polygon("currentAvg")} fill="rgba(8,164,141,0.18)" stroke="#08A48D" strokeWidth="2" />
+        <polygon points={polygon("currentAvg")} fill={c.currentFill} stroke={c.currentStroke} strokeWidth="2" />
       </svg>
       <div className="mt-1 flex items-center gap-5 text-xs text-app-muted-strong">
         <span className="inline-flex items-center gap-1.5">
@@ -122,6 +155,7 @@ export const GapBarChart = ({ data = [] }) => {
  * @param {Array<{skill:string,importance:number,gap:number,quadrant:string}>} data
  */
 export const PriorityMatrix = ({ data = [] }) => {
+  const c = useChartColors();
   const size = 300;
   const pad = 34;
   const xFor = (imp) => pad + ((imp - 1) / 4) * (size - pad * 2);
@@ -129,10 +163,10 @@ export const PriorityMatrix = ({ data = [] }) => {
   return (
     <div className="flex flex-col items-center">
       <svg width={size} height={size} role="img" aria-label="Skill priority matrix">
-        <rect x={pad} y={pad} width={size - pad * 2} height={size - pad * 2} fill="#f8fafc" stroke="#e2e8f0" />
+        <rect x={pad} y={pad} width={size - pad * 2} height={size - pad * 2} fill={c.plot} stroke={c.grid} />
         {/* quadrant lines at importance 3.5 / gap 2 */}
-        <line x1={xFor(3.5)} y1={pad} x2={xFor(3.5)} y2={size - pad} stroke="#cbd5e1" strokeDasharray="4 4" />
-        <line x1={pad} y1={yFor(2)} x2={size - pad} y2={yFor(2)} stroke="#cbd5e1" strokeDasharray="4 4" />
+        <line x1={xFor(3.5)} y1={pad} x2={xFor(3.5)} y2={size - pad} stroke={c.axisDash} strokeDasharray="4 4" />
+        <line x1={pad} y1={yFor(2)} x2={size - pad} y2={yFor(2)} stroke={c.axisDash} strokeDasharray="4 4" />
         <text x={pad + 8} y={pad + 16} className="fill-app-subtle" style={{ fontSize: 9 }}>QUICK WINS LATER</text>
         <text x={size - pad - 8} y={pad + 16} textAnchor="end" className="fill-[#08A48D]" style={{ fontSize: 9 }}>FOCUS NOW</text>
         <text x={pad + 8} y={size - pad - 8} className="fill-app-subtle" style={{ fontSize: 9 }}>LOW PRIORITY</text>
@@ -143,7 +177,13 @@ export const PriorityMatrix = ({ data = [] }) => {
               cx={xFor(Math.min(5, Math.max(1, p.importance)))}
               cy={yFor(p.gap)}
               r="6"
-              fill={p.quadrant === "Focus Now" ? "#08A48D" : p.quadrant === "Maintain" ? "#0dc4a8" : "#94a3b8"}
+              fill={
+                p.quadrant === "Focus Now"
+                  ? c.currentStroke
+                  : p.quadrant === "Maintain"
+                    ? c.currentStroke
+                    : c.mutedDot
+              }
               fillOpacity="0.75"
             />
             <title>{`${p.skill} — importance ${p.importance}, gap ${p.gap}`}</title>
@@ -160,10 +200,21 @@ export const PriorityMatrix = ({ data = [] }) => {
  * @param {Array<{name:string,count:number,color?:string}>} segments
  */
 export const DistributionDonut = ({ segments = [] }) => {
-  const total = segments.reduce((s, x) => s + x.count, 0) || 1;
-  const colors = ["#08A48D", "#0dc4a8", "#068270", "#2dd4bf", "#5eead4", "#94a3b8", "#64748b", "#14b8a6", "#0f766e"];
+  const chart = useChartColors();
+  const total = segments.reduce((sum, x) => sum + x.count, 0) || 1;
+  const colors = [
+    "#08A48D",
+    "#0dc4a8",
+    "#068270",
+    "#2dd4bf",
+    "#5eead4",
+    "#94a3b8",
+    "#64748b",
+    "#14b8a6",
+    "#0f766e",
+  ];
   const r = 52;
-  const c = 2 * Math.PI * r;
+  const circumference = 2 * Math.PI * r;
   // Cumulative offsets are precomputed so nothing mutates during render.
   const offsets = segments.map((_, i) =>
     segments.slice(0, i).reduce((sum, s) => sum + s.count / total, 0)
@@ -171,7 +222,7 @@ export const DistributionDonut = ({ segments = [] }) => {
   return (
     <div className="flex items-center gap-5">
       <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Technical skill distribution">
-        <circle cx="70" cy="70" r={r} fill="none" stroke="#e2e8f0" strokeWidth="18" />
+        <circle cx="70" cy="70" r={r} fill="none" stroke={chart.grid} strokeWidth="18" />
         {segments.map((seg, i) => {
           const frac = seg.count / total;
           return (
@@ -183,8 +234,8 @@ export const DistributionDonut = ({ segments = [] }) => {
               fill="none"
               stroke={seg.color || colors[i % colors.length]}
               strokeWidth="18"
-              strokeDasharray={`${frac * c} ${c}`}
-              strokeDashoffset={-offsets[i] * c}
+              strokeDasharray={`${frac * circumference} ${circumference}`}
+              strokeDashoffset={-offsets[i] * circumference}
               transform="rotate(-90 70 70)"
             >
               <title>{`${seg.name}: ${seg.count}`}</title>

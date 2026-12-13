@@ -35,7 +35,7 @@ const Modal = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
-      className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center bg-slate-950/40 p-4 backdrop-blur-md overflow-x-hidden"
+      className="fixed inset-0 z-[9999] flex items-end justify-center overflow-x-hidden bg-slate-950/45 p-4 backdrop-blur-md sm:items-center dark:bg-black/70"
       onClick={onClose}
     >
       <motion.div 
@@ -51,7 +51,7 @@ const Modal = ({
  sm:max-h-[85dvh]
  bg-app-surface
  border border-app-line
- shadow-[0_32px_90px_-20px_rgba(15,23,42,0.35)]
+ shadow-[0_32px_90px_-20px_rgba(15,23,42,0.35)] dark:shadow-[0_40px_100px_-24px_rgba(0,0,0,0.85)]
  rounded-[24px]
  overflow-hidden
  overflow-x-hidden
@@ -60,7 +60,7 @@ const Modal = ({
         onClick={(e) => e.stopPropagation()} 
       >
         {!hideHeader && (
-          <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-app-line-soft">
+          <div className="flex items-center justify-between border-b border-app-line-soft px-6 pb-4 pt-5">
             <h3 className="text-base md:text-lg font-semibold text-app-heading tracking-tight">
               {title}
             </h3>

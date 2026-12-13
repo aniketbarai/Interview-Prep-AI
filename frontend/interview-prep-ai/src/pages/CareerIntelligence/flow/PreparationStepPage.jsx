@@ -338,7 +338,7 @@ const PreparationStepPage = () => {
                             <div
                               key={task._id || `${day.day}-${ti}`}
                               className={`rounded-md border px-3 py-2 transition-colors ${
- task.completed ? "border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/45" : "border-app-line-soft"
+ task.completed ? "border-emerald-200 bg-emerald-50/40 dark:border-emerald-500/30 dark:bg-emerald-500/10" : "border-app-line-soft"
                               }`}
                             >
                               <div className="flex items-start gap-2.5">

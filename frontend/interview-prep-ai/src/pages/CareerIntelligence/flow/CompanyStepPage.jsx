@@ -272,7 +272,7 @@ const CompanyStepPage = () => {
           <div className="grid gap-4 lg:grid-cols-3">
             <Panel className="p-5 lg:col-span-2">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
+                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-app-accent/25">
                   <LuBuilding2 />
                 </div>
                 <div className="min-w-0">

@@ -44,7 +44,7 @@ const ContextInputs = ({ role, setRole, experience, setExperience, subject, setS
 
 const ErrorBox = ({ message }) =>
   message ? (
-    <div className="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/45 p-3 text-xs font-medium text-rose-700 dark:text-rose-300 flex items-center gap-2">
+    <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-app-danger-soft dark:bg-rose-500/10 p-3 text-xs font-medium text-rose-700 dark:text-rose-300 flex items-center gap-2">
       <LuInfo className="shrink-0" />
       <span className="break-words">{message}</span>
     </div>
@@ -214,7 +214,7 @@ const InterviewCoachPage = () => {
                   <div className="bg-app-surface border border-app-line rounded-2xl p-5 shadow-sm">
                     <div className="flex items-center justify-between border-b border-app-line-soft pb-3 mb-4">
                       <h4 className="text-xs font-bold text-app-subtle uppercase tracking-wider">Difficulty</h4>
-                      <span className="px-2.5 py-1 text-xs font-bold bg-fuchsia-50 dark:bg-fuchsia-950/45 border border-fuchsia-200 dark:border-fuchsia-800/70 text-fuchsia-700 dark:text-fuchsia-300 rounded-lg">
+                      <span className="px-2.5 py-1 text-xs font-bold bg-fuchsia-50 dark:bg-fuchsia-500/10 border border-fuchsia-200 dark:border-fuchsia-500/30 text-fuchsia-700 dark:text-fuchsia-300 rounded-lg">
                         {result?.difficultyLevel || "General"}
                       </span>
                     </div>

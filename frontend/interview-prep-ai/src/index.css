@@ -53,6 +53,9 @@
   --color-app-fg-muted: var(--app-fg-muted);
   --color-app-accent: var(--app-accent);
   --color-app-accent-soft: var(--app-accent-soft);
+  --color-app-danger-soft: var(--app-danger-soft);
+  --color-app-warn-soft: var(--app-warn-soft);
+  --color-app-ghost: var(--app-ghost);
 }
 
 /* =========================
@@ -83,6 +86,30 @@
   --app-fg-muted: #cbd5e1;
   --app-accent: #068270;
   --app-accent-soft: #5eead4;
+
+  /* ---------------------------------------------------------------------
+     Extended theme tokens (dark-mode completeness pass)
+
+     `--app-accent` (declared above) is the one brand colour that already
+     reads well on both themes — teal 400 on dark, teal 800 on light — and is
+     what every brand-coloured label / icon should use.
+     The `*-soft` tokens back tinted notice/badge surfaces. In light mode they
+     resolve to the light pastel that was already on screen; in dark mode they
+     resolve to a deep, low-noise tint that keeps the same hue.
+     `--app-ghost` is the translucent hover wash for icon buttons and nav
+     items, so hover feedback never turns into a bright light-mode rectangle.
+     `--app-scroll-thumb` / `--app-grid-line` keep scrollbars and the blueprint
+     grid visible on dark; `--landing-band*` are the washed section backgrounds
+     the marketing page fades between.
+     --------------------------------------------------------------------- */
+  --app-danger-soft: #fff1f2;
+  --app-warn-soft: #fffbeb;
+  --app-ghost: rgba(15, 23, 42, 0.06);
+  --app-scroll-thumb: rgba(100, 116, 139, 0.35);
+  --app-grid-line: rgba(15, 23, 42, 0.045);
+  --landing-band: #eef5f4;
+  --landing-band-soft: #f6f9f9;
+
   color-scheme: light;
 }
 
@@ -109,6 +136,14 @@
   --app-fg-muted: #334155;
   --app-accent: #0dc4a8;
   --app-accent-soft: #5eead4;
+  --app-danger-soft: rgba(244, 63, 94, 0.1);
+  --app-warn-soft: rgba(245, 158, 11, 0.1);
+  --app-ghost: rgba(255, 255, 255, 0.06);
+  --app-scroll-thumb: rgba(148, 163, 184, 0.3);
+  --app-grid-line: rgba(148, 163, 184, 0.1);
+  --landing-band: #0b121b;
+  --landing-band-soft: #090e15;
+
   color-scheme: dark;
 }
 
@@ -137,10 +172,39 @@
     --app-fg-muted: #cbd5e1;
     --app-accent: #068270;        /* readable brand teal on white */
     --app-accent-soft: #5eead4;
+
+    /* ---------------------------------------------------------------------
+       Extended theme tokens (dark-mode completeness pass)
+
+       `--app-accent` (declared above) is the one brand colour that already
+       reads well on both themes — teal 400 on dark, teal 800 on light — and is
+       what every brand-coloured label / icon should use.
+       The `*-soft` tokens back tinted notice/badge surfaces. In light mode they
+       resolve to the light pastel that was already on screen; in dark mode they
+       resolve to a deep, low-noise tint that keeps the same hue.
+       `--app-ghost` is the translucent hover wash for icon buttons and nav
+       items, so hover feedback never turns into a bright light-mode rectangle.
+       `--app-scroll-thumb` / `--app-grid-line` keep scrollbars and the
+       blueprint grid visible on dark; `--landing-band*` are the washed
+       section backgrounds the marketing page fades between.
+       --------------------------------------------------------------------- */
+    --app-danger-soft: #fff1f2;
+    --app-warn-soft: #fffbeb;
+    --app-ghost: rgba(15, 23, 42, 0.06);
+    --app-scroll-thumb: rgba(100, 116, 139, 0.35);
+    --app-grid-line: rgba(15, 23, 42, 0.045);
+    --landing-band: #eef5f4;
+    --landing-band-soft: #f6f9f9;
   }
 
   /* Dark theme. Deliberately not pure black: a slightly lifted slate keeps
-     cards and borders readable without the harsh edges of #000. */
+     cards and borders readable without the harsh edges of #000.
+
+     `html.dark` is listed too so the whole page — including anything painted
+     in the root stacking context such as the native `<select>` dropdown,
+     form validation bubbles and the over-scroll gutter — is rendered in the
+     dark colour-scheme, not just the elements that match `.dark *`. */
+  html.dark,
   .dark {
     color-scheme: dark;
 
@@ -166,6 +230,13 @@
     --app-fg-muted: #334155;
     --app-accent: #0dc4a8;        /* lifted so it clears AA on dark cards */
     --app-accent-soft: #5eead4;
+    --app-danger-soft: rgba(244, 63, 94, 0.1);
+    --app-warn-soft: rgba(245, 158, 11, 0.1);
+    --app-ghost: rgba(255, 255, 255, 0.06);
+    --app-scroll-thumb: rgba(148, 163, 184, 0.3);
+    --app-grid-line: rgba(148, 163, 184, 0.1);
+    --landing-band: #0b121b;
+    --landing-band-soft: #090e15;
   }
 
   html {
@@ -246,6 +317,57 @@
     font: inherit;
   }
 
+  /* ---------------------------------------------------------------------
+     Browser-owned bits that ignore Tailwind utilities.
+
+     Without this block a few controls stay light on a dark page: the
+     calendar/number/select popups rendered by the UA, the autofill wash
+     Chrome paints over inputs, and the placeholder colour on inputs that
+     never set one. Each is pinned to the active palette.
+     --------------------------------------------------------------------- */
+  input,
+  textarea,
+  select {
+    color: var(--app-heading);
+    caret-color: var(--app-accent);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--app-subtle);
+    opacity: 1;
+  }
+
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover,
+  .dark input:-webkit-autofill:focus,
+  .dark textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--app-heading);
+    box-shadow: 0 0 0 1000px var(--app-surface-2) inset;
+    caret-color: var(--app-accent);
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  /* Native checkboxes / radios / range tracks follow accent-color. */
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  progress {
+    accent-color: var(--app-accent);
+  }
+
+  /* Scrollbars: Chrome/Edge via the standard properties, Firefox via the
+     pair, Safari via the WebKit pseudo-elements below. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-scroll-thumb) transparent;
+  }
+
+  .dark select option {
+    background-color: var(--app-surface-2);
+    color: var(--app-heading);
+  }
+
   a {
     color: inherit;
     text-decoration: none;
@@ -254,6 +376,20 @@
   :focus-visible {
     outline: 2px solid rgba(8, 164, 141, 0.8);
     outline-offset: 3px;
+  }
+
+  .dark :focus-visible {
+    outline-color: rgba(13, 196, 168, 0.85);
+  }
+
+  /* Kill the light flash while images / fonts arrive on a dark page. */
+  .dark img {
+    background-color: transparent;
+  }
+
+  /* Selection + tap highlight tuned for both themes. */
+  .dark * {
+    -webkit-tap-highlight-color: rgba(13, 196, 168, 0.18);
   }
 }
 
@@ -272,11 +408,16 @@
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
     border-radius: 999px;
-    background: rgba(100, 116, 139, 0.35);
+    background: var(--app-scroll-thumb);
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
     background: transparent;
+  }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-scroll-thumb) transparent;
   }
 
   /* Glass Surface */
@@ -339,6 +480,11 @@
       0 24px 50px -18px rgba(8, 164, 141, 0.85);
   }
 
+  .dark .premium-button {
+    background: linear-gradient(135deg, #0dc4a8 0%, #08a48d 55%, #067a68 100%);
+    box-shadow: 0 18px 44px -24px rgba(13, 196, 168, 0.7);
+  }
+
   /* Secondary Button */
 
   .premium-button-secondary {
@@ -354,6 +500,14 @@
 
   .premium-button-secondary:hover {
     @apply border-app-line-strong bg-app-surface;
+  }
+
+  .dark .premium-button-secondary {
+    box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.8);
+  }
+
+  .dark .premium-button-secondary:hover {
+    @apply bg-app-surface-2;
   }
 
   /* Premium Input */
@@ -375,8 +529,13 @@
     @apply border-[#0dc4a8] ring-4 ring-[#08A48D]/25;
   }
 
+  /* A flat surface reads better than a soft drop shadow on dark. */
+  .dark .premium-input-shell {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
   .premium-label {
-    @apply mb-2 block text-sm font-medium text-slate-700;
+    @apply mb-2 block text-sm font-medium text-app-body-strong;
   }
 
   /* Badge */
@@ -386,8 +545,18 @@
     rounded-full border border-[#08A48D]/25
     bg-[#08A48D]/10
     px-3 py-1
-    text-xs font-semibold text-[#068270]
+    text-xs font-semibold text-app-accent
     shadow-sm backdrop-blur-sm;
+  }
+
+  /* Accent scope
+     Cards that carry a per-item accent (Career Assistant tools) pass their
+     colour in as custom properties. This flips them to the brighter dark-mode
+     pair without repeating every inline style. */
+  .dark .accent-scope {
+    --card-accent: var(--card-accent-dark);
+    --card-glow: var(--card-glow-dark);
+    --card-border: var(--card-border-dark);
   }
 
   /* Grid */
@@ -395,16 +564,24 @@
   .soft-grid {
     background-image:
       linear-gradient(
-        rgba(15, 23, 42, 0.045) 1px,
+        var(--app-grid-line) 1px,
         transparent 1px
       ),
       linear-gradient(
         90deg,
-        rgba(15, 23, 42, 0.045) 1px,
+        var(--app-grid-line) 1px,
         transparent 1px
       );
 
     background-size: 24px 24px;
+  }
+
+  /* Same blueprint grid at a page-hero scale. */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, var(--app-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--app-grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
   /* Hover Effects */
@@ -555,7 +732,7 @@
 
 .input-box {
   @apply flex items-center justify-between
-  gap-3 text-sm text-slate-900;
+  gap-3 text-sm text-app-heading;
 }
 
 /* Primary Button */
@@ -609,4 +786,11 @@
 
   box-shadow:
     0 24px 50px -18px rgba(8, 164, 141, 0.85);
+}
+
+/* Dark-mode button treatment: same shape, dark-safe gradient. */
+.dark .btn-primary,
+.dark .btn-small {
+  background: linear-gradient(135deg, #0dc4a8 0%, #08a48d 55%, #067a68 100%);
+  box-shadow: 0 18px 44px -24px rgba(13, 196, 168, 0.7);
 }

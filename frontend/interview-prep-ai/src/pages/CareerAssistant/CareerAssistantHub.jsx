@@ -23,6 +23,8 @@ const modeCards = [
     badge: "Practice",
     accent: "#7c3aed",
     glow: "rgba(124,58,237,0.10)",
+    accentDark: "#a78bfa",
+    glowDark: "rgba(124,58,237,0.18)",
     route: "/career-assistant/interview",
     layout: "lg:col-span-3 lg:row-span-2",
     featured: true,
@@ -36,6 +38,8 @@ const modeCards = [
     badge: "ATS Score",
     accent: "#0284c7",
     glow: "rgba(2,132,199,0.10)",
+    accentDark: "#38bdf8",
+    glowDark: "rgba(2,132,199,0.18)",
     route: "/career-assistant/resume",
     layout: "lg:col-span-3",
   },
@@ -48,6 +52,8 @@ const modeCards = [
     badge: "Viva Prep",
     accent: "#059669",
     glow: "rgba(5,150,105,0.10)",
+    accentDark: "#34d399",
+    glowDark: "rgba(5,150,105,0.18)",
     route: "/career-assistant/project",
     layout: "lg:col-span-3",
   },
@@ -60,6 +66,8 @@ const modeCards = [
     badge: "Plan",
     accent: "#08A48D",
     glow: "rgba(217,119,6,0.10)",
+    accentDark: "#0dc4a8",
+    glowDark: "rgba(8,164,141,0.18)",
     route: "/career-assistant/roadmap",
     layout: "lg:col-span-3",
   },
@@ -72,6 +80,8 @@ const modeCards = [
     badge: "Mock HR",
     accent: "#e11d48",
     glow: "rgba(225,29,72,0.10)",
+    accentDark: "#fb7185",
+    glowDark: "rgba(225,29,72,0.20)",
     route: "/career-assistant/hr",
     layout: "lg:col-span-3",
   },
@@ -114,6 +124,18 @@ const ToolCard = ({ index, card, onClick }) => {
     e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
   };
 
+  // The accent + wash pass through CSS custom properties on a scoped wrapper
+  // so the same markup can be re-tinted by a `.dark` rule (see `.accent-scope`
+  // in index.css) instead of duplicating every inline style.
+  const accentVars = {
+    "--card-accent": card.accent,
+    "--card-accent-dark": card.accentDark || card.accent,
+    "--card-glow": card.glow,
+    "--card-glow-dark": card.glowDark || card.glow,
+    "--card-border": `${card.accent}40`,
+    "--card-border-dark": `${card.accentDark || card.accent}59`,
+  };
+
   return (
     <motion.button
       type="button"
@@ -123,26 +145,27 @@ const ToolCard = ({ index, card, onClick }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: 0.05 + index * 0.06, ease: "easeOut" }}
       whileTap={{ scale: 0.99 }}
-      className={`group relative flex min-h-[170px] flex-col overflow-hidden rounded-lg border border-app-line bg-app-surface p-5 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-app-line-strong hover:shadow-lg hover:shadow-slate-900/10 ${card.layout}`}
-      style={{ "--x": "50%", "--y": "50%" }}
+      className={`accent-scope group relative flex min-h-[170px] flex-col overflow-hidden rounded-lg border border-app-line bg-app-surface p-5 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-app-line-strong hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-black/40 ${card.layout}`}
+      style={{ "--x": "50%", "--y": "50%", ...accentVars }}
     >
       {/* spotlight */}
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(380px circle at var(--x) var(--y), ${card.glow}, transparent 65%)`,
+          background:
+            "radial-gradient(380px circle at var(--x) var(--y), var(--card-glow), transparent 65%)",
         }}
       />
       {/* accent line */}
       <div
         className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
-        style={{ background: card.accent }}
+        style={{ background: "var(--card-accent)" }}
       />
 
       <div className="relative flex items-start justify-between">
         <div
-          className="flex h-10 w-10 items-center justify-center rounded-md"
-          style={{ color: card.accent, background: card.glow }}
+          className="flex h-10 w-10 items-center justify-center rounded-md dark:brightness-125"
+          style={{ color: "var(--card-accent)", background: "var(--card-glow)" }}
         >
           <Icon className="text-lg" />
         </div>
@@ -159,8 +182,8 @@ const ToolCard = ({ index, card, onClick }) => {
             {card.title}
           </h3>
           <span
-            className="rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
-            style={{ color: card.accent, borderColor: `${card.accent}40` }}
+            className="rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider dark:brightness-125"
+            style={{ color: "var(--card-accent)", borderColor: "var(--card-border, currentColor)" }}
           >
             {card.badge}
           </span>
@@ -198,7 +221,7 @@ const CareerAssistantHub = () => {
           className="mb-5 flex flex-col gap-3 border-b border-app-line pb-5 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-md border border-violet-200 dark:border-violet-800/70 bg-violet-50 dark:bg-violet-950/45 px-2.5 py-1 text-xs font-semibold text-violet-700 dark:text-violet-300">
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300">
               <LuSparkles />
               <span>AI Career Assistant</span>
             </div>
@@ -226,12 +249,12 @@ const CareerAssistantHub = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.05 }}
           onClick={() => navigate("/career-intelligence")}
-          className="group mb-5 w-full overflow-hidden rounded-lg border border-app-line bg-app-surface text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#08A48D]/40 hover:shadow-lg hover:shadow-slate-900/10"
+          className="group mb-5 w-full overflow-hidden rounded-lg border border-app-line bg-app-surface text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#08A48D]/40 hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-black/40"
         >
           <div className="h-1 w-full bg-gradient-to-r from-[#08A48D] via-[#0dc4a8] to-teal-300" />
           <div className="flex flex-wrap items-center justify-between gap-4 p-5">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#08A48D]/10 text-[#08A48D] ring-1 ring-[#08A48D]/25">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#08A48D]/10 text-app-accent ring-1 ring-app-accent/25">
                 <LuSparkles className="text-lg" />
               </div>
               <div>

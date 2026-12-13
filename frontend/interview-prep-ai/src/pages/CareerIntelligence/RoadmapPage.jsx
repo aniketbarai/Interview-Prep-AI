@@ -312,7 +312,7 @@ const RoadmapPage = () => {
                     <div
                       key={task._id}
                       className={`flex items-start gap-3 rounded-md border px-4 py-3 transition-colors ${
- task.completed ? "border-emerald-100 bg-emerald-50/50 dark:bg-emerald-950/45" : "border-app-line-soft bg-app-surface hover:border-app-line"
+ task.completed ? "border-emerald-100 bg-emerald-50/50 dark:border-emerald-500/30 dark:bg-emerald-500/10" : "border-app-line-soft bg-app-surface hover:border-app-line"
                       }`}
                     >
                       <button

@@ -54,7 +54,7 @@ const ProfilePhoto = ({
       {!image ? (
         <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center bg-[#08A48D]/10 rounded-full cursor-pointer">
           
-          <LuUser className="text-4xl text-[#08A48D]" />
+          <LuUser className="text-4xl text-app-accent" />
 
           <button
             type="button"

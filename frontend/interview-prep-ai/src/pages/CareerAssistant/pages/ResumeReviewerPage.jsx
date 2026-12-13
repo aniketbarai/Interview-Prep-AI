@@ -44,7 +44,7 @@ const ContextInputs = ({ role, setRole, experience, setExperience, subject, setS
 
 const ErrorBox = ({ message }) =>
   message ? (
-    <div className="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/45 p-3 text-xs font-medium text-rose-700 dark:text-rose-300 flex items-center gap-2">
+    <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-app-danger-soft dark:bg-rose-500/10 p-3 text-xs font-medium text-rose-700 dark:text-rose-300 flex items-center gap-2">
       <LuInfo className="shrink-0" />
       <span className="break-words">{message}</span>
     </div>

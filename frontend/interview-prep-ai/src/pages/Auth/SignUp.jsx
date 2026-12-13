@@ -161,7 +161,7 @@ const SignUp = ({ setCurrentPage }) => {
 
           {/* Error Message */}
           {error && (
-            <div className="md:col-span-2 flex items-start gap-2 rounded-2xl border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/45 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
+            <div className="md:col-span-2 flex items-start gap-2 rounded-2xl border border-rose-200 bg-app-danger-soft px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:text-rose-300">
               <LuCircleAlert className="mt-0.5 shrink-0" size={18} />
               <span>{error}</span>
             </div>
@@ -193,7 +193,7 @@ const SignUp = ({ setCurrentPage }) => {
               <button
                 type="button"
                 onClick={() => setCurrentPage("login")}
-                className="font-semibold text-[#08A48D] underline decoration-[#08A48D]/30 underline-offset-4 transition hover:text-app-accent"
+                className="font-semibold text-app-accent underline decoration-app-accent/30 underline-offset-4 transition hover:text-app-accent"
               >
                 Login
               </button>

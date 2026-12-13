@@ -33,10 +33,10 @@ const THEME_OPTIONS = [
     hint: "Bright surfaces, dark text",
     icon: LuSun,
     preview: {
-      page: "bg-white",
-      card: "bg-slate-100 border-slate-200",
-      line: "bg-slate-300",
-      lineSoft: "bg-slate-200",
+      page: "bg-[#ffffff]",
+      card: "bg-[#f1f5f9] border-[#e2e8f0]",
+      line: "bg-[#cbd5e1]",
+      lineSoft: "bg-[#e2e8f0]",
     },
   },
   {
@@ -46,9 +46,9 @@ const THEME_OPTIONS = [
     icon: LuMoon,
     preview: {
       page: "bg-[#0b1016]",
-      card: "bg-[#151c26] border-[#263041]",
+      card: "bg-[#151d28] border-[#26313f]",
       line: "bg-[#3d4a5e]",
-      lineSoft: "bg-[#263041]",
+      lineSoft: "bg-[#232e3c]",
     },
   },
   {
@@ -57,16 +57,19 @@ const THEME_OPTIONS = [
     hint: "Follow your device setting",
     icon: LuMonitor,
     preview: {
-      page: "bg-gradient-to-br from-white via-slate-100 to-[#0b1016]",
-      card: "bg-slate-100 border-slate-200",
-      line: "bg-slate-300",
-      lineSoft: "bg-slate-200",
+      page: "bg-gradient-to-br from-[#ffffff] via-[#eef2f7] to-[#0b1016]",
+      card: "bg-[#f1f5f9] border-[#e2e8f0]",
+      line: "bg-[#cbd5e1]",
+      lineSoft: "bg-[#e2e8f0]",
     },
   },
 ];
 
 const ThemePreview = ({ spec }) => (
-  <div className={`relative h-14 w-full overflow-hidden rounded-md border border-app-line ${spec.page}`}>
+  <div
+    aria-hidden="true"
+    className={`relative h-14 w-full overflow-hidden rounded-md border border-app-line shadow-inner ${spec.page}`}
+  >
     <div className={`absolute inset-x-2 top-2 h-2 rounded-full ${spec.line}`} />
     <div className={`absolute left-2 top-6 h-6 w-[45%] rounded ${spec.card} border`} />
     <div className={`absolute right-2 top-6 h-6 w-[38%] rounded ${spec.card} border`} />
@@ -167,7 +170,7 @@ const ProfilePage = () => {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-app-accent-soft"
+          className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-app-muted-strong transition-colors hover:text-app-accent"
         >
           <LuArrowLeft className="text-base" />
           Back
@@ -186,7 +189,7 @@ const ProfilePage = () => {
           <h1 className="text-2xl font-semibold tracking-tight text-app-heading-strong sm:text-3xl">
             Your account
           </h1>
-          <p className="mt-1.5 text-sm leading-6">
+          <p className="mt-1.5 text-sm leading-6 text-app-muted-strong">
             Update how your name appears across the app, and pick the theme you
             want to work in.
           </p>
@@ -205,10 +208,10 @@ const ProfilePage = () => {
                 <img
                   src={user.profileImageUrl}
                   alt=""
-                  className="h-12 w-12 rounded-full object-cover ring-2 ring-[#08A48D]/25"
+                  className="h-12 w-12 rounded-full object-cover ring-2 ring-app-accent/25"
                 />
               ) : (
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#08A48D]/12 text-base font-semibold text-app-accent ring-2 ring-[#08A48D]/25">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#08A48D]/12 text-base font-semibold text-app-accent ring-2 ring-app-accent/25">
                   {initial}
                 </span>
               )}
@@ -276,7 +279,7 @@ const ProfilePage = () => {
                       setName(user?.name || "");
                       setNameError("");
                     }}
-                    className="h-9 rounded-lg px-3 text-sm font-mediumtransition-colors hover:bg-app-surface-3"
+                    className="h-9 rounded-lg px-3 text-sm font-medium text-app-muted-strong transition-colors hover:bg-app-ghost hover:text-app-heading"
                   >
                     Reset
                   </button>
@@ -306,8 +309,9 @@ const ProfilePage = () => {
                 Active: {resolvedTheme}
               </span>
             </div>
-            <p className="mb-4 text-[12.5px] leading-5">
-              Saved on this device. Choose System to follow your OS setting.
+            <p className="mb-4 text-[12.5px] leading-5 text-app-muted-strong">
+              Saved on this device and applied everywhere — the same choice is
+              available from the switch in the top bar.
             </p>
 
             <div
@@ -328,7 +332,7 @@ const ProfilePage = () => {
                     className={`group relative rounded-lg border p-3 text-left transition-all ${
  selected
  ? "border-[#08A48D] bg-[#08A48D]/[0.06] shadow-[0_0_0_1px_rgba(8,164,141,0.35)] dark:bg-[#08A48D]/10"
-                        : "border-app-line bg-app-surface hover:border-[#08A48D]/50 dark:hover:border-[#08A48D]/40"
+                        : "border-app-line bg-app-surface hover:border-[#08A48D]/50 hover:bg-app-surface-2 dark:hover:border-[#08A48D]/40"
                     }`}
                   >
                     <ThemePreview spec={option.preview} />
@@ -348,7 +352,7 @@ const ProfilePage = () => {
                           layout
                           initial={{ scale: 0.6, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
-                          className="ml-auto text-[#08A48D] dark:text-[#5eead4]"
+                          className="ml-auto text-app-accent"
                         >
                           <LuCircleCheck className="text-sm" />
                         </motion.span>

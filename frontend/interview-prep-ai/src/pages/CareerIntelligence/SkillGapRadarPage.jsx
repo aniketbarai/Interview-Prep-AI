@@ -285,7 +285,7 @@ const SkillGapRadarPage = () => {
           <div className="grid gap-4 sm:grid-cols-2">
             <Card className="p-6">
               <div className="flex items-center gap-2">
-                <LuThumbsUp className="text-[#08A48D]" />
+                <LuThumbsUp className="text-app-accent" />
                 <Label>Strengths</Label>
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">

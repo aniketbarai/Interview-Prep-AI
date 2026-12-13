@@ -66,13 +66,13 @@ const ProgressLoader = ({
         return {
           bar: "from-sky-500 via-cyan-400 to-teal-400",
           ring: "ring-cyan-500/20",
-          badge: "bg-cyan-50/90 border-cyan-200 text-cyan-700 dark:bg-cyan-950/40 dark:border-cyan-800 dark:text-cyan-300",
+          badge: "bg-cyan-50/90 border-cyan-200 text-cyan-700 dark:bg-cyan-500/10 dark:border-cyan-500/30 dark:text-cyan-300",
         };
       case "interview":
         return {
           bar: "from-violet-500 via-fuchsia-400 to-pink-400",
           ring: "ring-fuchsia-500/20",
-          badge: "bg-fuchsia-50/90 border-fuchsia-200 text-fuchsia-700 dark:bg-fuchsia-950/40 dark:border-fuchsia-800 dark:text-fuchsia-300",
+          badge: "bg-fuchsia-50/90 border-fuchsia-200 text-fuchsia-700 dark:bg-fuchsia-500/10 dark:border-fuchsia-500/30 dark:text-fuchsia-300",
         };
       case "advisor":
         return {
@@ -84,13 +84,13 @@ const ProgressLoader = ({
         return {
           bar: "from-emerald-500 via-teal-400 to-cyan-400",
           ring: "ring-emerald-500/25",
-          badge: "bg-emerald-50/90 border-emerald-200 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300",
+          badge: "bg-emerald-50/90 border-emerald-200 text-emerald-700 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-300",
         };
       default:
         return {
           bar: "from-indigo-500 via-purple-500 to-pink-500",
           ring: "ring-indigo-500/20",
-          badge: "bg-indigo-50/90 border-indigo-200 text-indigo-700 dark:bg-indigo-950/40 dark:border-indigo-800 dark:text-indigo-300",
+          badge: "bg-indigo-50/90 border-indigo-200 text-indigo-700 dark:bg-indigo-500/10 dark:border-indigo-500/30 dark:text-indigo-300",
         };
     }
   }, [type]);
@@ -105,7 +105,7 @@ const ProgressLoader = ({
   }, [safeProgress, success, error]);
 
   const overlayClass = fullscreen
-    ? "fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-slate-950/50 backdrop-blur-md"
+    ? "fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-md sm:p-6 dark:bg-black/70"
     : "relative w-full my-4";
 
   return (
@@ -126,7 +126,7 @@ const ProgressLoader = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-lg rounded-3xl border border-white/40 bg-app-surface dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_32px_90px_-20px_rgba(15,23,42,0.25)] dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.6)] overflow-hidden relative"
+            className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-app-line bg-app-surface/95 shadow-[0_32px_90px_-20px_rgba(15,23,42,0.25)] backdrop-blur-xl dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.7)]"
           >
             <div className="p-6 space-y-5">
               
@@ -146,9 +146,9 @@ const ProgressLoader = ({
                 </div>
 
                 {/* Percentage Ticker Card */}
-                <div className={`shrink-0 rounded-2xl border border-app-line bg-app-surface dark:bg-slate-800/90 px-4 py-2.5 text-right shadow-sm ring-4 ${theme.ring}`}>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-app-subtle ">Progress</div>
-                  <div className="text-2xl font-black tracking-tight text-app-heading dark:text-white tabular-nums">
+                <div className={`shrink-0 rounded-2xl border border-app-line bg-app-surface-2 px-4 py-2.5 text-right shadow-sm ring-4 ${theme.ring}`}>
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-app-subtle">Progress</div>
+                  <div className="text-2xl font-black tabular-nums tracking-tight text-app-heading">
                     {success ? 100 : Math.round(displayProgress)}%
                   </div>
                 </div>
@@ -156,7 +156,7 @@ const ProgressLoader = ({
 
               {/* Progress Track & Details */}
               <div className="space-y-2">
-                <div className="h-3 rounded-full bg-app-surface-3 dark:bg-slate-800 border border-app-line dark:border-slate-700/50 overflow-hidden p-[2px]">
+                <div className="h-3 overflow-hidden rounded-full border border-app-line bg-app-surface-3 p-[2px]">
                   <motion.div
                     className={`h-full rounded-full bg-gradient-to-r ${theme.bar}`}
                     initial={{ width: "0%" }}
@@ -168,10 +168,10 @@ const ProgressLoader = ({
                   <span className="text-app-subtle ">
                     {safeProgress < 100 && !success ? `${Math.round(safeProgress)}% configured` : "Completed"}
                   </span>
-                  <span className="text-app-muted-strong dark:text-slate-300">
+                  <span className="text-app-muted-strong">
                     {estimatedTime ? (
                       <span>
-                        Est. remaining: <strong className="font-semibold text-app-body-strong dark:text-white">{typeof estimatedTime === "number" ? `${estimatedTime}s` : estimatedTime}</strong>
+                        Est. remaining: <strong className="font-semibold text-app-body-strong">{typeof estimatedTime === "number" ? `${estimatedTime}s` : estimatedTime}</strong>
                       </span>
                     ) : (
                       <span className="text-app-subtle font-normal">{success ? "Done" : "Processing"}</span>
@@ -181,7 +181,7 @@ const ProgressLoader = ({
               </div>
 
               {/* Sub-status contextual bar */}
-              <div className="rounded-xl bg-app-surface-2 dark:bg-slate-800/40 border border-app-line dark:border-slate-700/40 flex items-center justify-between px-4 py-2.5 transition-all duration-300">
+              <div className="flex items-center justify-between rounded-xl border border-app-line bg-app-surface-2 px-4 py-2.5 transition-all duration-300">
                 <div className="text-xs font-semibold text-app-muted ">
                   {safeProgress < 100 && !success ? "Current Step" : "Status"}
                 </div>
@@ -200,7 +200,7 @@ const ProgressLoader = ({
                     transition={{ duration: 0.25, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/60 dark:bg-rose-950/20 p-4 space-y-3">
+                    <div className="space-y-3 rounded-2xl border border-rose-200 bg-app-danger-soft p-4 dark:border-rose-900/50">
                       <div className="flex items-start gap-3">
                         <LuInfo className="text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" size={16} />
                         <div className="min-w-0">
